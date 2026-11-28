@@ -27,7 +27,7 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:var(--cream
 .hl { display:inline-block; white-space:nowrap; font:900 128px/.9 'Playfair Display', serif; text-transform:uppercase; letter-spacing:-.01em; margin-top:28px; }
 .hl em { font-style:normal; color:var(--red); display:block; }
 .deck { font:italic 35px/1.45 'Libre Baskerville', serif; margin-top:24px; transform:rotate(-1deg); transform-origin:0 0; }
-.map { position:absolute; right:40px; bottom:22px; }
+.map { position:absolute; right:34px; bottom:14px; }
 
 .card { position:absolute; left:62px; width:956px; background:var(--paper); border:3px solid var(--ink); border-radius:28px;
   box-shadow:4px 6px 0 rgba(26,22,18,.18); z-index:3; overflow:hidden; }
@@ -51,6 +51,14 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:var(--cream
 .tile svg { margin-bottom:8px; }
 .desks .ft { margin-top:8px; font:italic 28px 'Libre Baskerville', serif; }
 
+.chat { padding:16px 24px 0; }
+.chat .hd { display:flex; justify-content:space-between; font-family:'Special Elite'; font-size:27px; }
+.chat .hd b { color:var(--red); font-weight:400; }
+.wa { position:relative; margin:26px 0 0 10px; display:inline-block; max-width:890px; background:#1F2C34; color:#E9EDEF; border-radius:22px;
+  border-top-left-radius:6px; padding:18px 30px 44px; font:500 40px/1.3 'Helvetica Neue', Arial, sans-serif; transform:rotate(-1.5deg);
+  box-shadow:6px 8px 0 rgba(26,22,18,.25); }
+.wa .who { font:700 30px/1.3 'Helvetica Neue', Arial, sans-serif; margin-bottom:6px; }
+.wa .tm { position:absolute; right:24px; bottom:12px; font-size:24px; color:#8696A0; }
 .every { padding:30px 42px; }
 .every .type { font-family:'Special Elite'; color:var(--red); font-size:29px; letter-spacing:.04em; }
 .every div.l { font:800 59px/1.32 'Playfair Display', serif; letter-spacing:-.01em; }
@@ -87,7 +95,32 @@ const T = {
   pilot: { left: 'HEADLINE EDITION', right: 'PRICE: ~35MB', hl: 'Read this', red: 'first.', deck: "Ghana's story, explained, and how<br>the world handled theirs.",
     pill: 'START HERE', img: '../../thumbnails/src/mccarthy-profile.png', pos: 'center', date: '22 JANUARY 1824', name: 'Sir Charles McCarthy',
     blurb: 'The governor who ordered the band to play.', members: ['Aba'], latest: null, foot: 'Meet one desk. Guess the rest.' },
+  ed1: { left: 'EDITION NO. 1', right: 'PRICE: ~70MB', hl: 'A war<br>over a', red: 'stool?', deck: 'Asante v Britain, 1824 to 1900:<br>seventy-seven years, one Golden Stool.',
+    pill: 'THE LEAD STORY', img: '../../ed1/media/real/golden-stool-1935.jpg', pos: 'center 45%', date: '28 MARCH 1900', name: 'The Golden Stool',
+    blurb: 'The seat a British governor asked to sit on.', members: ['Aba', 'Kwame'], latest: 'Kwame', foot: 'New desk: Kwame, The Combative.' },
+  ed2: { left: 'EDITION NO. 2', right: 'PRICE: ~50MB', hl: 'Whose<br>cocoa', red: 'is it?', deck: 'Why Ghana sends its cocoa away in sacks<br>and buys it back in wrappers.',
+    pill: 'THE LEAD STORY', img: '../../ed2/media/real/quarshie-tree.jpg', pos: '35% center', date: 'MAMPONG, 1879', name: 'Tetteh Quarshie\u2019s tree',
+    blurb: 'Where Ghana\u2019s first cocoa beans were planted.', members: ['Aba', 'Kwame', 'Baaba'], latest: 'Baaba', foot: 'New desk: Baaba, The Ascendant.' },
+  ed3: { left: 'EDITION NO. 3', right: 'PRICE: ~50MB', hl: 'Lines<br>on the', red: 'map.', deck: 'Bawku, the Volta and Dagbon all trace<br>back to lines drawn before 1914.',
+    pill: 'THE LEAD STORY', img: '../../ed3/media/real/berlin-1884.jpg', pos: '40% center', date: 'BERLIN, 1884\u201385', name: 'The Berlin Conference',
+    blurb: 'Europe split Africa with not one African in the room.', members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: 'Amo', foot: 'New desk: Amo, The Discerning.' },
+  ed4: { left: 'EDITION NO. 4', right: 'PRICE: ~50MB', hl: 'What<br>is a', red: 'cedi?', deck: 'From cowries to the GH\u00a2200 note: who decides what our money is worth?',
+    pill: 'THE LEAD STORY', img: '../../ed4/media/real/cedi1-1965-front.png', pos: '88% center', color: true, date: '19 JULY 1965', name: 'The first cedi',
+    blurb: 'The day Ghana began counting in tens.', members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
+  // Specials: no price line, no Nest desks; the bottom card is the team chat (the Specials' WhatsApp style).
+  sp1: { special: true, left: 'SPECIAL NO. 1', right: 'THE EYES OF GHANA', hl: 'The man<br>behind the', red: 'lens.', deck: 'Rev. Chris Hesse filmed Nkrumah\u2019s Ghana,<br>and kept the reels alive.',
+    pill: 'SPECIAL NO. 1', img: '../../sp1/media/drawn/hesse-camera.jpg', pos: '45% 30%', date: '1 AUGUST 1962', name: 'Kulungugu',
+    blurb: 'Hesse was filming in the crowd when the bomb went off.',
+    chat: { who: 'Aba \u00b7 The Restless', color: '#53BDEB', msg: 'who is this Chris Hesse?? \ud83d\udc40', tm: '11:47 PM' } },
+  sp2: { special: true, left: 'SPECIAL NO. 2', right: 'NINETEEN YEARS', hl: 'The<br>Rawlings', red: 'ledger.', deck: 'One man, four questions,<br>and a chat that refused to sleep.',
+    pill: 'SPECIAL NO. 2', img: '../../sp2/media/real/rawlings-1979.jpg', pos: 'center 30%', date: '4 JUNE 1979', name: 'Flt. Lt. J. J. Rawlings',
+    blurb: 'Broken out of a cell, in power within hours.',
+    chat: { who: 'Kwame \u00b7 The Combative', color: '#F7A440', msg: '19 years and Ghana still dey like this? \ud83e\udd14', tm: '11:12 PM' } },
 };
+function chat(c) {
+  return `<div class="chat"><div class="hd"><span>THE TEAM CHAT \u00b7 THE NEST</span><b>${c.tm}</b></div>
+    <div class="wa"><div class="who" style="color:${c.color}">${c.who}</div>${c.msg}<div class="tm">${c.tm} </div></div></div>`;
+}
 const id = new URLSearchParams(location.search).get('t') || 'pilot';
 const d = T[id];
 const sym = '<img src="../../build/assets/gcp-symbol-transparent-1024.svg">';
@@ -105,13 +138,26 @@ if (d.intro) {
   html += `<div class="card feat" style="top:1002px; height:296px">
     <div class="oval" style="background-image:url('${d.img}'); background-position:${d.pos}; ${d.color ? 'filter:saturate(1.1)' : ''}"></div>
     <div><div class="date">${d.date}</div><h2>${d.name}</h2><p>${d.blurb}</p></div></div>
-  <div class="card" style="top:1338px; height:314px">${desks(d.members, d.latest, d.foot)}</div>`;
+  <div class="card" style="top:1338px; height:314px">${d.special ? chat(d.chat) : desks(d.members, d.latest, d.foot)}</div>`;
 }
 document.getElementById('root').insertAdjacentHTML('beforeend', html);
 const pg = document.querySelector('.page'), hlEl = pg.querySelector('.hl'), mapEl = pg.querySelector('.map');
-if (mapEl) { mapEl.style.transform = 'scale(1.05)'; mapEl.style.transformOrigin = '100% 100%'; }
+if (mapEl) { mapEl.style.transform = 'scale(.95)'; mapEl.style.transformOrigin = '100% 100%'; }
 document.fonts.ready.then(() => {
   if (d.intro) hlEl.style.fontSize = '92px';
+  // Deck never runs under the map, and the page always ends above the first card.
+  const deckEl = pg.querySelector('.deck');
+  if (mapEl) {
+    const mapLeft = mapEl.getBoundingClientRect().left - pg.getBoundingClientRect().left;
+    if (id !== 'pilot') deckEl.innerHTML = deckEl.innerHTML.replace(/<br>/g, ' ');
+    if (id !== 'pilot') deckEl.style.maxWidth = (mapLeft - deckEl.offsetLeft - 24) + 'px';
+    // cards move down when the page grows (a longer deck), never shrink the type
+    const shift = Math.max(0, Math.round(pg.getBoundingClientRect().bottom + 22 - 1002));
+    for (const c of document.querySelectorAll('.card')) c.style.top = (parseFloat(c.style.top) + shift) + 'px';
+    document.body.dataset.shift = shift;
+    const hb = hlEl.getBoundingClientRect(), mb = mapEl.getBoundingClientRect();
+    document.body.dataset.clash = [...hlEl.getClientRects()].length && (hb.right > mb.left && hb.bottom > mb.top) ? 'maybe' : 'no';
+  }
   document.body.dataset.ready = '1';
 });
 </script>

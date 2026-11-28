@@ -377,3 +377,13 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
   (`thumbnails/src/thumbs.html`, `render.cjs`).
 - `project/media/img/mccarthy.png` is NOT McCarthy (a later photograph; he died in 1824). Use the profile engraving from the
   client's template (`thumbnails/src/mccarthy-profile.png`).
+
+## Social post covers (client, Nov 2026)
+- 1080×1920 PNG per edition and Special, on the client's **9:16 front-page template** (portrait of the YouTube edition
+  thumbnail): red Special Elite pill, tilted front page (places, masthead with symbol, dateline, three-line all-caps
+  headline with a red last line, italic deck, Ghana line map), feature card (oval print, red date, name, italic line),
+  bottom card. The Introduction keeps symbol card + "IN EVERY EDITION". `covers/src/covers.html` (add an entry to `T`,
+  content mirrors `thumbnails/src/editions.html`), `node covers/src/render.cjs [ids]`.
+- Bottom card: editions show "THE NEST · FIVE DESKS"; Specials (no Nest desks) show the team chat bubble.
+  The client has a newer rule for the bottom card (an image of what happens in the edition) — ask for it, not yet applied.
+- Deck wraps left of the map at full size; the cards move down if the page grows. Red last line ≈ "STOOL?" wide.

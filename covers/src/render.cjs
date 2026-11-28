@@ -4,7 +4,8 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const names = { intro: 'GCP_cover_00_The-Introduction', pilot: 'GCP_cover_01_Headline-Edition', ed1: 'GCP_cover_02_Edition-1',
-  ed2: 'GCP_cover_03_Edition-2', ed3: 'GCP_cover_04_Edition-3', ed4: 'GCP_cover_05_Edition-4' };
+  ed2: 'GCP_cover_03_Edition-2', ed3: 'GCP_cover_04_Edition-3', ed4: 'GCP_cover_05_Edition-4',
+  sp1: 'GCP_cover_S1_Special-No-1', sp2: 'GCP_cover_S2_Special-No-2' };
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(names);
 (async () => {
   const outDir = path.resolve(__dirname, '..');
