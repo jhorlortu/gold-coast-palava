@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Social post covers (9:16, 1080x1920): the client's front-page template, portrait. Same parts as the edition
+     thumbnails (thumbnails/src/editions.html): pill, tilted front page, two cards. ?t=<id> -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Libre+Baskerville:ital@1&family=Special+Elite&display=block" rel="stylesheet">
+<style>
+:root { --paper:#FAF5E8; --cream:#F3EBD7; --ink:#1A1612; --red:#A4241B; --gold:#C8962F; --tile:#EFE6D2; --hi:#F5E3A8; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:var(--cream); color:var(--ink); }
+.t { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.papers { position:absolute; inset:0; background:url('../../build/assets/papers-bg.jpg') center/auto 100%; }
+.wash { position:absolute; inset:0; background:linear-gradient(180deg, rgba(243,235,215,.1) 0, rgba(243,235,215,.1) 110px, rgba(243,235,215,.78) 230px, rgba(243,235,215,.78) 1700px, rgba(243,235,215,.1) 1790px); }
+.kente { position:absolute; left:0; right:0; height:18px; background:url('../../build/assets/banner2/kente-top.png') center/auto 18px repeat-x; z-index:9; }
+.kente.top { top:0; } .kente.bot { bottom:0; }
+
+.pill { position:absolute; left:50%; transform:translateX(-50%); top:176px; background:var(--red); color:var(--paper); font-family:'Special Elite';
+  font-size:40px; letter-spacing:.06em; padding:6px 36px 4px; border-radius:40px; box-shadow:3px 5px 0 rgba(26,22,18,.25); z-index:4; white-space:nowrap; }
+
+.page { position:absolute; left:55px; top:272px; width:962px; background:var(--paper); border:2px solid var(--ink);
+  box-shadow:14px 14px 0 rgba(26,22,18,.22); transform:rotate(-1.25deg); transform-origin:0 0; padding:24px 54px 0; z-index:2; }
+.page .r2 { border-top:3px solid var(--ink); padding-top:3px; } .page .r2:after { content:''; display:block; border-top:1px solid var(--ink); }
+.places { font-family:'Special Elite'; font-size:21px; letter-spacing:.06em; text-align:center; margin-top:10px; }
+.mast { font:900 84px/1 'Playfair Display', serif; letter-spacing:-.01em; text-align:center; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:30px; }
+.mast img { width:80px; height:80px; }
+.dateline { display:flex; justify-content:space-between; font-family:'Special Elite'; font-size:27px; border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink); padding:4px 0 6px; margin-top:12px; }
+.hl { display:inline-block; white-space:nowrap; font:900 128px/.9 'Playfair Display', serif; text-transform:uppercase; letter-spacing:-.01em; margin-top:28px; }
+.hl em { font-style:normal; color:var(--red); display:block; }
+.deck { font:italic 35px/1.45 'Libre Baskerville', serif; margin-top:24px; transform:rotate(-1deg); transform-origin:0 0; }
+.map { position:absolute; right:40px; bottom:22px; }
+
+.card { position:absolute; left:62px; width:956px; background:var(--paper); border:3px solid var(--ink); border-radius:28px;
+  box-shadow:4px 6px 0 rgba(26,22,18,.18); z-index:3; overflow:hidden; }
+.feat { display:flex; align-items:center; gap:34px; padding:20px 32px; }
+.oval { width:214px; height:256px; flex:none; border-radius:50%; border:3px solid var(--ink); background-size:cover; background-position:center;
+  filter:grayscale(1) contrast(1.15) sepia(.12); }
+.feat .date { font-family:'Special Elite'; color:var(--red); font-size:30px; letter-spacing:.04em; }
+.feat h2 { font:900 56px/1.05 'Playfair Display', serif; margin:14px 0 8px; letter-spacing:-.01em; }
+.feat p { font:italic 28px/1.4 'Libre Baskerville', serif; }
+
+.desks { padding:16px 24px 0; }
+.desks .hd { display:flex; justify-content:space-between; font-family:'Special Elite'; font-size:27px; }
+.desks .hd b { color:var(--red); font-weight:400; }
+.row { display:flex; gap:15px; margin-top:12px; }
+.tile { width:170px; height:196px; border-radius:14px; border:2px solid var(--ink); background:var(--tile); display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-end; padding-bottom:10px; font-family:'Special Elite'; font-size:29px; }
+.tile.ed { background:var(--hi); }
+.tile.new { border-color:var(--red); box-shadow:0 0 0 2px var(--red); }
+.tile.new span { color:var(--red); }
+.tile.empty { background:transparent; border:2px dashed var(--ink); color:#3a332b; }
+.tile svg { margin-bottom:8px; }
+.desks .ft { margin-top:8px; font:italic 28px 'Libre Baskerville', serif; }
+
+.every { padding:30px 42px; }
+.every .type { font-family:'Special Elite'; color:var(--red); font-size:29px; letter-spacing:.04em; }
+.every div.l { font:800 59px/1.32 'Playfair Display', serif; letter-spacing:-.01em; }
+.every div.l:first-of-type { margin-top:6px; }
+</style></head><body>
+<div class="t" id="root">
+  <div class="papers"></div><div class="wash"></div><div class="kente top"></div><div class="kente bot"></div>
+</div>
+<script src="../../thumbnails/src/edmaps.js"></script>
+<script>
+const PLACES = 'ACCRA · KUMASI · BUNKPURUGU · HALF ASSINI · THE WORLD';
+const S = 1.9; // desk icons, scaled from the thumbnail template
+const desk = (obj) => `<svg width="${60 * S}" height="${54 * S}" viewBox="0 0 60 54">${obj}<rect x="4" y="34" width="52" height="5" rx="1.5" fill="#1A1612"/><rect x="10" y="39" width="4" height="13" fill="#1A1612"/><rect x="46" y="39" width="4" height="13" fill="#1A1612"/></svg>`;
+const laptop = '<rect x="14" y="12" width="26" height="18" rx="2" fill="#FAF5E8" stroke="#1A1612" stroke-width="3"/><rect x="11" y="29" width="32" height="4" rx="1" fill="#1A1612"/>';
+const ICON = {
+  Kofi: desk('<circle cx="24" cy="18" r="17" fill="#E9C46A" opacity=".55"/>' + laptop + '<path d="M44 33 L44 10 L36 6" fill="none" stroke="#1A1612" stroke-width="3"/><path d="M33 3 L43 9 L37 14Z" fill="#E9C46A" stroke="#1A1612" stroke-width="2"/>'),
+  Aba: desk(laptop + '<line x1="19" y1="18" x2="35" y2="18" stroke="#1A1612" stroke-width="2.5"/><line x1="19" y1="23" x2="30" y2="23" stroke="#1A1612" stroke-width="2.5"/><rect x="44" y="21" width="10" height="12" rx="1.5" fill="#A4241B" stroke="#1A1612" stroke-width="2"/><circle cx="49" cy="27" r="2" fill="#C8962F"/>'),
+  Kwame: desk(laptop + '<path d="M44 33 v-9 a7 7 0 0 1 14 0 v9z" fill="#A4241B" stroke="#1A1612" stroke-width="2"/><path d="M47 26 h8" stroke="#1A1612" stroke-width="2"/>'),
+  Baaba: desk(laptop + '<rect x="42" y="18" width="13" height="13" fill="#F2D24B" stroke="#1A1612" stroke-width="2" transform="rotate(8 48 24)"/><line x1="44" y1="23" x2="52" y2="24" stroke="#1A1612" stroke-width="1.6"/>'),
+  Amo: desk(laptop + '<circle cx="49" cy="27" r="6" fill="#A4241B" stroke="#1A1612" stroke-width="2"/><path d="M43 28 C 38 30, 36 33, 30 33" fill="none" stroke="#A4241B" stroke-width="2"/>'),
+  empty: desk('<rect x="16" y="10" width="26" height="22" rx="3" fill="none" stroke="#8C7E62" stroke-width="3"/><text x="29" y="27" text-anchor="middle" font-family="Special Elite" font-size="18" fill="#8C7E62">?</text>').replaceAll('#1A1612', '#8C7E62'),
+};
+const COUNT = ['', 'ONE', 'TWO', 'THREE', 'FOUR'];
+function desks(members, latest, foot) {
+  const tiles = ['Kofi', ...members].map((n) => `<div class="tile ${n === 'Kofi' ? 'ed' : ''} ${n === latest ? 'new' : ''}">${ICON[n]}<span>${n.toUpperCase()}</span></div>`);
+  while (tiles.length < 5) tiles.push(`<div class="tile empty">${ICON.empty}<span>???</span></div>`);
+  return `<div class="desks"><div class="hd"><span>THE NEST · FIVE DESKS</span><b>${members.length === 4 ? 'ALL REVEALED' : COUNT[members.length] + ' REVEALED'}</b></div>
+    <div class="row">${tiles.join('')}</div><div class="ft">${foot}</div></div>`;
+}
+// Content comes from the edition thumbnails (thumbnails/src/editions.html, T); portrait line breaks where needed.
+const T = {
+  intro: { intro: true, left: 'THE INTRODUCTION', right: "THE NEST'S NEWSROOM, OPEN", hl: 'Welcome to', red: 'The front page.',
+    deck: "Ghana's history, printed as editions.", pill: 'INTRODUCING' },
+  pilot: { left: 'HEADLINE EDITION', right: 'PRICE: ~35MB', hl: 'Read this', red: 'first.', deck: "Ghana's story, explained, and how<br>the world handled theirs.",
+    pill: 'START HERE', img: '../../thumbnails/src/mccarthy-profile.png', pos: 'center', date: '22 JANUARY 1824', name: 'Sir Charles McCarthy',
+    blurb: 'The governor who ordered the band to play.', members: ['Aba'], latest: null, foot: 'Meet one desk. Guess the rest.' },
+};
+const id = new URLSearchParams(location.search).get('t') || 'pilot';
+const d = T[id];
+const sym = '<img src="../../build/assets/gcp-symbol-transparent-1024.svg">';
+let html = `<div class="pill">${d.pill}</div>
+  <div class="page"><div class="r2"></div><div class="places">${PLACES}</div><div class="mast">${d.intro ? '' : sym}Gold Coast Palava</div>
+  <div class="dateline"><span>${d.left}</span><span>${d.right}</span></div>
+  <div class="hl">${d.hl}<em>${d.red}</em></div><div class="deck">${d.deck}</div>
+  ${d.intro ? '' : `<div class="map">${EDMAPS[id] || EDMAPS.pilot}</div>`}<div style="height:${d.intro ? 74 : 92}px"></div></div>`;
+if (d.intro) {
+  html += `<div class="card" style="top:882px; height:366px; display:flex; align-items:center; justify-content:center">
+    <img src="../../build/assets/gcp-symbol-transparent-1024.svg" style="width:470px; margin-top:-6px"></div>
+  <div class="card every" style="top:1292px; height:336px"><div class="type">IN EVERY EDITION</div>
+    <div class="l">What happened.</div><div class="l">What the world was doing.</div><div class="l">What it means today.</div></div>`;
+} else {
+  html += `<div class="card feat" style="top:1002px; height:296px">
+    <div class="oval" style="background-image:url('${d.img}'); background-position:${d.pos}; ${d.color ? 'filter:saturate(1.1)' : ''}"></div>
+    <div><div class="date">${d.date}</div><h2>${d.name}</h2><p>${d.blurb}</p></div></div>
+  <div class="card" style="top:1338px; height:314px">${desks(d.members, d.latest, d.foot)}</div>`;
+}
+document.getElementById('root').insertAdjacentHTML('beforeend', html);
+const pg = document.querySelector('.page'), hlEl = pg.querySelector('.hl'), mapEl = pg.querySelector('.map');
+if (mapEl) { mapEl.style.transform = 'scale(1.05)'; mapEl.style.transformOrigin = '100% 100%'; }
+document.fonts.ready.then(() => {
+  if (d.intro) hlEl.style.fontSize = '92px';
+  document.body.dataset.ready = '1';
+});
+</script>
+</body></html>
