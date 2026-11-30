@@ -359,6 +359,25 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
 - Supplied photographs are used as originals (client: "preserve the originals"), not the drawn treatment.
 - Cue misses: `CUE_SOFT=1 node build.mjs …` lists every missing cue phrase at once.
 
+## Special No. 3 ("One For Eight", Nov 2026) — what changed
+- Tree `sp3/`. Raw client recording (18:37, many retakes) → `work/edl_vo.py`: best take per script line from a
+  phrase-by-phrase transcript (`phrases.py`: split at ≥0.3 s pauses, Whisper each phrase alone — the one-pass transcript
+  hides restarts), cuts at silence (word ends run to the first real silence: sibilants), room tone in every gap, the
+  client's pickup line spliced in. Deliver the cut VO for approval BEFORE any video (client rule).
+- "Pristine, like ElevenLabs" (client): `scripts/dfn_enhance.py` (DeepFilterNet3 in an isolated venv, weights from
+  huggingface fal/DeepFilterNet3 safetensors; GitHub downloads are blocked; torchaudio stubbed) → `master_vo.py` with
+  `scripts/vochain.py`: matching EQ fitted THROUGH the whole chain toward the client's ElevenLabs VO (ed4/src/vo.mp3),
+  80 % of the gap, ±5 dB; 2 gentle compressors + light limiter; 44.1 kHz/24-bit; −14 LUFS. Never install deepfilternet
+  into system Python (it downgrades numpy and breaks scipy/OpenCV).
+- Sections play as continuous pieces of the approved VO (plan.py adds no sentence pauses).
+- Sync: Whisper +0.11 s late on the master → fix_sync.py (−0.09) + `scripts/fix_sync2.py` (onsets the first pass misses
+  when the previous word's end is stretched across a pause). Sp2's build_audio/subs lacked the Ed4 anchor/toT fixes —
+  ported here; voice was 0.17 s late before. Final MP4: median −0.03 s, worst 0.07 s (PASS).
+- Name cards slide from x −(x+1400): xPercent −130 left right-placed cards visible before their cue.
+- Visual kit (sp3.mjs HELPERS): manila file (opens/closes), ONE FOR EIGHT stamp (boom), redacted list, C-130 in SVG,
+  people grid (400 → 8), clippings, typed documents, maps via ed3/build/maps.mjs (npm i world-atlas topojson-client).
+- Client photos (Scranage, Soussoudis) used as originals, cropped clear of a stock watermark.
+
 ## Next
 
 ## Open items carried forward
