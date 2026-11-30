@@ -59,3 +59,4 @@ ed4/work/*.wav
 **/work-*-*/
 reels/*/video.mp4
 reels/*/sfx.json
+sp3/work/rms_db.npy
