@@ -4,7 +4,8 @@ RES = os.environ.get("GCP_RES", "1920:1080")
 B = "/home/user/gcp/sp3/build"; W = "/home/user/gcp/sp3/work"; OUT = "/home/user/gcp/project/out"
 plan = json.load(open(f"{W}/timeline.json")); P = {p["id"]: p for p in plan["parts"]}
 ORDER = [("cold", "cold-open"), ("combo1", "combo1"), ("welcome", "welcome"), ("pinq1", "pin-q1"), ("q1", "q1"), ("pinq2", "pin-q2"), ("q2", "q2"),
-         ("pinq3", "pin-q3"), ("q3", "q3"), ("pinq4", "pin-q4"), ("q4", "q4"), ("pinlesson", "pin-lesson"), ("lesson", "lesson"), ("close", "close"), ("outro", "outro"), ("credits", "credits")]
+         ("pinq3", "pin-q3"), ("q3", "q3"), ("pinq4", "pin-q4"), ("q4", "q4"), ("pinq5", "pin-q5"), ("q5", "q5"), ("pinq6", "pin-q6"), ("q6", "q6"),
+         ("whowon", "whowon"), ("verdict", "verdict"), ("signoff", "signoff"), ("close", "close"), ("outro", "outro"), ("credits", "credits")]
 starts = [0.0] + [P[pid]["T0"] for _, pid in ORDER][1:] + [plan["total"]]   # cold open begins at frame 0
 run = lambda *a: subprocess.run(["ffmpeg", "-hide_banner", "-y", "-loglevel", "error", *a], check=True)
 os.makedirs(f"{W}/conf", exist_ok=True); os.makedirs(OUT, exist_ok=True)
@@ -24,7 +25,7 @@ for f in sorted(glob.glob(f"{B}/sfx/*.json")): cues += json.load(open(f))
 json.dump(cues, open(f"{W}/sfx_cues.json", "w"), indent=1)
 subprocess.run([sys.executable, "-I", f"{W}/build_audio.py"], check=True)
 subprocess.run([sys.executable, "-I", f"{W}/subs.py"], check=True, stdout=subprocess.DEVNULL)
-name = sys.argv[1] if len(sys.argv) > 1 else "GoldCoastPalava_Special2"
+name = sys.argv[1] if len(sys.argv) > 1 else "GoldCoastPalava_Special3_OneForEight"
 run("-i", f"{W}/picture.mp4", "-i", f"{W}/mix.wav", "-vf", f"ass={W}/subs.ass:fontsdir=/home/user/gcp/src/INTRO/Font",
     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
     "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-t", str(plan["total"]), f"{OUT}/{name}.mp4")

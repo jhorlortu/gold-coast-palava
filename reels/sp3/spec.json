@@ -1,0 +1,141 @@
+{
+ "transcript": "/home/user/gcp/sp3/work/transcript.json",
+ "vo": "/home/user/gcp/sp3/src/vo_final.wav",
+ "subs": "/home/user/gcp/sp3/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cap_lead": 0.0,
+ "items": [
+  {
+   "id": "hook",
+   "vo": [
+    "all to be flown",
+    "the Americans wanted back."
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "espionage",
+   "vo": [
+    "the exchange of",
+    "one Ghanaian citizen."
+   ],
+   "gap": 0.3
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "man",
+   "vo": [
+    "Michael Agbotui Soussoudis was",
+    "in April 1946,"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "cousin",
+   "vo": [
+    "which made him",
+    "first cousin,"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "clerk",
+   "vo": [
+    "In May 1983,",
+    "Sharon Scranage,"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "lovers",
+   "vo": [
+    "She met Michael,",
+    "they became lovers."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "yes",
+   "vo": [
+    "when Michael asked",
+    "a CIA agent.\""
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "first",
+   "vo": [
+    "The CIA's own internal",
+    "intelligence service."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "trap",
+   "vo": [
+    "Then she picked up",
+    "arrested him;"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "marines",
+   "vo": [
+    "what if five hundred",
+    "popped out of it?"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "deal",
+   "vo": [
+    "Every accused would be",
+    "exactly twenty years."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "eight",
+   "vo": [
+    "Of all those names,",
+    "agreed to go,"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "won",
+   "vo": [
+    "So, who won?",
+    "down to eight men;"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "cost",
+   "vo": [
+    "But Sharon Scranage",
+    "answered in public."
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "denial",
+   "vo": [
+    "The deal was kept",
+    "by one denial."
+   ],
+   "gap": 0.35
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 3.8
+  }
+ ]
+}
