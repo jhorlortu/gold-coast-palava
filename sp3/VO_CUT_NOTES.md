@@ -1,9 +1,14 @@
 # Special No. 3 — "One For Eight" · Voiceover cut notes
 
-**File:** `sp3/src/vo.mp3` (320 kbps; 24-bit WAV master `sp3/src/vo_final.wav`, per-section stems in `sp3/src/vo/`)
-**Length:** 9:50 (raw recording 18:37) · **Loudness:** −13.9 LUFS, true peak −1.4 dBTP
-**Processing:** best take of every line chosen against the script, cuts snapped to silence, room tone in every gap,
-high-pass 70 Hz, light denoise, 3:1 compression, limiter. Spoken title ("One for Eight…") removed.
+**Files:** `sp3/src/vo_final.wav` (master, **44.1 kHz / 24-bit**), `sp3/src/vo.mp3` (320 kbps), per-section stems in
+`sp3/src/vo/`, before/after sample `sp3/src/vo_AB_before_after.mp3` (Q1 opening: raw cut, then the master).
+**Length:** 9:50 (raw recording 18:37) · **Loudness:** −14.1 LUFS, true peak −1.4 dBTP
+**Processing (v2, "pristine"):** best take of every line chosen against the script, cuts snapped to silence; DeepFilterNet3
+speech enhancement (noise and room removal; weights: huggingface.co/fal/DeepFilterNet3, Apache-2.0); high-pass 75 Hz;
+linear-phase matching EQ fitted toward the client's ElevenLabs VO from Edition 4 (80 % of the spectral difference after
+processing, capped ±5 dB: less harshness at 2.5–8 kHz, leaner 80–300 Hz); de-esser; two gentle compressors; light limiter;
+soxr resample to 44.1 kHz. Intelligibility check (Whisper confidence on 3 min): 0.961 raw cut → 0.965 master.
+Spoken title ("One for Eight…") removed.
 
 ## Section start times in the cut
 | Section | Starts | Section | Starts |
