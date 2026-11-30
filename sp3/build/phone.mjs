@@ -67,6 +67,7 @@ const TICKS = (id) => `<svg viewBox="0 0 22 14" width="22" height="14"><path id=
 // rough height of a message row (layout px) — used as the spring target for the row's growth (overshoot is harmless)
 const estH = (m) => {
   if (m.big) return 110;
+  if (m.img) return Math.round((m.who && m.who !== 'Kofi' ? 23 : 0) + 270 + (m.text ? 34 : 0) + 26);
   const lines = m.text.split('\n').reduce((a, l) => a + Math.max(1, Math.ceil((l.length + 2) / 25)), 0);
   return Math.round((m.who && m.who !== 'Kofi' ? 23 : 0) + lines * 30 + 24 + 26);
 };
@@ -102,7 +103,10 @@ export class Phone {
     const out = m.who === 'Kofi';
     const name = !out && m.who ? `<span class="who" style="color:${COLOR[m.who] || '#53BDEB'}">${esc(m.who)}</span>` : '';
     const ticks = out ? `<i>${TICKS(rid + '-tk')}</i>` : '';
-    return `<div id="${rid}" class="wa-row ${out ? 'out' : 'in'}" style="${st}"><div id="${rid}-b" class="wa-b${m.big ? ' big' : ''}">${name}<span class="txt">${esc(m.text).replace(/\n/g, '<br>')}</span><span class="tm">${esc(m.time || '')}${ticks}</span></div></div>`;
+    // Special No. 3: a photo message (Aba's book page) and Amo's dictated voice-to-text tag
+    const img = m.img ? `<span style="display:block;width:330px;height:260px;border-radius:10px;margin:4px 0 2px;background:url(${this.p.asset(m.img)}) center/cover"></span>` : '';
+    const dict = m.dictated ? `<span style="display:inline-block;font-size:14px;color:#8696A0;margin-right:6px">🎙️ dictated</span>` : '';
+    return `<div id="${rid}" class="wa-row ${out ? 'out' : 'in'}" style="${st}"><div id="${rid}-b" class="wa-b${m.big ? ' big' : ''}">${name}${img}${dict}<span class="txt">${esc(m.text || '').replace(/\n/g, '<br>')}</span><span class="tm">${esc(m.time || '')}${ticks}</span></div></div>`;
   }
   build() {
     const p = this.p, id = this.id, tl = [];

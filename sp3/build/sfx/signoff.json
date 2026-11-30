@@ -1,0 +1,47 @@
+[
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-in.wav",
+  "T": 619.53,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-out.wav",
+  "T": 620.68,
+  "db": -11
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/ticks.wav",
+  "T": 622.03,
+  "db": -22
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-in2.wav",
+  "T": 622.03,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-in.wav",
+  "T": 622.35,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-in2.wav",
+  "T": 622.67,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/sp3/media/sfx/wa-in.wav",
+  "T": 622.99,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-1.mp3",
+  "T": 618.98,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 623.53,
+  "db": -16
+ }
+]
