@@ -60,3 +60,5 @@ ed4/work/*.wav
 reels/*/video.mp4
 reels/*/sfx.json
 sp3/work/rms_db.npy
+sp3/src/*_pre.wav
+sp3/src/vo/*_pre.wav
