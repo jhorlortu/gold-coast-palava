@@ -66,3 +66,5 @@ sp3/src/vo_final.wav
 sp3/src/vo/*.wav
 sp3/src/vo_cut_pre.wav
 sp3/src/vo_dfn.wav
+sp3/work/score/
+sp3/work/vo16k.raw

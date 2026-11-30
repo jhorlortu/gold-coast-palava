@@ -1,0 +1,62 @@
+[
+ {
+  "id": "cold-open",
+  "vo_in": 0.38,
+  "vo_out": 70.91,
+  "gap_after": "combo1"
+ },
+ {
+  "id": "welcome",
+  "vo_in": 72.24,
+  "vo_out": 99.91,
+  "gap_after": "pin:q1"
+ },
+ {
+  "id": "q1",
+  "vo_in": 101.24,
+  "vo_out": 162.46,
+  "gap_after": "pin:q2"
+ },
+ {
+  "id": "q2",
+  "vo_in": 163.79,
+  "vo_out": 245.5,
+  "gap_after": "pin:q3"
+ },
+ {
+  "id": "q3",
+  "vo_in": 246.83,
+  "vo_out": 305.01,
+  "gap_after": "pin:q4"
+ },
+ {
+  "id": "q4",
+  "vo_in": 306.34,
+  "vo_out": 397.34,
+  "gap_after": "pin:q5"
+ },
+ {
+  "id": "q5",
+  "vo_in": 398.67,
+  "vo_out": 487.47,
+  "gap_after": "pin:q6"
+ },
+ {
+  "id": "q6",
+  "vo_in": 488.8,
+  "vo_out": 537.15,
+  "gap_after": "beat:whowon"
+ },
+ {
+  "id": "verdict",
+  "vo_in": 538.48,
+  "vo_out": 582.55,
+  "gap_after": "signoff"
+ },
+ {
+  "id": "close",
+  "vo_in": 583.88,
+  "vo_out": 589.34,
+  "gap_after": "outro"
+ }
+]

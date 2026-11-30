@@ -1,0 +1,170 @@
+[
+ {
+  "file": "/home/user/gcp/sp3/work/score/cold.wav",
+  "T": 0.0,
+  "db": -17,
+  "len": 72.83,
+  "fadein": 1.0,
+  "fade": 1.2
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q1.wav",
+  "T": 118.8,
+  "db": -21,
+  "len": 62.42,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q2.wav",
+  "T": 184.62,
+  "db": -21,
+  "len": 82.91,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q3.wav",
+  "T": 270.93,
+  "db": -21,
+  "len": 59.38,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q4.wav",
+  "T": 333.71,
+  "db": -21,
+  "len": 92.2,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q5.wav",
+  "T": 429.31,
+  "db": -21,
+  "len": 90.0,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/q6.wav",
+  "T": 522.71,
+  "db": -21,
+  "len": 49.45,
+  "fadein": 2.5,
+  "fade": 2.0
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 113.15,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 116.15,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 178.97,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 181.97,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 265.28,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 268.28,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 328.06,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 331.06,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 423.66,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 426.66,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 517.06,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 520.06,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/riser.wav",
+  "T": 570.46,
+  "db": -14,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp3/work/score/hit.wav",
+  "T": 573.46,
+  "db": -10,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ }
+]

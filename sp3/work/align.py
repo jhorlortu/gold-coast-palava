@@ -1,0 +1,55 @@
+# Special No. 3: transcript.json for cues and captions. The words come from the script AS SPOKEN (vo_spoken.txt:
+# correct names and spellings), the times from Whisper on the mastered VO (transcript_raw.json, vo_final.wav time).
+# difflib matches script tokens to Whisper tokens per section; unmatched words are interpolated between matched
+# neighbours; any word start sitting in silence snaps to the next speech onset. Section spans come from edl_vo.json.
+import json, re, difflib, numpy as np
+W = "/home/user/gcp/sp3/work"
+RAW = json.load(open(f"{W}/transcript_raw.json"))
+WH = [w for s in RAW["segments"] for w in s["words"]]
+R = json.load(open(f"{W}/edl_vo.json"))
+SEC = [(r["section"], r["out_start"] + 0.5, r["out_start"] + 0.5 + r["out_dur"]) for r in R if "out_start" in r]
+TXT, cur = {}, None
+for l in open(f"{W}/vo_spoken.txt"):
+    if l.startswith("# "): continue
+    if l.startswith("## "): cur = l[3:].strip(); TXT[cur] = ""; continue
+    if cur: TXT[cur] += " " + l.strip()
+norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+NUMS = {"19": "nineteen", "11": "eleven", "24th": "twentyfourth", "41": "fortyone", "100": "hundred", "400": "fourhundred", "500": "fivehundred",
+        "20": "twenty", "8": "eight", "5": "five", "78": "seventyeight", "2000s": "twothousands", "27": "twentyseven", "10th": "tenth"}
+def wnorm(x):
+    k = norm(x); return NUMS.get(k, k)
+p = np.fromfile(f"{W}/vo16k.raw", np.int16).astype(np.float32)
+rms = np.sqrt(np.convolve(p ** 2, np.ones(160) / 160, "same")[::160] + 1e-9); thr = np.percentile(rms[rms > 1], 20) * 2.5
+segs = []
+for sid, a, b in SEC:
+    toks = TXT[sid].split()
+    wh = [w for w in WH if a - 0.6 <= w["s"] <= b + 0.2]
+    sm = difflib.SequenceMatcher(None, [wnorm(t) for t in toks], [wnorm(w["w"]) for w in wh], autojunk=False)
+    tim = [None] * len(toks); matched = 0
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for q in range(i2 - i1): tim[i1 + q] = (wh[j1 + q]["s"], wh[j1 + q]["e"]); matched += 1
+        elif tag == "replace" and j2 > j1:
+            s0, e0 = wh[j1]["s"], wh[j2 - 1]["e"]; n = i2 - i1
+            for q in range(n): tim[i1 + q] = (s0 + (e0 - s0) * q / n, s0 + (e0 - s0) * (q + 1) / n)
+    known = [i for i, t in enumerate(tim) if t]
+    for i in range(len(toks)):
+        if tim[i]: continue
+        lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
+        t0 = tim[lo][1] if lo is not None else a; t1 = tim[hi][0] if hi is not None else b
+        nl = lo if lo is not None else -1; nh = hi if hi is not None else len(toks); fr = (i - nl) / (nh - nl)
+        s_ = t0 + (t1 - t0) * fr; tim[i] = (s_, s_ + max(0.12, (t1 - t0) / (nh - nl)))
+    words = []
+    for t, (s_, e_) in zip(toks, tim):
+        s_ = max(a, min(s_, b - 0.05)); i = int(s_ * 100)
+        if (rms[i:i + 12] < thr).all():
+            j = i
+            while j < len(rms) - 1 and rms[j] < thr and j < int(b * 100): j += 1
+            s_ = j / 100 - 0.03
+        words.append({"w": " " + t, "s": round(s_, 3), "e": round(max(e_, s_ + 0.08), 3), "p": 1.0})
+    for k in range(1, len(words)):
+        if words[k]["s"] < words[k - 1]["s"]: words[k]["s"] = words[k - 1]["s"] + 0.01
+    segs.append({"start": words[0]["s"], "end": words[-1]["e"], "text": TXT[sid].strip(), "words": words})
+    print(f"{sid:10} {len(toks):4} words, {matched} matched exactly ({100 * matched / len(toks):.0f}%)")
+json.dump({"duration": RAW["duration"], "segments": segs}, open(f"{W}/transcript_aligned.json", "w"), indent=1)
+json.dump({"duration": RAW["duration"], "segments": segs}, open(f"{W}/transcript.json", "w"), indent=1)
