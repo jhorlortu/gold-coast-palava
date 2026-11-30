@@ -12,6 +12,9 @@ SR = 48000
 MAXP, SECTION_GAP, FADE = 1.0, 1.6, 0.012
 
 # (start, end, gap_before, note). w: prefix = cut at a word boundary (tighter search window)
+_n = len(subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout) // 4
+PICK0 = _n / SR + 2.0      # where the pickup starts in the combined source (decoded raw length + 2 s)
+PICK_GAIN = 10 ** (1.7 / 20)   # pickup measured 1.7 dB quieter than the session
 SECTIONS = [
  ("cold-open", [
   (26.69, "w54.67", None, "At nineteen minutes ... down to home addresses"),
@@ -37,8 +40,7 @@ SECTIONS = [
   (303.11, 314.78, 0.55, "She later said ... told only to be careful. According to FBI ... CIA officers  [retake]"),
   (317.72, 322.02, 0.30, "and of the Ghanaians reporting to them ... he answered  [retake]"),
   (327.83, 347.65, 0.45, "Yes you can ... overthrow the government"),
-  (350.09, "w354.09", 0.70, "The CIA's own internal study ... she was the first known  [take 1]"),
-  ("w367.61", 371.33, 0.04, "CIA employee to spy for an AMERICAN intelligence service  [take 3; script says AFRICAN]"),
+  (PICK0 + 2.75, PICK0 + 10.75, 0.70, "The CIA's own internal study ... to spy for an African intelligence service  [client pickup, 30 Nov]"),
  ]),
  ("q3", [
   (374.33, 403.83, None, "Aba asked how it ended ... FBI agents arrested him"),
@@ -81,6 +83,10 @@ SECTIONS = [
 
 pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                                    capture_output=True).stdout, np.float32).copy()
+# the client's pickup line (src/pickup_african.m4a) is appended after the session, 2 s of silence apart
+PICK = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", SRC.replace("vo_raw.m4a", "pickup_african.m4a"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                                    capture_output=True).stdout, np.float32)
+pcm = np.concatenate([pcm, np.zeros(2 * SR, np.float32), PICK * PICK_GAIN])
 hop = SR // 100
 e = np.sqrt(np.convolve(pcm ** 2, np.ones(hop) / hop, "same")[::hop] + 1e-12)
 db = 20 * np.log10(e + 1e-12)

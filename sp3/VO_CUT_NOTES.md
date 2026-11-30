@@ -21,17 +21,13 @@ Spoken title ("One for Eight…") removed.
 
 Sections are separated by 1.6 s in this file. In the video they are split at these points for the pinned cards.
 
-## Must fix: needs a pickup recording
-1. **4:01 — "spy for an *American* intelligence service."** The script (and the record) says ***African***. All three
-   takes in the recording say "American", so it can't be fixed by cutting. Please record this one sentence:
-   > "The CIA's own internal study later recorded that she was the first known CIA employee to spy for an African intelligence service."
-
-   (The current cut joins "…she was first known" from take 1 to "CIA employee…" from take 3, and still has "American".)
+## Fixed with the client's pickup (30 Nov)
+1. **3:57 — "…the first known CIA employee to spy for an *African* intelligence service."** Replaced by the client's
+   pickup recording (`src/pickup_african.m4a`, +1.7 dB to match the session), through the same enhancement and master.
 
 ## Please listen and confirm
 2. **5:06 — "Amo, The *Discerning*".** Whisper hears "The *Descendant*" (low confidence either way). If it is "Descendant", that line needs a pickup too.
 3. **3:08–3:12 — "…at her house | noticed a photograph…"** The joint lands mid-sentence (take 1 → take 2). Check that it sounds natural.
-4. **3:57–4:01 — "first known | CIA employee"**: the same kind of joint. It goes away if you record the pickup above.
 
 ## Kept as recorded (small differences from the script; say if you want pickups)
 - 3:01 "ready to make the best **out** of it" (script: "best of it")
