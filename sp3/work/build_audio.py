@@ -79,13 +79,14 @@ for i, c in enumerate(sfx):
     d = int(round(c["T"] * 1000))
     L = min(c.get("len") or 1e9, flen(c["file"]))
     # ease in quickly, ease out slowly on an S-curve so every effect melts into the mix; whole bus 3 dB lower
-    fi = c.get("fadein", min(0.04, L / 6)); fo = c.get("fade", max(min(0.45 * L, 1.8), min(0.4, L * 0.6)))
+    L = max(0.06, L)   # guard: a cue whose length came out tiny or negative (e.g. a typing bubble that lands at once)
+    fi = min(c.get("fadein", min(0.04, L / 6)), L / 2); fo = max(0.01, min(c.get("fade", max(min(0.45 * L, 1.8), min(0.4, L * 0.6))), L - fi))
     f.append(f"[sx{i}]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fi:.3f}:curve=qsin,afade=t=out:st={max(0, L - fo):.3f}:d={fo:.3f}:curve=hsin,volume={c.get('db',-12) - 3}dB,adelay={d}|{d},apad=whole_dur={TOTAL}[fx{i}]")
 labels = ["voice", "music"] + [f"sg{i}" for i in range(len(sp))] + [f"fx{i}" for i in range(len(sfx))]
 f.append("".join(f"[{l}]" for l in labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{TOTAL},apad=whole_dur={TOTAL}[mix]")
 raw = f"{W}/mix.raw.wav"
 open(f"{W}/mix.filter", "w").write(";\n".join(f))
-subprocess.run(["ffmpeg", "-hide_banner", "-y", "-loglevel", "error", *inputs, "-filter_complex_script", f"{W}/mix.filter", "-map", "[" + os.environ.get("BUS", "mix") + "]", "-c:a", "pcm_s24le", raw], check=True)
+subprocess.run(["ffmpeg", "-hide_banner", "-y", "-loglevel", "warning", *inputs, "-filter_complex_script", f"{W}/mix.filter", "-map", "[" + os.environ.get("BUS", "mix") + "]", "-c:a", "pcm_s24le", raw], check=True)
 
 # Two-pass loudness to -14 LUFS / -1.5 dBTP
 sys.path.insert(0, "/home/user/video-studio")
