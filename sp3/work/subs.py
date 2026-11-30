@@ -26,6 +26,10 @@ def fix(s):
     return s
 vo = [p for p in plan["parts"] if p["kind"] == "vo"]
 def toT(time):
+    for p in vo:                                   # just before a cut: the word opens the next piece (Ed4 fix)
+        if p["vo_in"] - 0.08 <= time < p["vo_in"]: return p["T0"], p["id"]
+    for p in vo:
+        if p["vo_in"] <= time < p["vo_out"]: return p["T0"] + (time - p["vo_in"]), p["id"]
     for p in vo:
         if p["vo_in"] - 0.05 <= time <= p["vo_out"] + 0.05: return p["T0"] + (time - p["vo_in"]), p["id"]
     return None, None
@@ -64,14 +68,14 @@ def covered(a, b):
     return tot / max(0.01, b - a)
 lines, shown, hidden = [], 0, 0
 for i, c in enumerate(cues):
-    start = c[0]["s"] - 0.03
+    start = c[0]["s"] - 0.01
     end = c[-1]["e"] + 0.45
     if i + 1 < len(cues): end = min(end, cues[i + 1][0]["s"] - 0.04)
     shown += 1
     # words appear as they are spoken: one event per word, each adding the next word
     for k, w in enumerate(c):
-        a0 = start if k == 0 else w["s"] - 0.02
-        a1 = c[k + 1]["s"] - 0.02 if k + 1 < len(c) else end
+        a0 = start if k == 0 else w["s"] - 0.005
+        a1 = c[k + 1]["s"] - 0.005 if k + 1 < len(c) else end
         if a1 - a0 < 0.02: continue
         txt = fix(" ".join(x["w"] for x in c[:k + 1])) + ("{\\alpha&HFF&} " + fix(" ".join(x["w"] for x in c[k + 1:])) if k + 1 < len(c) else "")
         ml, mr = margins(c[0]["s"]); lines.append(f"Dialogue: 0,{ts(a0)},{ts(a1)},Sub,,{ml},{mr},0,,{txt}")
