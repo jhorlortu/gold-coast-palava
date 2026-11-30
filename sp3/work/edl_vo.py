@@ -94,7 +94,10 @@ def cut_in(x):
     return quiet(x - 0.22, x - 0.02)
 
 def cut_out(x):
-    if isinstance(x, str): t = float(x[1:]); return quiet(t - 0.02, t + 0.09)
+    if isinstance(x, str):   # word end: run on to the first real silence (sibilants trail off below Whisper's end time)
+        t = float(x[1:]); i = int(t * 100)
+        while db[i] > -55 and i < int((t + 0.4) * 100): i += 1
+        return i / 100 + 0.02
     return quiet(x + 0.03, x + 0.28)
 
 def cap_pauses(a, b):
@@ -115,7 +118,13 @@ def piece(a, b):
     x = pcm[int(a * SR):int(b * SR)].copy(); f = int(FADE * SR)
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
 
-def sil(t): return np.zeros(int(t * SR), np.float32)
+ROOM = pcm[int(615 * SR):int(633 * SR)].copy()   # 18 s of the session's own room tone (long pause at 10:15)
+def sil(t):
+    """a pause filled with room tone, so the background never drops to digital silence at a joint"""
+    n = int(t * SR); x = ROOM[:n].copy() if n <= len(ROOM) else np.resize(ROOM, n)
+    f = min(int(0.02 * SR), n // 2)
+    if f: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+    return x
 
 master, stems, report, t = [], {}, [], 0.0
 for si, (name, spans) in enumerate(SECTIONS):
@@ -123,8 +132,9 @@ for si, (name, spans) in enumerate(SECTIONS):
     for (a, b, gap, note) in spans:
         A, B = cut_in(a), cut_out(b)
         if gap is not None: sec.append(sil(gap))
+        here = 0.5 + sum(len(m) for m in master) / SR + (SECTION_GAP if si else 0) + sum(len(p) for p in sec) / SR
         for (x, y) in cap_pauses(A, B): sec.append(piece(x, y))
-        report.append({"section": name, "src_in": A, "src_out": B, "note": note})
+        report.append({"section": name, "src_in": A, "src_out": B, "out_at": round(here, 2), "note": note})
     s = np.concatenate(sec); stems[name] = s
     if si: master.append(sil(SECTION_GAP))
     secstart = sum(len(m) for m in master) / SR

@@ -62,3 +62,6 @@ reels/*/sfx.json
 sp3/work/rms_db.npy
 sp3/src/*_pre.wav
 sp3/src/vo/*_pre.wav
+sp3/src/vo_final.wav
+sp3/src/vo/*.wav
+sp3/src/vo_cut_pre.wav
