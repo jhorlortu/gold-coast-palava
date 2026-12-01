@@ -75,3 +75,5 @@ sp3/build/hf/
 sp3/build/remotion/
 sp3/work/conf/
 sp3/work/mix.filter
+ed5/work/*.raw
+ed5/work/*.wav
