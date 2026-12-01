@@ -82,6 +82,8 @@ def ops_for(ut, a, b):
         i, j = pi, pj
     return sorted(kept), sorted(ins)
 
+# manual pins (heard in review): clause k may only use takes inside this source window (seconds)
+PIN = {72: (559, 571), 73: (559, 571), 74: (559, 571)}
 cands = []
 for k, u in enumerate(units):
     ut = u['tok']; n = len(ut); found = []
@@ -90,9 +92,10 @@ for k, u in enumerate(units):
     for j in starts:
         lo = max(0, j - 2); hi = min(len(TT), j + n + 8)
         sc, a, b, cov = align(ut, lo, hi)
-        if cov < 0.6 or sc < 0.1 or (a, b) in seen: continue
+        if (cov < 0.6 or sc < 0.1) and not (k in PIN and PIN[k][0] <= TW[a]['s'] <= PIN[k][1]) or (a, b) in seen: continue
         seen.add((a, b)); found.append({'score': round(float(sc), 3), 'a': int(a), 'b': int(b), 'cov': round(float(cov), 2)})
     # keep the best alignment per distinct region
+    if k in PIN: found = [f for f in found if PIN[k][0] <= TW[f['a']]['s'] <= PIN[k][1]]
     found.sort(key=lambda x: -x['score']); keep = []
     for f in found:
         if all(abs(f['a'] - g['a']) > 3 for g in keep): keep.append(f)

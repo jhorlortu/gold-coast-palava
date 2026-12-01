@@ -23,6 +23,8 @@ def quiet(a, b):
 # 1) word index sets per clause
 def stumble(i):
     t = norm(M[i]['w']); return bool(t) and any(norm(M[j]['w']) == t for j in range(i + 1, min(len(M), i + 4)))
+EXTRA_AFTER = {17: (74.2, 74.95)}      # "Our lead:" (Whisper heard "Alit") after "Page one … question."
+EXTRA_TEXT = {17: 'Our lead'}
 pieces = []   # list of lists of word indices that play contiguously
 for r in R:
     idx = sorted(set(r['kept']) | set(r['ins']))
@@ -42,10 +44,10 @@ for r in R:
             if last + 1 < len(M) and M[last + 1]['s'] - M[last]['e'] < 0.35 and M[last + 1]['s'] - M[last]['s'] < 1.5: last += 1; idx.append(last)
             else: break
     prev = pieces[-1] if pieces else None
-    if prev and idx[0] - prev['idx'][-1] <= 4 and idx[-1] > prev['idx'][-1] and idx[0] > prev['idx'][0] and r['sec'] == prev['sec']:
+    if prev and prev['ks'][-1] not in EXTRA_AFTER and idx[0] - prev['idx'][-1] <= 4 and idx[-1] > prev['idx'][-1] and idx[0] > prev['idx'][0] and r['sec'] == prev['sec']:
         # same take continues (or the takes overlap): join without a cut and never repeat a word
-        gap = [i for i in range(prev['idx'][-1] + 1, idx[0]) if not stumble(i)]
-        prev['idx'] += gap + [i for i in idx if i > prev['idx'][-1]]; prev['end'] = r['end']; prev['ks'].append(r['k'])
+        # words between two clauses of the same take are leftovers (false starts like "On the 13th…"): never kept
+        prev['idx'] += [i for i in idx if i > prev['idx'][-1]]; prev['end'] = r['end']; prev['ks'].append(r['k'])
     else:
         pieces.append({'idx': idx, 'sec': r['sec'], 'end': r['end'], 'ks': [r['k']], 'comma': not r['end']})
 # 2) source spans per piece (split at removed words and long hesitations)
@@ -76,6 +78,10 @@ for pi, p in enumerate(pieces):
         else:
             out.append(seg(a, b)); edl.append({'piece': pi, 'src': [round(a, 3), round(b, 3)], 'text': ' '.join(M[i]['w'].strip() for i in run)})
         if ri < len(runs) - 1: out.append(sil(0.45))
+    for k in p['ks']:                    # words the recogniser missed but the client said (heard in review)
+        if k in EXTRA_AFTER:
+            a0, b0 = EXTRA_AFTER[k]; a = quiet(a0 - 0.1, a0 + 0.1); b = quiet(b0 - 0.1, b0 + 0.15)
+            out += [sil(0.32), seg(a, b)]; edl.append({'piece': pi, 'src': [round(a, 3), round(b, 3)], 'text': '(added) ' + EXTRA_TEXT[k]})
     nxt = pieces[pi + 1] if pi + 1 < len(pieces) else None
     out.append(sil(1.4 if nxt and nxt['sec'] != p['sec'] else 0.6 if p['end'] else 0.32))
 y = np.concatenate(out)

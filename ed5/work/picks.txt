@@ -1,185 +1,185 @@
-  0 s1    2.18-   4.56 q0.97 c1.00 t1 | Tonight, it is raining on the louvers at the nest.
-  1 s1    5.12-   9.76 q0.89 c1.00 t1 | That heavy June -style rain that makes Accra sound like one big typewriter.
-  2 s1   10.68-  13.54 q1.00 c1.00 t1 | And on the shared table, under a single desk lamp,
-  3 s1   13.80-  16.74 q1.00 c1.00 t1 | somebody has laid four brown folders side by side,
-  4 s1   17.18-  19.56 q1.00 c1.00 t1 | each labelled with a year and a room.
-  5 s1   20.32-  22.84 q1.00 c1.00 t1 | On each folder sits a yellow sticky note.
-  6 s1   23.30-  26.38 q1.00 c1.00 t1 | And every note answers the same question a little differently.
-  7 s1   26.94-  30.46 q1.00 c1.00 t1 | Whose handwriting that is i will tell you before we close
-  8 s1   30.46-  35.46 q0.63 c0.83 t1 | my people what a go on
-  9 s1   35.46-  39.80 q0.96 c1.00 t2 | i am kofi the editor this is the gold coast palaver
- 10 s1   39.80-  43.26 q0.94 c1.00 t1 | and this fifth edition costs about 50 megabytes
- 11 s1   43.26-  45.12 q0.41 c0.71 t1 | so if it cost you data
- 12 s1   45.12-  48.82 q1.00 c1.00 t1 | sit down well because tonight we carry a heavy story
- 13 s1   55.62-  58.18 q1.00 c1.00 t2 | If you missed our third edition, go back for it first
- 14 s1   58.18-  60.48 q1.00 c1.00 t1 | because there I told you that Amo,
- 15 s1   60.54-  64.64 q1.00 c1.00 t1 | the discerning, has a closest friend whose story was still to come.
- 16 s1   65.16-  66.38 q1.00 c1.00 t5 | Tonight it comes.
- 17 s2   70.24-  73.40 q0.94 c1.00 t1 | Page 1. And every headline is a question.
- 18 s2   74.02-  96.80 q0.94 c1.00 t2 | Our lead. killed Who killed three high court judges and a retired army officer on the nigh
- 19 s2   97.26- 101.20 q1.00 c1.00 t1 | And why does Ghana still give that question more than one answer?
- 20 s2  101.20- 105.70 q1.00 c1.00 t1 | What did a rainstorm save that the killers meant to burn?
- 21 s2  106.42- 111.56 q0.94 c1.00 t1 | Why did the man, an official board called the mastermind, never stand the trial?
- 22 s2  112.64- 114.78 q1.00 c1.00 t1 | And tucked in the corner like a classified ad,
- 23 s2  115.34- 121.50 q1.00 c1.00 t2 | in this whole case, what has no court in Ghana ever been asked to decide?
- 24 s3  128.14- 132.06 q1.00 c1.00 t4 | To understand that night, start six months earlier.
- 25 s3  135.62- 142.60 q0.80 c0.94 t3 | On the 31st of December 1981, Flight Lieutenant Jerry Rollins overthrew the elected govern
- 26 s3  187.04- 191.90 q0.97 c1.00 t3 | and his Provisional National Defense Council called its rule a revolution,
- 27 s3  192.38- 200.20 q1.00 c1.00 t1 | with people's tribunals set up beside the ordinary courts
- 28 s3  200.20- 204.06 q0.76 c0.90 t1 | and the night's curfew enforced by soldiers in army jeeps.
- 29 s3  225.38- 228.78 q1.00 c1.00 t39 | Meet the Four,
- 30 s3  229.02- 234.40 q0.71 c1.00 t1 | Justice Cecilia Krantin -Addo, 46, born at Assin -Insuta,
- 31 s3  234.68- 238.80 q0.95 c1.00 t1 | a High Court Judge since 1975, and a mother of 3.
- 32 s3  239.60- 245.48 q0.60 c0.89 t1 | Justice Fred Pokusakodye, 54, a father of 5,
- 33 s3  245.74- 254.20 q1.00 c1.00 t2 | who as a schoolboy in 1948 was dismissed for joining the strike over the arrest of the Big
- 34 s3  255.06- 260.10 q0.14 c0.67 t1 | Justice Kojo Ejei Ejapong, 55, from Oyoko Inashanti,
- 35 s3  260.60- 264.50 q0.91 c1.00 t1 | a father of 10, whose youngest child was 3 months old,
- 36 s3  265.02- 268.10 q0.72 c0.88 t1 | and Major Sam Akwa, retired from the army,
- 37 s3  268.74- 272.42 q0.96 c1.00 t1 | a father of five, and director of personnel at Gihok,
- 38 s3  272.68- 274.60 q1.00 c1.00 t1 | the state's industrial holding company.
- 39 s3  277.76- 279.38 q1.00 c1.00 t1 | What did they have in common?
- 40 s3  279.92- 288.20 q1.00 c1.00 t2 | The Reconciliation Commission later wrote that the judges had sat on cases involving peopl
- 41 s3  288.20- 295.38 q0.82 c1.00 t1 | and had ordered releases, and that Justice Mrs. Krantin Adol had dismissed a case brought 
- 42 s3  296.18- 303.12 q0.70 c0.88 t1 | At Gihok, Major Akwa had signed the dismissal notice of a union leader named Joachim Amate
- 43 s3  306.78- 311.20 q0.94 c1.00 t1 | By June 1982, Amate Kwe sat on the ruling council.
- 44 s4  346.16- 348.44 q0.39 c0.71 t17 | On Wednesday 30 June 1982,
- 45 s4  348.82- 352.86 q1.00 c1.00 t2 | the last night before Republic Day, Accra lay under curfew.
- 46 s4  352.86- 358.46 q0.94 c1.00 t2 | And between nine and a half past, ten armed men went from door to door.
- 47 s4  366.28- 373.74 q0.67 c0.89 t1 | At Justice at Japan's house near Ridge, the visitor said Justice Krantanyado had been take
- 48 s4  380.28- 385.72 q0.91 c1.00 t1 | And as his son Kwabna then 19
- 49 s4  385.72- 389.98 q0.86 c1.00 t1 | later told Joy News, the judge asked for his native sandals,
- 50 s4  390.98- 396.18 q0.82 c0.93 t1 | the kind worn to funerals, and stepped out in his white shortened singlet.
- 51 s4  397.02- 399.16 q1.00 c1.00 t1 | His supper left unfinished on the table.
- 52 s4  400.10- 406.28 q0.85 c0.94 t1 | At Jowulu, a man in a smock told Mrs. Jemima Akwa he had come in a broadcasting vehicle,
- 53 s4  406.66- 409.58 q1.00 c1.00 t1 | carried a pass that took him anywhere during curfew
- 54 s4  409.58- 412.08 q1.00 c1.00 t1 | and that her husband was wanted at Burma camp.
- 55 s4  415.50- 418.60 q1.00 c1.00 t1 | All four were driven east onto the Accra plains
- 56 s4  418.60- 421.08 q0.93 c1.00 t1 | to the Bundazi military firing range and shot.
- 57 s4  421.64- 424.80 q1.00 c1.00 t1 | Their bodies were doused in petrol and set alight
- 58 s4  424.80- 428.46 q1.00 c1.00 t1 | to hide what had been done and then the sky opened.
- 59 s4  429.78- 433.16 q1.00 c1.00 t1 | A rainstorm put the fires out before they could finish,
- 60 s4  433.32- 436.22 q1.00 c1.00 t1 | and days later, the charred remains were found.
- 61 s4  437.74- 439.82 q0.15 c0.62 t1 | pain me yo, yo. but hear this,
- 62 s4  440.36- 442.92 q0.96 c1.00 t1 | the rain did what the curfew could not do.
- 63 s4  443.20- 444.56 q1.00 c1.00 t1 | It kept the evidence.
- 64 s4  450.86- 459.98 q1.00 c1.00 t1 | Chairman Rawlings condemned what he called, hideous acts of terrorism, and denied that he 
- 65 s4  505.12- 508.84 q0.96 c1.00 t3 | On the 15th of July, a special investigation board was set up,
- 66 s4  509.10- 512.20 q0.70 c0.89 t2 | chaired by a former Chief Justice Samuel Azucrab
- 67 s4  512.20- 517.36 q0.97 c1.00 t2 | and its police team, led by Chief Superintendent Jacob Jeboni Yidana,
- 68 s4  517.60- 519.18 q1.00 c1.00 t1 | broke the case with a logbook.
- 69 s4  523.10- 526.94 q0.77 c0.91 t1 | Soldiers had taken new Fiat Campagnola jeeps out of Temaport,
- 70 s4  527.08- 538.48 q1.00 c1.00 t1 | and after about three months of searching the vehicle log,
- 71 s4  538.72- 542.56 q1.00 c1.00 t1 | detectives found the signature of Lance Corporal Samuel Amedeka.
- 72 s4  560.82- 563.62 q1.00 c1.00 t2 | Then came the other names, Michael Senya,
- 73 s4  564.16- 567.62 q0.88 c1.00 t2 | Johnny Jandu, Tekbo Hekli, and the man above them,
- 74 s4  568.04- 568.66 q0.39 c1.00 t10 | Amar Tekwe.
- 75 s4  572.60- 576.48 q0.95 c1.00 t10 | On the 1st of July 1982, the day after the abductions,
- 76 s4  576.80- 585.16 q0.97 c1.00 t3 | in Buenos Aires, General Reinaldo Bignoni took charge of a military junta that had just lo
- 77 s4  641.02- 643.26 q1.00 c1.00 t2 | Argentina's question was the same as ours.
- 78 s4  643.58- 650.04 q1.00 c1.00 t2 | Who gave the orders? And three years later, a civilian court there put the junta's own com
- 79 s5  657.38- 662.94 q0.97 c1.00 t2 | Now the palaver, and I will take you through the four rooms in the order their doors opene
- 80 s5  664.56- 667.46 q0.90 c1.00 t4 | Room 1, the Investigation Board.
- 81 s5  667.80- 673.46 q1.00 c1.00 t2 | It found that the plot was hatched with the connivance of members of the council,
- 82 s5  673.78- 691.04 q0.88 c1.00 t1 | recommended 10 people for persecution, and named Captain Kojo Chikata,
- 83 s5  691.24- 694.78 q0.95 c1.00 t1 | the PNBC's National Security Chief. as the mastermind.
- 84 s5  695.94- 701.14 q1.00 c1.00 t1 | It also said it found no evidence that Chairman Rawlings or his wife knew in advance.
- 85 s5  704.52- 707.92 q0.65 c1.00 t1 | Room 2 The Attorney General, George Akins
- 86 s5  707.92- 711.70 q1.00 c1.00 t1 | He published the board's report with his own commentary,
- 87 s5  712.52- 715.56 q1.00 c1.00 t1 | prosecuted five men and declined to prosecute others.
- 88 s5  715.94- 720.24 q0.90 c1.00 t1 | Captain Chikata among them calling the evidence against them tenors
- 89 s5  720.24- 723.98 q0.81 c1.00 t1 | because it rests mainly on Amate Kuei's words.
- 90 s5  727.16- 732.02 q0.90 c1.00 t2 | Room 3, the National Public Tribunal, chaired by George Ajekum,
- 91 s5  740.86- 744.18 q0.95 c1.00 t3 | at the Old State House from the 20th of July.
- 92 s5  745.60- 749.04 q0.82 c1.00 t1 | In that room, Amate Kuei named Captain Chikata.
- 93 s5  749.58- 752.28 q0.92 c1.00 t1 | Captain Chikata gave evidence and denied it.
- 94 s5  752.36- 755.52 q0.64 c1.00 t1 | And Amar Tekwe declined to cross -examine him.
- 95 s5  757.02- 760.84 q0.89 c1.00 t1 | On the 9th of August, Tekbo Hekli refused to open his defense.
- 96 s5  761.30- 763.60 q0.76 c0.89 t1 | I am not a medra, he told the tribunal,
- 97 s5  763.84- 765.64 q1.00 c1.00 t1 | but there is a brain behind this,
- 98 s5  765.78- 769.08 q0.97 c1.00 t1 | a national assignment authorized by the PNDC.
- 99 s5  798.60- 803.54 q0.97 c1.00 t3 | On Monday, the 15th of August, all five were found guilty and sentenced to death,
-100 s5  803.68- 807.20 q0.68 c0.88 t2 | and four died by firing squad, Amatekwe,
-101 s5  807.46- 812.58 q0.96 c1.00 t2 | Jandu, Senya and Hekli, who had in fact been shot two days before the verdict,
-102 s5  813.18- 815.70 q1.00 c1.00 t1 | under a separate sentence over a June jailbreak,
-103 s5  816.14- 821.02 q1.00 c1.00 t1 | which the Reconciliation Commission called a gross violation of his right to a fair trial.
-104 s5  844.42- 847.90 q0.84 c1.00 t2 | Amadeka escaped in that jailbreak and Kwamina Ahoy
-105 s5  847.90- 853.64 q1.00 c1.00 t3 | who served in that government wrote in 2020 that he is believed to be still outside Ghana.
-106 s5  861.58- 862.74 q0.79 c1.00 t7 | Then came a tip.
-107 s5  899.00- 901.10 q0.91 c1.00 t3 | On the morning Amate Kwe was executed,
-108 s5  901.72- 904.32 q0.93 c1.00 t6 | Chairman Rollins went to the firing range with a recorder,
-109 s5  904.86- 907.28 q0.96 c1.00 t2 | and later told the commission that Kwe,
-110 s5  907.44- 910.96 q0.83 c1.00 t1 | tied to the stick, pronounced Captain Chikata innocent.
-111 s5  911.68- 915.76 q1.00 c1.00 t1 | The Daily Graphic reported that the condemned man had cleared him.
-112 s5  916.98- 925.94 q0.92 c0.96 t1 | But a witness at the range told the commission that what he heard on the tape was Quay ask
-113 s5  926.74- 931.78 q1.00 c1.00 t1 | The commission concluded that the longer version played to journalists must have been doct
-114 s5  936.66- 942.96 q0.91 c1.00 t1 | Room 4, 21 years later. the National Reconciliation Commission set up under President Kufo
-115 s5  963.94- 975.78 q0.93 c1.00 t14 | On Thursday the 12th of February 2004,
-116 s5  976.72- 981.20 q0.94 c1.00 t2 | under subpoena, Rollins came before it at the old parliament house,
-117 s5  981.54- 986.04 q0.95 c1.00 t1 | with crowds pressing at the gates. For about 30 minutes,
-118 s5  986.28- 988.14 q1.00 c1.00 t1 | he said he no longer had the tape
-119 s5  988.14- 995.34 q0.96 c1.00 t1 | and had last had it when Captain Chikata needed it for a libel case.
-120 s5  998.71-1004.24 q0.89 c1.00 t2 | That June, ex -Copran Matthew Adabuga, who said he took part in the 1981 coup,
-121 s5 1019.26-1022.28 q0.94 c1.00 t2 | insisted that Rawlings and Captain Chikata were the real killers,
-122 s5 1022.48-1027.24 q0.96 c1.00 t1 | and that he was with Rawlings when Amate Kwe came to report the job done.
-123 s5 1028.32-1034.54 q0.92 c1.00 t1 | Captain Chikata's lawyer, Obeda Samoa, attacked his credibility and put to him Kwe's own s
-124 s5 1034.84-1037.02 q1.00 c1.00 t1 | which placed Adabuga nowhere near.
-125 s5 1037.02-1045.64 q0.94 c1.00 t2 | In its report of October 2004, the commission called the captain a co -conspirator and poi
-126 s5 1046.90-1050.42 q0.98 c1.00 t2 | Without Chairman Rawlings' express orders or tacit approval,
-127 s5 1050.68-1055.16 q0.94 c1.00 t2 | it said, the operational pass would not have been issued to America and his gang.
-128 s5 1093.54-1095.40 q1.00 c1.00 t2 | Both men denied it to the end.
-129 s5 1096.26-1102.26 q0.97 c1.00 t2 | Captain Chikata told the commission he was in no way involved in any conspiracy to kidnap 
-130 s5 1102.88-1108.44 q1.00 c1.00 t1 | And that the board had turned a murder inquiry into a political conspiracy against him.
-131 s5 1151.82-1158.38 q0.91 c1.00 t2 | Jerry Rollins called the allegations atrocious fabrications.
-132 s5 1158.84-1163.00 q0.80 c1.00 t2 | And when Raymond Arquez's joint news documentary revisited the case in 2018,
-133 s5 1163.44-1166.44 q1.00 c1.00 t2 | he asked why he would want to kill judges years later,
-134 s5 1166.64-1167.82 q0.93 c1.00 t3 | when Tempest had cooled.
-135 s5 1169.44-1172.98 q0.84 c1.00 t1 | Rollins died in 2020. Captain Chikata in 2021.
-136 s5 1173.86-1176.96 q0.96 c1.00 t1 | We print every room, Charlie, and you weigh them.
-137 s6 1189.12-1192.36 q1.00 c1.00 t2 | Then, the danger to a judge came at night
-138 s6 1192.36-1194.04 q1.00 c1.00 t1 | with a curfew pass.
-139 s6 1194.46-1197.64 q1.00 c1.00 t1 | Now, the fight over judges happens in daylight.
-140 s6 1197.64-1207.84 q0.95 c1.00 t2 | On the 1st of September 2025, Gertrude Tokono became the first Chief Justice since 1992 to
-141 s6 1207.84-1211.74 q0.99 c1.00 t1 | through the Constitution's process for stated misbehavior.
-142 s6 1212.14-1218.52 q1.00 c1.00 t2 | And this June and July, the ECOWAS Court and our Supreme Court both threw out her challeng
-143 s6 1219.22-1221.68 q1.00 c1.00 t1 | The government says due process was followed.
-144 s6 1221.90-1226.36 q0.88 c1.00 t1 | The opposition, the MPP, says it fears for the independence of our judiciary.
-145 s6 1227.19-1228.82 q1.00 c1.00 t1 | No verdict from this desk.
-146 s6 1232.32-1239.44 q0.68 c0.90 t5 | On the 30th of July 2026, the 44th Martyrs Day,
-147 s6 1240.06-1246.32 q1.00 c1.00 t1 | judges and lawyers gathered again while three busts in the forecourt of the Supreme Court 
-148 s6 1246.96-1249.58 q0.95 c1.00 t1 | And here is the item in the corner of page 1.
-149 s6 1249.58-1259.76 q0.98 c1.00 t2 | In 44 years, every verdict a court has delivered in this case was against the men who carr
-150 s6 1260.20-1266.46 q1.00 c1.00 t1 | Whether anyone above them gave the order has been answered only by a board and a commissio
-151 s6 1269.10-1272.46 q1.00 c1.00 t1 | Which are not courts. One of the commissioners,
-152 s6 1272.68-1278.38 q0.77 c1.00 t1 | Archbishop Charles Palmer -Backel, told Joy News plainly, ours was not a law court,
-153 s6 1278.64-1283.08 q1.00 c1.00 t2 | and the two men they pointed to died without ever being tried.
-154 s6 1297.00-1300.82 q1.00 c1.00 t1 | So no court in Ghana has ever ruled on who gave the order.
-155 s6 1301.52-1302.20 q0.46 c0.80 t1 | no be a small thing.
-156 s7 1330.36-1355.24 q0.94 c1.00 t2 | Back at the nest, the handwriting on those sticky notes belong to the one member of this t
-157 s7 1355.92-1359.30 q0.97 c1.00 t1 | Her name is Abba, and the nest calls her the restless.
-158 s7 1360.44-1366.00 q0.96 c1.00 t1 | Because for as long as we have known her, she has always talked about leaving Ghana and ne
-159 s7 1366.66-1370.96 q1.00 c1.00 t1 | She came in tonight with the judges' story on her phone and said,
-160 s7 1371.26-1372.58 q1.00 c1.00 t1 | this is exactly why.
-161 s7 1376.88-1379.72 q1.00 c1.00 t1 | Then she did what she always does for her best friend
-162 s7 1379.72-1383.64 q1.00 c1.00 t1 | Amo, the discerning. She read all four folders aloud to him,
-163 s7 1384.00-1384.66 q1.00 c1.00 t2 | page by page.
-164 s7 1385.46-1388.24 q0.91 c1.00 t1 | Near midnight, Amu asked her one question.
-165 s7 1388.62-1393.10 q1.00 c1.00 t1 | In which room did the accuser and the accused ever stand before the same judges?
-166 s7 1394.00-1396.96 q1.00 c1.00 t1 | She checked again and wrote a fifth note.
-167 s7 1397.32-1398.42 q1.00 c1.00 t6 | Only room three.
-168 s7 1403.94-1405.92 q1.00 c1.00 t1 | She has not given up on leaving,
-169 s7 1406.12-1409.16 q1.00 c1.00 t1 | but tonight, she did not close the folders either.
-170 s7 1412.40-1415.06 q0.97 c1.00 t2 | I will tell you more about ABBA in good time.
-171 s8 1419.14-1422.36 q1.00 c1.00 t1 | Before I edited a paper, I worked on security systems.
-172 s8 1422.60-1428.96 q1.00 c1.00 t1 | And the first lesson of that trade is that a lock protects nothing when the danger is the 
-173 s8 1429.46-1433.84 q1.00 c1.00 t1 | A country protects its judges with institutions that work in daylight.
-174 s9 1442.89-1447.60 q1.00 c1.00 t1 | Letters page. And this week's question asks you to connect.
-175 s9 1448.23-1451.90 q1.00 c1.00 t2 | In 1982, the danger to a judge came at night.
-176 s9 1452.47-1457.08 q1.00 c1.00 t1 | In 2026, it comes through courtrooms and comment sections.
-177 s9 1457.66-1464.56 q1.00 c1.00 t2 | What is one thing Ghana should do so that every judge can rule without fear or favour?
-178 s9 1464.56-1468.24 q0.83 c0.92 t1 | Tell us in the comments and I'll pin the most useful answer.
-179 s10 1498.22-1504.38 q0.97 c1.00 t2 | That is the fifth edition of the Gold Coast Palawa,
-180 s10 1504.68-1508.20 q0.53 c0.75 t2 | complete, checked, stamped, priced at about
-181 s10 1509.50-1513.20 q1.00 c1.00 t2 | filed and signed at the NEST 266 Sandpiper Loop
-182 s10 1513.20-1516.64 q1.00 c1.00 t2 | Onipa Enclave and dispatched to Accra, to Kumasi,
-183 s10 1517.14-1519.94 q0.69 c0.89 t2 | to Bungpurugu, to Halfasini and to the world.
-184 s10 1519.94-1521.72 q0.82 c1.00 t4 | Charlie, we go cross
+  0 s1    2.37-   4.53 q0.97 c1.00 t1 | Tonight, it is raining on the louvers at the Nest.
+  1 s1    5.32-   9.72 q0.69 c0.92 t2 | That heavy June star rain that makes Acquah sound like one big typewriter.
+  2 s1   10.99-  13.53 q1.00 c1.00 t1 | And on the shared table, under a single desk lamp,
+  3 s1   13.81-  16.71 q1.00 c1.00 t1 | somebody has laid four brown folders side by side.
+  4 s1   17.60-  19.54 q1.00 c1.00 t1 | Each labelled with a year and a room.
+  5 s1   20.59-  22.79 q1.00 c1.00 t1 | On each folder sits a yellow sticky note.
+  6 s1   23.57-  26.31 q1.00 c1.00 t1 | And every note answers the same question a little differently.
+  7 s1   27.17-  30.47 q1.00 c1.00 t1 | Whose handwriting that is, I will tell you before we close.
+  8 s1   33.76-  35.46 q0.49 c0.83 t1 | My people, where they go on?
+  9 s1   36.24-  39.82 q1.00 c1.00 t4 | I am Kofi, the Editor. This is the Gold Coast Palava.
+ 10 s1   40.40-  42.26 q0.46 c0.75 t1 | And this 5th edition costs about
+ 11 s1   43.52-  45.14 q0.38 c0.71 t1 | So if it costs you data,
+ 12 s1   45.32-  48.81 q1.00 c1.00 t1 | sit down well. Because tonight, we carry a heavy story.
+ 13 s1   55.66-  58.18 q1.00 c1.00 t2 | If you missed our third edition, go back for it first
+ 14 s1   58.18-  60.52 q1.00 c1.00 t1 | because there I told you that Amo,
+ 15 s1   60.52-  64.60 q1.00 c1.00 t1 | the discerning, has a closest friend whose story was still to come.
+ 16 s1   65.02-  66.34 q1.00 c1.00 t4 | Tonight, it comes.
+ 17 s2   70.17-  73.36 q0.94 c1.00 t1 | Page 1. And every headline is a question.
+ 18 s2   89.62-  96.57 q0.81 c0.91 t2 | Who killed three high court judges and a retired army officer? On the night of the 30th of
+ 19 s2   97.64- 101.18 q1.00 c1.00 t1 | And why does Ghana still give that question more than one answer?
+ 20 s2  102.08- 105.70 q1.00 c1.00 t1 | What did a rainstorm save that the killers meant to burn?
+ 21 s2  106.69- 111.51 q0.94 c1.00 t1 | Why did the man, an official board called the mastermind never stand a trial?
+ 22 s2  112.53- 114.75 q1.00 c1.00 t1 | and tucked in the corner like a classified ad.
+ 23 s2  115.73- 121.41 q1.00 c1.00 t2 | In this whole case, What has no court in Ghana ever been asked to decide?
+ 24 s3  176.00- 179.50 q1.00 c1.00 t4 | To understand that night, start six months earlier.
+ 25 s3  179.88- 187.08 q0.91 c1.00 t3 | On the 31st of December 1981, Flight Lieutenant Jerry Rawlins overthrew the elected govern
+ 26 s3  187.75- 191.93 q0.91 c1.00 t3 | And its Provisional National Defense Council called its rule a revolution,
+ 27 s3  196.28- 200.18 q1.00 c1.00 t1 | With people's tribunals set up beside the ordinary courts.
+ 28 s3  200.65- 204.03 q0.72 c0.90 t1 | And the night's carefew enforced by soldiers in army jeeps.
+ 29 s3  226.56- 228.74 q1.00 c1.00 t48 | meet the four.
+ 30 s3  229.42- 234.40 q0.77 c1.00 t1 | Justice Cecilia Kranteng -Addow, 46, Born at Assin Nsuta,
+ 31 s3  234.90- 238.76 q1.00 c1.00 t1 | A high court judge since 1975, and a mother of three.
+ 32 s3  239.71- 245.48 q0.53 c0.89 t1 | Justice Fred pokusakod ye. Fifty -four. A father of five,
+ 33 s3  248.21- 254.13 q1.00 c1.00 t2 | Who, as a schoolboy in 1948, was dismissed for joining the strike over the arrest of the B
+ 34 s3  255.17- 260.09 q0.14 c0.67 t1 | Justice Kojo Ejei Ejapong, 55, from Oyoko Inashanti.
+ 35 s3  260.68- 264.48 q0.91 c1.00 t1 | A father of 10, whose youngest child was 3 months old.
+ 36 s3  265.20- 268.10 q1.00 c1.00 t1 | and Major Sam Acquah, retired from the Army,
+ 37 s3  268.76- 272.46 q1.00 c1.00 t1 | a father of five, and Director of Personnel. at GIHOC,
+ 38 s3  272.60- 274.54 q1.00 c1.00 t1 | the state's industrial holding company.
+ 39 s3  278.06- 279.34 q1.00 c1.00 t1 | What did they have in common?
+ 40 s3  280.22- 287.87 q1.00 c1.00 t2 | The Reconciliation Commission later wrote, that the judges had sat on cases involving peop
+ 41 s3  288.80- 295.32 q0.92 c1.00 t1 | and had ordered releases, and that Justice Kranteng -Addow had dismissed a case brought by
+ 42 s3  296.21- 303.15 q0.98 c1.00 t1 | At Gihok. Major Acquah had signed the dismissal notice of a union leader named Joachim Ama
+ 43 s3  307.16- 311.10 q1.00 c1.00 t1 | By June 1982, Amartey Kwei sat on the ruling council.
+ 44 s4  345.78- 348.32 q0.93 c1.00 t17 | On Wednesday the 30th of June 1982,
+ 45 s4  349.07- 352.85 q1.00 c1.00 t2 | The last night before Republic Day, Accra lay under curfew.
+ 46 s4  353.74- 358.42 q0.94 c1.00 t2 | And between nine and a half past, ten armed men went from door to door.
+ 47 s4  365.24- 373.65 q0.63 c0.89 t1 | At Justice in Japan's house near Ridge, the visitor said Justice Kranteng -Addow, had been
+ 48 s4  383.19- 385.73 q0.93 c1.00 t2 | And as his son Kwabena, then 19,
+ 49 s4  385.93- 389.95 q0.86 c1.00 t1 | later told Joy News, the judge asked for his native sandals.
+ 50 s4  391.05- 396.19 q0.66 c0.86 t1 | The kind went to funerals, and stepped out in his white shortened singlet.
+ 51 s4  397.06- 399.08 q1.00 c1.00 t1 | His supper left unfinished on the table.
+ 52 s4  400.21- 406.23 q0.84 c0.94 t1 | Adjowulu, a man in a smoke told Mrs. Jemima Acquah he had come in a broadcasting vehicle.
+ 53 s4  407.04- 409.60 q1.00 c1.00 t1 | Carried a pass that took him anywhere during curfew
+ 54 s4  409.60- 412.04 q0.76 c0.89 t1 | and that her husband was wanted at Bremer Camp.
+ 55 s4  415.46- 418.70 q1.00 c1.00 t1 | All four were driven east onto the Accra Plains
+ 56 s4  418.70- 421.08 q0.93 c1.00 t1 | to the Bundazi military firing range and shot.
+ 57 s4  421.92- 424.82 q1.00 c1.00 t1 | Their bodies were doused in petrol and set alight
+ 58 s4  424.82- 428.38 q1.00 c1.00 t1 | to hide what had been done, and then the sky opened.
+ 59 s4  429.95- 433.15 q1.00 c1.00 t1 | A rainstorm put the fires out before they could finish,
+ 60 s4  433.49- 436.15 q1.00 c1.00 t1 | and days later, the charred remains were found.
+ 61 s4  437.75- 439.81 q0.25 c0.62 t1 | pain me, yo. But hear this.
+ 62 s4  440.13- 442.89 q0.96 c1.00 t1 | The rain did what the curfew could not do.
+ 63 s4  443.34- 444.44 q1.00 c1.00 t1 | It kept the evidence.
+ 64 s4  450.11- 459.94 q0.96 c1.00 t1 | Chairman Rawlings condemned what he called hideous acts of terrorism. and deny that he or 
+ 65 s4  504.87- 508.79 q0.96 c1.00 t3 | On the 15th of July, a special investigation board was set up.
+ 66 s4  509.22- 512.22 q0.70 c0.89 t2 | Chaired by a former Chief Justice, Samuel Azucrab.
+ 67 s4  512.80- 517.36 q1.00 c1.00 t2 | And its police team, led by Chief Superintendent Jacob Jebuni Yidana,
+ 68 s4  517.56- 519.14 q1.00 c1.00 t1 | broke the case with a logbook.
+ 69 s4  531.48- 535.58 q0.77 c0.91 t2 | Soldiers had taken new Fiat Campagnola jeeps out of Temaport
+ 70 s4  535.58- 538.44 q1.00 c1.00 t2 | and after about three months of searching the vehicle log,
+ 71 s4  538.79- 542.57 q1.00 c1.00 t1 | Detectives found the signature of Lance Corporal Samuel Amedeka.
+ 72 s4  561.14- 563.62 q1.00 c1.00 t2 | Then came the other names, Michael Senya,
+ 73 s4  564.02- 567.58 q0.94 c1.00 t1 | Johnny Jandu, Tekpor Hekli, and the man above them,
+ 74 s4  567.90- 568.44 q-0.12 c0.50 t1 | Amate
+ 75 s4  626.90- 630.38 q0.95 c1.00 t10 | On the 1st of July, 1982, the day after the abductions,
+ 76 s4  630.98- 640.09 q0.90 c1.00 t2 | in Buenos Aires, General Reinaldo General Reinaldo Bignone took charge of a military junta
+ 77 s4  640.95- 643.25 q1.00 c1.00 t2 | Argentina's question was the same as ours.
+ 78 s4  643.55- 650.00 q0.97 c1.00 t2 | Who gave the orders? And three years later, a civilian court there put their Junta's own c
+ 79 s5  657.38- 662.88 q1.00 c1.00 t2 | Now the palava and I will take you through the four rooms in the order their doors opened.
+ 80 s5  678.69- 681.00 q0.90 c1.00 t5 | Room 1. The Investigation Board.
+ 81 s5  682.13- 686.21 q1.00 c1.00 t4 | It found that the plot was hatched with the connivance of members of the council,
+ 82 s5  686.59- 691.04 q0.93 c1.00 t1 | recommended 10 people for persecution, and named Captain Kojo Tsikata,
+ 83 s5  691.14- 694.76 q0.95 c1.00 t1 | the PNBC's National Security Chief, as the mastermind.
+ 84 s5  696.42- 701.04 q0.99 c1.00 t1 | It also said it found no evidence that Chairman Rawlins or his wife knew in advance.
+ 85 s5  704.90- 707.94 q0.68 c1.00 t1 | Room 2, the Attorney General, George Aikins.
+ 86 s5  708.67- 711.61 q1.00 c1.00 t1 | He published the board's report with his own commentary.
+ 87 s5  712.36- 715.42 q1.00 c1.00 t1 | Prosecuted five men and declined to prosecute others.
+ 88 s5  716.22- 720.22 q0.90 c1.00 t1 | Captain Chikata among them, calling the evidence against them tenors.
+ 89 s5  720.78- 723.96 q0.86 c1.00 t1 | Because it rests mainly on Amate Kwei's words.
+ 90 s5  727.36- 732.01 q0.95 c1.00 t2 | Room 3. The National Public Tribunal, chaired by George Agyekum.
+ 91 s5  740.70- 744.18 q0.95 c1.00 t3 | at the Old State House. from the 20th of July.
+ 92 s5  746.05- 749.03 q0.93 c1.00 t1 | In that room, Amartey Kwei named Captain Chikata.
+ 93 s5  749.83- 752.25 q0.92 c1.00 t1 | Captain Chikata gave evidence and denied it.
+ 94 s5  753.09- 755.49 q0.81 c1.00 t1 | And Amartey Kwei declined to cross -examine him.
+ 95 s5  756.87- 760.81 q0.96 c1.00 t1 | On the 9th of August, Tekpor Hekli refused to open his defence.
+ 96 s5  761.61- 763.63 q1.00 c1.00 t1 | I am not a murderer, he told the tribunal.
+ 97 s5  763.89- 765.63 q1.00 c1.00 t1 | But there is a brain behind this.
+ 98 s5  765.95- 769.08 q0.97 c1.00 t1 | A national assignment Authorized by the PNDC.
+ 99 s5  798.93- 803.51 q0.97 c1.00 t3 | On Monday the 15th of August, all five were found guilty and sentenced to death.
+100 s5  804.17- 807.25 q1.00 c1.00 t2 | And four died by firing squad. Amartey Kwei,
+101 s5  807.75- 812.51 q0.96 c1.00 t2 | Jandu, Senya, and Hekli, who had in fact been shot two days before the verdict.
+102 s5  813.10- 815.68 q1.00 c1.00 t1 | Under a separate sentence over a June jailbreak.
+103 s5  816.47- 820.95 q1.00 c1.00 t1 | which the Reconciliation Commission called a gross violation of his right to a fair trial.
+104 s5  823.13- 826.61 q0.92 c1.00 t2 | Amedeka escaped in that jailbreak, and Kwamena Ahoy,
+105 s5  848.17- 853.55 q1.00 c1.00 t3 | Who served in that government wrote in 2020 that he is believed to be still outside Ghana.
+106 s5  861.74- 862.76 q0.79 c1.00 t7 | Then came a tip.
+107 s5  899.05- 901.09 q1.00 c1.00 t3 | On the morning Amartey Kwei was executed,
+108 s5  901.75- 904.29 q0.93 c1.00 t6 | Chairman Rollins went to the firing range with a recorder.
+109 s5  904.92- 907.20 q1.00 c1.00 t2 | and later told the commission that Kwei
+110 s5  907.82- 910.92 q0.83 c1.00 t1 | Tied to the stick, pronounced Captain Chikata innocent.
+111 s5  911.81- 915.71 q1.00 c1.00 t1 | The Daily Graphic reported that the condemned man had cleared him.
+112 s5  917.43- 925.88 q0.92 c0.96 t1 | But a witness at the range told the commission that what he heard on the tape was queer as
+113 s5  926.86- 931.78 q1.00 c1.00 t1 | The commission concluded that the longer version played to journalists must have been doct
+114 s5  937.05- 943.01 q0.93 c1.00 t1 | Room 4, 21 years later, the National Reconciliation Commission set up under President Kufu
+115 s5  973.72- 976.38 q0.93 c1.00 t17 | On Thursday the 12th of February 2004,
+116 s5  976.68- 981.13 q0.94 c1.00 t1 | under subpoena, Rollins came before it at the old parliament house.
+117 s5  981.84- 986.06 q0.95 c1.00 t1 | With crowds pressing at the gates. For about 30 minutes,
+118 s5  986.34- 988.10 q1.00 c1.00 t1 | he said he no longer had the tape.
+119 s5  991.59- 995.31 q0.92 c1.00 t1 | and had last heard it when Captain Chikata needed it for a libel case.
+120 s5  998.53-1004.25 q0.91 c1.00 t2 | That June, ex -Copral Matthew Adabuga, who said he took part in the 1981 coup,
+121 s5 1019.18-1022.26 q0.88 c1.00 t2 | insisted that Rollins and Captain Chikata were the real killers,
+122 s5 1022.60-1027.20 q0.96 c1.00 t1 | and that he was with Rollins, When Amartey Kwei came to report the job done.
+123 s5 1028.56-1034.44 q0.95 c1.00 t1 | Captain Chikata's lawyer, Obed Asamoah, attacked his credibility and put to him Kwe's own 
+124 s5 1035.05-1037.01 q0.96 c1.00 t1 | Which place Adabuga nowhere near?
+125 s5 1038.11-1045.59 q0.94 c1.00 t2 | In its report of October 2004, the commission called the captain a co -conspirator. And po
+126 s5 1047.24-1050.44 q0.98 c1.00 t2 | Without Chairman Rawlings' express orders or tacit approval,
+127 s5 1050.72-1055.15 q1.00 c1.00 t2 | it said, The operational pass would not have been issued to Amedeka and his gang.
+128 s5 1093.71-1095.33 q1.00 c1.00 t2 | Both men denied it to the end.
+129 s5 1096.21-1102.19 q0.97 c1.00 t2 | Captain Chikata told the commission he was in no way involved in any conspiracy to kidnap 
+130 s5 1103.23-1108.41 q1.00 c1.00 t1 | And that the board had turned a murder inquiry into a political conspiracy against him.
+131 s5 1154.87-1158.37 q0.91 c1.00 t4 | Jerry Rollins called the allegations atrocious fabrications.
+132 s5 1158.93-1162.95 q0.88 c1.00 t3 | And when Raymond Acquah's joint news documentary revisited the case in 2018,
+133 s5 1163.58-1166.44 q1.00 c1.00 t2 | He asked why he would want to kill judges years later
+134 s5 1166.44-1167.84 q0.93 c1.00 t3 | when Tempest had cooled.
+135 s5 1169.27-1172.77 q0.84 c1.00 t1 | Rollins died in 2020. Captain Chikata in 2021.
+136 s5 1173.96-1176.94 q1.00 c1.00 t1 | We print every room, Chale, and you weigh them.
+137 s6 1188.78-1192.36 q1.00 c1.00 t2 | Then, the danger to a judge came at night,
+138 s6 1192.62-1194.04 q1.00 c1.00 t1 | with a curfew pass.
+139 s6 1194.67-1197.55 q1.00 c1.00 t1 | Now, the fight over judges happens in daylight.
+140 s6 1201.10-1207.82 q0.95 c1.00 t2 | On the 1st of September 2025, Gertrude Tokono became the first Chief Justice since 1992 to
+141 s6 1208.36-1211.72 q0.99 c1.00 t1 | through the Constitution's process for stated misbehavior.
+142 s6 1212.40-1218.48 q1.00 c1.00 t2 | And this June and July, the ECOWAS Court and our Supreme Court both threw out her challeng
+143 s6 1219.71-1221.69 q1.00 c1.00 t1 | The government says due process was followed.
+144 s6 1221.95-1226.25 q0.88 c1.00 t1 | The opposition, the MPP, says it fears for the independence of our judiciary.
+145 s6 1227.21-1228.75 q1.00 c1.00 t1 | No verdict from this desk.
+146 s6 1234.64-1239.42 q0.68 c0.90 t8 | On the 30th of July, 2026, the 44th Martyrs' Day,
+147 s6 1239.97-1246.31 q1.00 c1.00 t1 | Judges and lawyers gathered again while three busts in the forecourt of the Supreme Court 
+148 s6 1247.40-1249.58 q0.95 c1.00 t1 | And here is the item in the corner of page 1.
+149 s6 1250.51-1259.69 q0.98 c1.00 t2 | In 44 years, every verdict a court has delivered in this case was against the men who carr
+150 s6 1260.52-1266.42 q1.00 c1.00 t1 | Whether anyone above them gave the order has been answered only by a board and a commissio
+151 s6 1269.43-1272.48 q0.72 c0.88 t1 | Which are not quotes. One of the commissioners,
+152 s6 1272.68-1278.34 q0.77 c1.00 t1 | Archbishop Charles Palmer -Buckle, told Joy News plainly, ours was not a law court.
+153 s6 1279.00-1283.02 q1.00 c1.00 t2 | And the two men they pointed to died without ever being tried.
+154 s6 1297.17-1300.83 q1.00 c1.00 t1 | So no court in Ghana has ever ruled on who gave the order.
+155 s6 1301.53-1302.21 q0.62 c0.80 t1 | no be small thing.
+156 s7 1349.18-1355.16 q0.94 c1.00 t2 | Back at the nest, the handwriting on those sticky notes belong to the one member of this t
+157 s7 1356.17-1359.39 q1.00 c1.00 t1 | Her name is Aba. And the Nest calls her the Restless.
+158 s7 1360.45-1365.95 q0.96 c1.00 t1 | Because for as long as we have known her, she has always talked about leaving Ghana and ne
+159 s7 1366.90-1370.96 q1.00 c1.00 t1 | She came in tonight with the judges' story on her phone and said,
+160 s7 1371.28-1372.54 q1.00 c1.00 t1 | this is exactly why.
+161 s7 1377.02-1379.72 q1.00 c1.00 t1 | Then she did what she always does for her best friend
+162 s7 1379.72-1383.63 q0.60 c0.82 t1 | Amo, Daddy Sene. She read all four folders aloud to him,
+163 s7 1383.83-1384.61 q1.00 c1.00 t1 | page by page.
+164 s7 1385.70-1388.18 q1.00 c1.00 t1 | Near midnight, Amo asked her one question.
+165 s7 1388.96-1393.06 q1.00 c1.00 t1 | In which room did the accuser and the accused ever stand before the same judges?
+166 s7 1394.28-1396.92 q1.00 c1.00 t1 | She checked again and wrote a fifth note.
+167 s7 1397.58-1398.38 q0.83 c1.00 t7 | Only Room 3.
+168 s7 1404.03-1405.93 q1.00 c1.00 t1 | She has not given up on leaving,
+169 s7 1406.17-1409.13 q1.00 c1.00 t1 | but tonight, she did not close the folders either.
+170 s7 1412.67-1415.03 q1.00 c1.00 t2 | I will tell you more about Aba in good time.
+171 s8 1419.27-1422.27 q0.78 c0.90 t2 | Before I edited the paper, I worked on security systems.
+172 s8 1422.79-1428.99 q1.00 c1.00 t1 | And the first lesson of that trade is that a lock protects nothing when the danger is the 
+173 s8 1429.71-1433.77 q1.00 c1.00 t1 | A country protects its judges with institutions that work in daylight.
+174 s9 1442.71-1447.61 q0.77 c0.90 t1 | Letter Speech. And this week's question asks you to connect.
+175 s9 1448.33-1451.85 q1.00 c1.00 t1 | In 1982, the danger to a judge came at night.
+176 s9 1452.55-1457.07 q1.00 c1.00 t1 | In 2026, it comes through courtrooms and comment sections.
+177 s9 1459.46-1464.54 q1.00 c1.00 t2 | What is one thing Ghana should do so that every judge can rule without fear or favour?
+178 s9 1465.29-1468.19 q0.83 c0.92 t1 | Tell us in the comments and I'll pin the most useful answer.
+179 s10 1501.87-1504.39 q1.00 c1.00 t2 | That is the fifth edition of the Gold Coast Palava.
+180 s10 1505.03-1508.19 q0.51 c0.75 t2 | Completes. Checked. Stamped. Priced at about
+181 s10 1509.49-1513.19 q1.00 c1.00 t2 | filed and signed at the Nest, 266 Sandpiper Loop,
+182 s10 1513.31-1516.65 q0.97 c1.00 t2 | Onipa Enclave. and dispatch to Accra, to Kumasi,
+183 s10 1516.91-1519.93 q1.00 c1.00 t2 | to Bunkpurugu, to Half Assini and to the world.
+184 s10 1520.29-1521.75 q1.00 c1.00 t4 | Chale. We go crosh.
