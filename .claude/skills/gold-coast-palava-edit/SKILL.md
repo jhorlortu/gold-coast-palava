@@ -388,6 +388,17 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
 - **Memorials: use the real thing.** For Martyrs' Day, use the photo of the actual busts, not a drawn wreath.
 - **Section boundaries.** A sting placed mid-sentence ("…the junta's own commanders on trial") is a boundary bug. Check sections.txt ends against the transcript before rendering.
 
+## Depictions over words (client, Ed5 v3 — standing rule for every edition)
+- **Show it, don't write it.** If the voice names something that can be drawn, animated, photographed or represented by an object, put that on screen instead of a text chip. Places get a sign or a scene; events get a depiction; people get their real photo (black and white for history). Words on screen are the exception: one headline card per scene, and at most one short chip.
+- **No keyword lanes, almost no stamps.** The red-outline red-text stamps read as disorganized when they slam in at random spots. Use at most one per scene, and only where it means something, placed tidily (on a card's corner or in clear space), never several scattered.
+- **Vary the backgrounds.** Never sit on a plain dark night background. The ed5/build/ed5d.mjs library has code-drawn, animated scenes: streetNight (curfew roadblock), gateSoldiers (torch sweep), diningRoom, vanGate, plainsStorm (lightning, dying fire), councilRoom (bulb, smoke), tribunalHall (fans, crowd), prisonWall (searchlight), rangeDawn (stake, recorder man), portYard, rainyGate. Add new scenes the same way for new stories. `beats()` gives a backdrop gentle spring push-ins every ~3.5 s, so long sentences keep moving and the cards stay put.
+- **Everything inside the frame.** No camera zoom may push a card off-frame (the old front-page zooms did). Run `node build/bounds.cjs <section>` on every section before rendering: it must print nothing.
+- **Sound:**
+  - A long synthesized noise bed reads as a fault ("static floor noise"). Map the mix's noise floor per second and keep beds short, natural (rain-soft.wav: drops, not hiss) and low.
+  - Gunshots need their transient: `bang()` (no fade-in), saturated, with a range echo (shot-echo.wav, volley2.wav). Give them a held silence before (plan.py can insert a voice pause).
+- **Emotion score.** For sad or suspense passages, synthesize a score (score-sorrow.wav: string pad in A minor with a slow melody; score-tension.wav: drone, heartbeat, tremolo) and place it with `music()`: long fades, about -22 dB, dropping out before a shot.
+- **Image generation.** Creative Claw can generate backdrops, but it needs credits (12 per image). Ask the client before using it; this time they chose code-drawn scenes.
+
 ## Next
 
 ## Open items carried forward
