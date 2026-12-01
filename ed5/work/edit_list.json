@@ -3,107 +3,107 @@
   "out_t": 0.0,
   "piece": 0,
   "src": [
-   2.34,
-   4.62
+   2.27,
+   4.81
   ],
   "text": "Tonight, it is raining on the louvers at the Nest."
  },
  {
-  "out_t": 2.73,
+  "out_t": 2.99,
   "piece": 0,
   "src": [
-   5.29,
-   9.9
+   5.22,
+   9.94
   ],
   "text": "That heavy June star rain that makes Acquah sound like one big typewriter."
  },
  {
-  "out_t": 7.79,
+  "out_t": 8.16,
   "piece": 0,
   "src": [
-   10.96,
-   16.82
+   10.89,
+   16.87
   ],
   "text": "And on the shared table, under a single desk lamp, somebody has laid four brown folders side by side."
  },
  {
-  "out_t": 14.1,
+  "out_t": 14.59,
   "piece": 0,
   "src": [
-   17.57,
-   19.71
+   17.5,
+   19.76
   ],
   "text": "Each labelled with a year and a room."
  },
  {
-  "out_t": 16.69,
+  "out_t": 17.3,
   "piece": 0,
   "src": [
-   20.56,
-   22.98
+   20.49,
+   23.02
   ],
   "text": "On each folder sits a yellow sticky note."
  },
  {
-  "out_t": 19.56,
+  "out_t": 20.28,
   "piece": 0,
   "src": [
-   23.54,
-   26.55
+   23.47,
+   26.61
   ],
   "text": "And every note answers the same question a little differently."
  },
  {
-  "out_t": 23.02,
+  "out_t": 23.87,
   "piece": 0,
   "src": [
-   27.14,
-   30.74
+   27.07,
+   30.79
   ],
   "text": "Whose handwriting that is, I will tell you before we close."
  },
  {
-  "out_t": 27.07,
+  "out_t": 28.04,
   "piece": 0,
   "src": [
-   33.73,
-   35.56
+   33.66,
+   35.63
   ],
   "text": "My people, where they go on?"
  },
  {
-  "out_t": 29.35,
+  "out_t": 30.46,
   "piece": 0,
   "src": [
-   36.21,
-   48.98
+   36.14,
+   49.03
   ],
   "text": "I am Kofi, the Editor. This is the Gold Coast Palava. And this 5th edition costs about 50MB. So if it costs you data, sit down well. Because tonight, we carry a heavy story."
  },
  {
-  "out_t": 42.72,
+  "out_t": 43.95,
   "piece": 1,
   "src": [
-   55.63,
-   66.62
+   55.56,
+   66.7
   ],
   "text": "If you missed our third edition, go back for it first because there I told you that Amo, the discerning, has a closest friend whose story was still to come. Tonight, it comes."
  },
  {
-  "out_t": 55.11,
+  "out_t": 56.49,
   "piece": 2,
   "src": [
-   70.14,
-   71.01
+   70.07,
+   71.07
   ],
   "text": "Page 1."
  },
  {
-  "out_t": 56.43,
+  "out_t": 57.94,
   "piece": 2,
   "src": [
-   71.55,
-   73.55
+   71.48,
+   73.61
   ],
   "text": "And every headline is a question."
  },
@@ -111,816 +111,816 @@
   "piece": 2,
   "src": [
    74.22,
-   74.95
+   75.0
   ],
   "text": "(added) Our lead"
  },
  {
-  "out_t": 60.08,
+  "out_t": 61.77,
   "piece": 3,
   "src": [
-   89.59,
-   97.04
+   89.52,
+   97.18
   ],
   "text": "Who killed three high court judges and a retired army officer? On the night of the 30th of June 1982."
  },
  {
-  "out_t": 67.98,
+  "out_t": 69.88,
   "piece": 3,
   "src": [
-   97.61,
-   101.34
+   97.54,
+   101.4
   ],
   "text": "And why does Ghana still give that question more than one answer?"
  },
  {
-  "out_t": 72.16,
+  "out_t": 74.19,
   "piece": 3,
   "src": [
-   102.05,
-   105.8
+   101.98,
+   105.86
   ],
   "text": "What did a rainstorm save that the killers meant to burn?"
  },
  {
-  "out_t": 76.36,
+  "out_t": 78.52,
   "piece": 3,
   "src": [
-   106.61,
-   111.65
+   106.53,
+   111.72
   ],
   "text": "Why did the man, an official board called the mastermind never stand a trial?"
  },
  {
-  "out_t": 81.85,
+  "out_t": 84.16,
   "piece": 3,
   "src": [
-   112.5,
-   114.89
+   112.43,
+   114.94
   ],
   "text": "and tucked in the corner like a classified ad."
  },
  {
-  "out_t": 84.69,
+  "out_t": 87.12,
   "piece": 3,
   "src": [
-   115.7,
-   121.64
+   115.63,
+   121.69
   ],
   "text": "In this whole case, What has no court in Ghana ever been asked to decide?"
  },
  {
-  "out_t": 92.03,
+  "out_t": 94.58,
   "piece": 4,
   "src": [
-   176.94,
-   182.83
+   176.87,
+   182.88
   ],
   "text": "To understand that night, start six months earlier. On the 31st of December 1981,"
  },
  {
-  "out_t": 98.37,
+  "out_t": 101.04,
   "piece": 4,
   "src": [
-   183.07,
-   192.13
+   183.0,
+   192.21
   ],
   "text": "Flight Lieutenant Jerry Rawlins overthrew the elected government of President Hilary Mann. And its Provisional National Defense Council called its rule a revolution,"
  },
  {
-  "out_t": 107.75,
+  "out_t": 110.57,
   "piece": 5,
   "src": [
-   196.25,
-   204.28
+   196.18,
+   204.33
   ],
   "text": "With people's tribunals set up beside the ordinary courts. And the night's carefew enforced by soldiers in army jeeps."
  },
  {
-  "out_t": 116.38,
+  "out_t": 119.32,
   "piece": 6,
   "src": [
-   228.01,
-   238.91
+   227.94,
+   238.98
   ],
   "text": "meet the four. Justice Cecilia Kranteng -Addow, 46, Born at Assin Nsuta, A high court judge since 1975, and a mother of three."
  },
  {
-  "out_t": 127.73,
+  "out_t": 130.81,
   "piece": 6,
   "src": [
-   239.68,
-   242.77
+   239.61,
+   242.83
   ],
   "text": "Justice Fred pokusakod ye. Fifty -four."
  },
  {
-  "out_t": 131.27,
+  "out_t": 134.48,
   "piece": 6,
   "src": [
-   244.43,
-   245.6
+   244.36,
+   245.67
   ],
   "text": "A father of five,"
  },
  {
-  "out_t": 132.76,
+  "out_t": 136.11,
   "piece": 7,
   "src": [
-   248.18,
-   250.61
+   248.11,
+   250.65
   ],
   "text": "Who, as a schoolboy in 1948,"
  },
  {
-  "out_t": 135.64,
+  "out_t": 139.1,
   "piece": 7,
   "src": [
-   250.82,
-   254.39
+   250.75,
+   254.42
   ],
   "text": "was dismissed for joining the strike over the arrest of the Big Six."
  },
  {
-  "out_t": 139.66,
+  "out_t": 143.22,
   "piece": 7,
   "src": [
-   255.14,
-   257.08
+   255.07,
+   257.14
   ],
   "text": "Justice Kojo Ejei Ejapong,"
  },
  {
-  "out_t": 142.05,
+  "out_t": 145.74,
   "piece": 7,
   "src": [
-   257.6,
-   264.62
+   257.51,
+   264.67
   ],
   "text": "55, from Oyoko Inashanti. A father of 10, whose youngest child was 3 months old."
  },
  {
-  "out_t": 149.52,
+  "out_t": 153.35,
   "piece": 7,
   "src": [
-   265.17,
-   274.68
+   265.1,
+   274.76
   ],
   "text": "and Major Sam Acquah, retired from the Army, a father of five, and Director of Personnel. at GIHOC, the state's industrial holding company."
  },
  {
-  "out_t": 159.48,
+  "out_t": 163.46,
   "piece": 7,
   "src": [
-   278.03,
-   279.55
+   277.92,
+   279.64
   ],
   "text": "What did they have in common?"
  },
  {
-  "out_t": 161.45,
+  "out_t": 165.63,
   "piece": 7,
   "src": [
-   280.19,
-   288.44
+   280.12,
+   288.52
   ],
   "text": "The Reconciliation Commission later wrote, that the judges had sat on cases involving people jailed in the revolutionary days of 1979."
  },
  {
-  "out_t": 170.15,
+  "out_t": 174.48,
   "piece": 7,
   "src": [
-   288.77,
-   295.58
+   288.7,
+   295.62
   ],
   "text": "and had ordered releases, and that Justice Kranteng -Addow had dismissed a case brought by GIHOC workers."
  },
  {
-  "out_t": 177.41,
+  "out_t": 181.85,
   "piece": 7,
   "src": [
-   296.17,
-   303.27
+   296.1,
+   303.34
   ],
   "text": "At Gihok. Major Acquah had signed the dismissal notice of a union leader named Joachim Amartey Kwei."
  },
  {
-  "out_t": 184.96,
+  "out_t": 189.54,
   "piece": 7,
   "src": [
-   307.13,
-   311.37
+   307.06,
+   311.44
   ],
   "text": "By June 1982, Amartey Kwei sat on the ruling council."
  },
  {
-  "out_t": 190.6,
+  "out_t": 195.32,
   "piece": 8,
   "src": [
-   345.75,
-   348.79
+   345.68,
+   348.97
   ],
   "text": "On Wednesday the 30th of June 1982,"
  },
  {
-  "out_t": 194.09,
+  "out_t": 199.06,
   "piece": 8,
   "src": [
-   349.04,
-   352.92
+   348.97,
+   352.94
   ],
   "text": "The last night before Republic Day, Accra lay under curfew."
  },
  {
-  "out_t": 198.42,
+  "out_t": 203.48,
   "piece": 8,
   "src": [
-   353.71,
-   358.55
+   353.64,
+   358.63
   ],
   "text": "And between nine and a half past, ten armed men went from door to door."
  },
  {
-  "out_t": 203.71,
+  "out_t": 208.92,
   "piece": 8,
   "src": [
-   366.44,
-   373.91
+   366.37,
+   373.97
   ],
   "text": "At Justice in Japan's house near Ridge, the visitor said Justice Kranteng -Addow, had been taken ill to Rich Hospital."
  },
  {
-  "out_t": 211.5,
+  "out_t": 216.84,
   "piece": 9,
   "src": [
-   383.16,
-   390.1
+   383.09,
+   390.15
   ],
   "text": "And as his son Kwabena, then 19, later told Joy News, the judge asked for his native sandals."
  },
  {
-  "out_t": 218.89,
+  "out_t": 224.35,
   "piece": 9,
   "src": [
-   391.02,
-   396.31
+   390.95,
+   396.37
   ],
   "text": "The kind went to funerals, and stepped out in his white shortened singlet."
  },
  {
-  "out_t": 224.63,
+  "out_t": 230.22,
   "piece": 9,
   "src": [
-   397.03,
-   399.28
+   396.96,
+   399.32
   ],
   "text": "His supper left unfinished on the table."
  },
  {
-  "out_t": 227.33,
+  "out_t": 233.03,
   "piece": 9,
   "src": [
-   400.51,
-   406.45
+   400.44,
+   406.51
   ],
   "text": "Adjowulu, a man in a smoke told Mrs. Jemima Acquah he had come in a broadcasting vehicle."
  },
  {
-  "out_t": 233.72,
+  "out_t": 239.55,
   "piece": 9,
   "src": [
-   406.99,
-   412.15
+   406.92,
+   412.28
   ],
   "text": "Carried a pass that took him anywhere during curfew and that her husband was wanted at Bremer Camp."
  },
  {
-  "out_t": 239.33,
+  "out_t": 245.36,
   "piece": 9,
   "src": [
-   415.43,
-   421.25
+   415.35,
+   421.32
   ],
   "text": "All four were driven east onto the Accra Plains to the Bundazi military firing range and shot."
  },
  {
-  "out_t": 245.6,
+  "out_t": 251.78,
   "piece": 9,
   "src": [
-   421.89,
-   428.54
+   421.82,
+   428.69
   ],
   "text": "Their bodies were doused in petrol and set alight to hide what had been done, and then the sky opened."
  },
  {
-  "out_t": 252.7,
+  "out_t": 259.1,
   "piece": 9,
   "src": [
-   429.92,
-   436.25
+   429.85,
+   436.38
   ],
   "text": "A rainstorm put the fires out before they could finish, and days later, the charred remains were found."
  },
  {
-  "out_t": 259.48,
+  "out_t": 266.08,
   "piece": 9,
   "src": [
-   437.1,
-   444.84
+   437.03,
+   444.88
   ],
   "text": "It didn't pain me, yo. But hear this. The rain did what the curfew could not do. It kept the evidence."
  },
  {
-  "out_t": 267.67,
+  "out_t": 274.38,
   "piece": 9,
   "src": [
-   451.23,
-   460.06
+   451.16,
+   460.11
   ],
   "text": "Chairman Rawlings condemned what he called hideous acts of terrorism. and deny that he or the council had any part in it."
  },
  {
-  "out_t": 277.1,
+  "out_t": 283.93,
   "piece": 10,
   "src": [
-   504.84,
-   519.28
+   504.77,
+   519.34
   ],
   "text": "On the 15th of July, a special investigation board was set up. Chaired by a former Chief Justice, Samuel Azucrab. And its police team, led by Chief Superintendent Jacob Jebuni Yidana, broke the case with a logbook."
  },
  {
-  "out_t": 292.14,
+  "out_t": 299.1,
   "piece": 11,
   "src": [
-   531.45,
-   542.69
+   531.38,
+   542.74
   ],
   "text": "Soldiers had taken new Fiat Campagnola jeeps out of Temaport and after about three months of searching the vehicle log, Detectives found the signature of Lance Corporal Samuel Amedeka."
  },
  {
-  "out_t": 303.98,
+  "out_t": 311.06,
   "piece": 12,
   "src": [
-   561.11,
-   568.78
+   561.04,
+   568.84
   ],
   "text": "Then came the other names, Michael Senya, Johnny Jandu, Tekpor Hekli, and the man above them, Amate qui."
  },
  {
-  "out_t": 312.25,
+  "out_t": 319.46,
   "piece": 13,
   "src": [
-   626.87,
-   632.18
+   626.8,
+   632.23
   ],
   "text": "On the 1st of July, 1982, the day after the abductions, in Buenos Aires,"
  },
  {
-  "out_t": 318.01,
+  "out_t": 325.34,
   "piece": 13,
   "src": [
-   634.24,
-   640.21
+   634.16,
+   640.27
   ],
   "text": "General Reinaldo Bignone took charge of a military junta that had just lost the Falklands War."
  },
  {
-  "out_t": 324.43,
+  "out_t": 331.9,
   "piece": 13,
   "src": [
-   640.92,
-   650.19
+   640.85,
+   650.28
   ],
   "text": "Argentina's question was the same as ours. Who gave the orders? And three years later, a civilian court there put their Junta's own commanders on trial."
  },
  {
-  "out_t": 335.1,
+  "out_t": 342.73,
   "piece": 14,
   "src": [
-   657.35,
-   663.04
+   657.28,
+   663.18
   ],
   "text": "Now the palava and I will take you through the four rooms in the order their doors opened."
  },
  {
-  "out_t": 341.39,
+  "out_t": 349.23,
   "piece": 15,
   "src": [
-   678.66,
-   681.15
+   678.59,
+   681.22
   ],
   "text": "Room 1. The Investigation Board."
  },
  {
-  "out_t": 344.33,
+  "out_t": 352.31,
   "piece": 15,
   "src": [
-   682.1,
-   694.91
+   682.03,
+   694.95
   ],
   "text": "It found that the plot was hatched with the connivance of members of the council, recommended 10 people for persecution, and named Captain Kojo Tsikata, the PNBC's National Security Chief, as the mastermind."
  },
  {
-  "out_t": 357.59,
+  "out_t": 365.68,
   "piece": 15,
   "src": [
-   696.39,
-   701.3
+   696.27,
+   701.34
   ],
   "text": "It also said it found no evidence that Chairman Rawlins or his wife knew in advance."
  },
  {
-  "out_t": 362.95,
+  "out_t": 371.2,
   "piece": 15,
   "src": [
-   704.87,
-   708.11
+   704.8,
+   708.16
   ],
   "text": "Room 2, the Attorney General, George Aikins."
  },
  {
-  "out_t": 366.64,
+  "out_t": 375.01,
   "piece": 15,
   "src": [
-   708.64,
-   711.83
+   708.57,
+   711.91
   ],
   "text": "He published the board's report with his own commentary."
  },
  {
-  "out_t": 370.28,
+  "out_t": 378.8,
   "piece": 15,
   "src": [
-   712.33,
-   715.73
+   712.24,
+   715.85
   ],
   "text": "Prosecuted five men and declined to prosecute others."
  },
  {
-  "out_t": 374.13,
+  "out_t": 382.86,
   "piece": 15,
   "src": [
-   716.19,
-   724.22
+   716.12,
+   724.25
   ],
   "text": "Captain Chikata among them, calling the evidence against them tenors. Because it rests mainly on Amate Kwei's words."
  },
  {
-  "out_t": 382.61,
+  "out_t": 391.44,
   "piece": 15,
   "src": [
-   727.31,
-   732.15
+   727.24,
+   732.23
   ],
   "text": "Room 3. The National Public Tribunal, chaired by George Agyekum."
  },
  {
-  "out_t": 387.77,
+  "out_t": 396.75,
   "piece": 16,
   "src": [
-   740.67,
-   744.31
+   740.71,
+   744.4
   ],
   "text": "at the Old State House. from the 20th of July."
  },
  {
-  "out_t": 391.86,
+  "out_t": 400.89,
   "piece": 16,
   "src": [
-   746.02,
-   749.16
+   745.95,
+   749.23
   ],
   "text": "In that room, Amartey Kwei named Captain Chikata."
  },
  {
-  "out_t": 395.45,
+  "out_t": 404.62,
   "piece": 16,
   "src": [
-   749.8,
-   752.43
+   749.73,
+   752.47
   ],
   "text": "Captain Chikata gave evidence and denied it."
  },
  {
-  "out_t": 398.53,
+  "out_t": 407.81,
   "piece": 16,
   "src": [
-   753.06,
-   755.62
+   752.99,
+   755.69
   ],
   "text": "And Amartey Kwei declined to cross -examine him."
  },
  {
-  "out_t": 401.54,
+  "out_t": 410.96,
   "piece": 16,
   "src": [
-   756.84,
-   761.14
+   756.77,
+   761.18
   ],
   "text": "On the 9th of August, Tekpor Hekli refused to open his defence."
  },
  {
-  "out_t": 406.29,
+  "out_t": 415.82,
   "piece": 16,
   "src": [
-   761.58,
-   767.35
+   761.51,
+   767.41
   ],
   "text": "I am not a murderer, he told the tribunal. But there is a brain behind this. A national assignment"
  },
  {
-  "out_t": 412.51,
+  "out_t": 422.17,
   "piece": 16,
   "src": [
-   767.61,
-   769.19
+   767.54,
+   769.25
   ],
   "text": "Authorized by the PNDC."
  },
  {
-  "out_t": 414.69,
+  "out_t": 424.48,
   "piece": 17,
   "src": [
-   798.9,
-   815.75
+   798.83,
+   816.0
   ],
   "text": "On Monday the 15th of August, all five were found guilty and sentenced to death. And four died by firing squad. Amartey Kwei, Jandu, Senya, and Hekli, who had in fact been shot two days before the verdict. Under a separate sentence over a June jailbreak."
  },
  {
-  "out_t": 431.99,
+  "out_t": 442.1,
   "piece": 17,
   "src": [
-   816.44,
-   821.1
+   816.36,
+   821.16
   ],
   "text": "which the Reconciliation Commission called a gross violation of his right to a fair trial."
  },
  {
-  "out_t": 437.1,
+  "out_t": 447.35,
   "piece": 17,
   "src": [
-   823.1,
-   826.74
+   823.03,
+   826.76
   ],
   "text": "Amedeka escaped in that jailbreak, and Kwamena Ahoy,"
  },
  {
-  "out_t": 441.06,
+  "out_t": 451.4,
   "piece": 18,
   "src": [
-   848.14,
-   853.75
+   848.07,
+   853.82
   ],
   "text": "Who served in that government wrote in 2020 that he is believed to be still outside Ghana."
  },
  {
-  "out_t": 447.12,
+  "out_t": 457.6,
   "piece": 18,
   "src": [
-   861.71,
-   862.9
+   861.64,
+   862.94
   ],
   "text": "Then came a tip."
  },
  {
-  "out_t": 448.91,
+  "out_t": 459.5,
   "piece": 19,
   "src": [
-   899.02,
-   911.26
+   898.95,
+   911.31
   ],
   "text": "On the morning Amartey Kwei was executed, Chairman Rollins went to the firing range with a recorder. and later told the commission that Kwei Tied to the stick, pronounced Captain Chikata innocent."
  },
  {
-  "out_t": 461.6,
+  "out_t": 472.31,
   "piece": 19,
   "src": [
-   911.78,
-   915.84
+   911.71,
+   915.9
   ],
   "text": "The Daily Graphic reported that the condemned man had cleared him."
  },
  {
-  "out_t": 466.11,
+  "out_t": 476.95,
   "piece": 19,
   "src": [
-   917.38,
-   926.08
+   917.31,
+   926.12
   ],
   "text": "But a witness at the range told the commission that what he heard on the tape was queer asking for an estate house for his wife and child."
  },
  {
-  "out_t": 475.26,
+  "out_t": 486.21,
   "piece": 19,
   "src": [
-   926.83,
-   931.85
+   926.76,
+   931.99
   ],
   "text": "The commission concluded that the longer version played to journalists must have been doctored."
  },
  {
-  "out_t": 480.73,
+  "out_t": 491.89,
   "piece": 19,
   "src": [
-   937.02,
-   943.08
+   936.95,
+   943.13
   ],
   "text": "Room 4, 21 years later, the National Reconciliation Commission set up under President Kufuor,"
  },
  {
-  "out_t": 487.39,
+  "out_t": 498.67,
   "piece": 20,
   "src": [
-   973.69,
-   981.35
+   973.62,
+   981.39
   ],
   "text": "On Thursday the 12th of February 2004, under subpoena, Rollins came before it at the old parliament house."
  },
  {
-  "out_t": 495.5,
+  "out_t": 506.89,
   "piece": 20,
   "src": [
-   981.81,
-   984.24
+   981.74,
+   984.28
   ],
   "text": "With crowds pressing at the gates."
  },
  {
-  "out_t": 498.38,
+  "out_t": 509.88,
   "piece": 20,
   "src": [
-   984.87,
-   988.23
+   984.8,
+   988.32
   ],
   "text": "For about 30 minutes, he said he no longer had the tape."
  },
  {
-  "out_t": 502.06,
+  "out_t": 513.72,
   "piece": 21,
   "src": [
-   991.56,
-   995.48
+   991.49,
+   995.61
   ],
   "text": "and had last heard it when Captain Chikata needed it for a libel case."
  },
  {
-  "out_t": 506.43,
+  "out_t": 518.29,
   "piece": 21,
   "src": [
-   998.5,
-   999.55
+   998.43,
+   999.61
   ],
   "text": "That June,"
  },
  {
-  "out_t": 507.93,
+  "out_t": 519.92,
   "piece": 21,
   "src": [
-   999.93,
-   1004.47
+   999.86,
+   1004.54
   ],
   "text": "ex -Copral Matthew Adabuga, who said he took part in the 1981 coup,"
  },
  {
-  "out_t": 512.79,
+  "out_t": 524.92,
   "piece": 22,
   "src": [
-   1019.15,
-   1027.37
+   1019.08,
+   1027.42
   ],
   "text": "insisted that Rollins and Captain Chikata were the real killers, and that he was with Rollins, When Amartey Kwei came to report the job done."
  },
  {
-  "out_t": 521.46,
+  "out_t": 533.71,
   "piece": 22,
   "src": [
-   1028.53,
-   1037.17
+   1028.46,
+   1037.22
   ],
   "text": "Captain Chikata's lawyer, Obed Asamoah, attacked his credibility and put to him Kwe's own statement. Which place Adabuga nowhere near?"
  },
  {
-  "out_t": 530.55,
+  "out_t": 542.92,
   "piece": 22,
   "src": [
-   1038.07,
-   1045.78
+   1038.0,
+   1045.84
   ],
   "text": "In its report of October 2004, the commission called the captain a co -conspirator. And pointed higher."
  },
  {
-  "out_t": 538.71,
+  "out_t": 551.21,
   "piece": 22,
   "src": [
-   1047.21,
-   1055.35
+   1047.14,
+   1055.39
   ],
   "text": "Without Chairman Rawlings' express orders or tacit approval, it said, The operational pass would not have been issued to Amedeka and his gang."
  },
  {
-  "out_t": 547.45,
+  "out_t": 560.06,
   "piece": 23,
   "src": [
-   1093.68,
-   1095.51
+   1093.61,
+   1095.56
   ],
   "text": "Both men denied it to the end."
  },
  {
-  "out_t": 549.73,
+  "out_t": 562.46,
   "piece": 23,
   "src": [
-   1096.15,
-   1102.48
+   1096.07,
+   1102.53
   ],
   "text": "Captain Chikata told the commission he was in no way involved in any conspiracy to kidnap and murder the judges."
  },
  {
-  "out_t": 556.51,
+  "out_t": 569.37,
   "piece": 23,
   "src": [
-   1103.2,
-   1108.52
+   1103.13,
+   1108.59
   ],
   "text": "And that the board had turned a murder inquiry into a political conspiracy against him."
  },
  {
-  "out_t": 562.43,
+  "out_t": 575.43,
   "piece": 24,
   "src": [
-   1154.83,
-   1168.01
+   1154.76,
+   1168.05
   ],
   "text": "Jerry Rollins called the allegations atrocious fabrications. And when Raymond Acquah's joint news documentary revisited the case in 2018, He asked why he would want to kill judges years later when Tempest had cooled."
  },
  {
-  "out_t": 576.06,
+  "out_t": 589.17,
   "piece": 24,
   "src": [
-   1169.24,
-   1173.26
+   1169.17,
+   1173.32
   ],
   "text": "Rollins died in 2020. Captain Chikata in 2021."
  },
  {
-  "out_t": 580.53,
+  "out_t": 593.77,
   "piece": 24,
   "src": [
-   1173.93,
-   1177.06
+   1173.86,
+   1177.14
   ],
   "text": "We print every room, Chale, and you weigh them."
  },
  {
-  "out_t": 585.06,
+  "out_t": 598.45,
   "piece": 25,
   "src": [
-   1189.41,
-   1197.77
+   1189.34,
+   1197.92
   ],
   "text": "Then, the danger to a judge came at night, with a curfew pass. Now, the fight over judges happens in daylight."
  },
  {
-  "out_t": 594.02,
+  "out_t": 607.63,
   "piece": 26,
   "src": [
-   1201.06,
-   1203.06
+   1200.99,
+   1203.11
   ],
   "text": "On the 1st of September 2025,"
  },
  {
-  "out_t": 596.47,
+  "out_t": 610.2,
   "piece": 26,
   "src": [
-   1203.34,
-   1218.77
+   1203.27,
+   1218.81
   ],
   "text": "Gertrude Tokono became the first Chief Justice since 1992 to be removed. through the Constitution's process for stated misbehavior. And this June and July, the ECOWAS Court and our Supreme Court both threw out her challenges."
  },
  {
-  "out_t": 612.35,
+  "out_t": 626.19,
   "piece": 26,
   "src": [
-   1219.68,
-   1226.58
+   1219.61,
+   1226.61
   ],
   "text": "The government says due process was followed. The opposition, the MPP, says it fears for the independence of our judiciary."
  },
  {
-  "out_t": 619.7,
+  "out_t": 633.64,
   "piece": 26,
   "src": [
-   1227.18,
-   1228.84
+   1227.11,
+   1228.97
   ],
   "text": "No verdict from this desk."
  },
  {
   "piece": 26,
   "src": [
-   1234.61,
-   1246.44
+   1234.54,
+   1246.5
   ],
   "splice": {
    "replace": [
@@ -934,236 +934,236 @@
   }
  },
  {
-  "out_t": 634.08,
+  "out_t": 648.35,
   "piece": 26,
   "src": [
-   1247.37,
-   1249.71
+   1247.3,
+   1249.79
   ],
   "text": "And here is the item in the corner of page 1."
  },
  {
-  "out_t": 636.87,
+  "out_t": 651.29,
   "piece": 26,
   "src": [
-   1250.48,
-   1251.95
+   1250.41,
+   1251.99
   ],
   "text": "In 44 years,"
  },
  {
-  "out_t": 638.79,
+  "out_t": 653.32,
   "piece": 26,
   "src": [
-   1252.41,
-   1259.82
+   1252.34,
+   1259.88
   ],
   "text": "every verdict a court has delivered in this case was against the men who carried it out. and the council member who arranged it."
  },
  {
-  "out_t": 646.65,
+  "out_t": 661.31,
   "piece": 26,
   "src": [
-   1260.45,
-   1266.65
+   1260.38,
+   1266.7
   ],
   "text": "Whether anyone above them gave the order has been answered only by a board and a commission."
  },
  {
-  "out_t": 653.17,
+  "out_t": 667.95,
   "piece": 27,
   "src": [
-   1269.4,
-   1270.86
+   1269.33,
+   1270.91
   ],
   "text": "Which are not quotes."
  },
  {
-  "out_t": 655.08,
+  "out_t": 669.98,
   "piece": 27,
   "src": [
-   1271.32,
-   1283.18
+   1271.25,
+   1283.31
   ],
   "text": "One of the commissioners, Archbishop Charles Palmer -Buckle, told Joy News plainly, ours was not a law court. And the two men they pointed to died without ever being tried."
  },
  {
-  "out_t": 667.539,
+  "out_t": 682.64,
   "piece": 28,
   "src": [
-   1297.14,
-   1302.33
+   1297.07,
+   1302.38
   ],
   "text": "So no court in Ghana has ever ruled on who gave the order. It no be small thing."
  },
  {
-  "out_t": 674.129,
+  "out_t": 689.35,
   "piece": 29,
   "src": [
-   1349.15,
-   1355.26
+   1349.08,
+   1355.47
   ],
   "text": "Back at the nest, the handwriting on those sticky notes belong to the one member of this team you have not met yet."
  },
  {
-  "out_t": 680.689,
+  "out_t": 696.19,
   "piece": 29,
   "src": [
-   1356.14,
-   1359.58
+   1356.05,
+   1359.72
   ],
   "text": "Her name is Aba. And the Nest calls her the Restless."
  },
  {
-  "out_t": 684.579,
+  "out_t": 700.31,
   "piece": 29,
   "src": [
-   1360.42,
-   1366.04
+   1360.35,
+   1366.33
   ],
   "text": "Because for as long as we have known her, she has always talked about leaving Ghana and never coming back."
  },
  {
-  "out_t": 690.649,
+  "out_t": 706.74,
   "piece": 29,
   "src": [
-   1366.87,
-   1372.7
+   1366.8,
+   1372.76
   ],
   "text": "She came in tonight with the judges' story on her phone and said, this is exactly why."
  },
  {
-  "out_t": 696.929,
+  "out_t": 713.15,
   "piece": 29,
   "src": [
-   1376.99,
-   1384.77
+   1376.92,
+   1384.82
   ],
   "text": "Then she did what she always does for her best friend Amo, Daddy Sene. She read all four folders aloud to him, page by page."
  },
  {
-  "out_t": 705.159,
+  "out_t": 721.5,
   "piece": 29,
   "src": [
-   1385.67,
-   1388.38
+   1385.6,
+   1388.45
   ],
   "text": "Near midnight, Amo asked her one question."
  },
  {
-  "out_t": 708.319,
+  "out_t": 724.8,
   "piece": 29,
   "src": [
-   1388.93,
-   1393.33
+   1388.86,
+   1393.37
   ],
   "text": "In which room did the accuser and the accused ever stand before the same judges?"
  },
  {
-  "out_t": 713.169,
+  "out_t": 729.76,
   "piece": 29,
   "src": [
-   1394.25,
-   1398.61
+   1394.16,
+   1398.67
   ],
   "text": "She checked again and wrote a fifth note. Only Room 3."
  },
  {
-  "out_t": 717.979,
+  "out_t": 734.72,
   "piece": 29,
   "src": [
-   1404.0,
-   1409.33
+   1403.92,
+   1409.4
   ],
   "text": "She has not given up on leaving, but tonight, she did not close the folders either."
  },
  {
-  "out_t": 723.909,
+  "out_t": 740.8,
   "piece": 30,
   "src": [
-   1412.64,
-   1415.11
+   1412.57,
+   1415.3
   ],
   "text": "I will tell you more about Aba in good time."
  },
  {
-  "out_t": 727.779,
+  "out_t": 744.93,
   "piece": 31,
   "src": [
-   1419.24,
-   1429.22
+   1419.17,
+   1429.26
   ],
   "text": "Before I edited the paper, I worked on security systems. And the first lesson of that trade is that a lock protects nothing when the danger is the one carrying the pass."
  },
  {
-  "out_t": 738.209,
+  "out_t": 755.47,
   "piece": 31,
   "src": [
-   1429.68,
-   1433.94
+   1429.61,
+   1434.19
   ],
   "text": "A country protects its judges with institutions that work in daylight."
  },
  {
-  "out_t": 743.869,
+  "out_t": 761.45,
   "piece": 32,
   "src": [
-   1442.68,
-   1443.82
+   1442.57,
+   1443.88
   ],
   "text": "Letter Speech."
  },
  {
-  "out_t": 745.459,
+  "out_t": 763.21,
   "piece": 32,
   "src": [
-   1444.24,
-   1447.68
+   1444.17,
+   1447.89
   ],
   "text": "And this week's question asks you to connect."
  },
  {
-  "out_t": 749.349,
+  "out_t": 767.38,
   "piece": 32,
   "src": [
-   1448.3,
-   1452.06
+   1448.23,
+   1452.1
   ],
   "text": "In 1982, the danger to a judge came at night."
  },
  {
-  "out_t": 753.559,
+  "out_t": 771.7,
   "piece": 32,
   "src": [
-   1452.52,
-   1457.39
+   1452.45,
+   1457.44
   ],
   "text": "In 2026, it comes through courtrooms and comment sections."
  },
  {
-  "out_t": 758.879,
+  "out_t": 777.14,
   "piece": 32,
   "src": [
-   1459.43,
-   1464.73
+   1459.36,
+   1464.77
   ],
   "text": "What is one thing Ghana should do so that every judge can rule without fear or favour?"
  },
  {
-  "out_t": 764.629,
+  "out_t": 783.0,
   "piece": 32,
   "src": [
-   1465.26,
-   1468.37
+   1465.19,
+   1468.46
   ],
   "text": "Tell us in the comments and I'll pin the most useful answer."
  },
  {
-  "out_t": 769.139,
+  "out_t": 787.67,
   "piece": 33,
   "src": [
-   1501.84,
-   1521.91
+   1501.77,
+   1522.07
   ],
   "text": "That is the fifth edition of the Gold Coast Palava. Completes. Checked. Stamped. Priced at about 50MB, filed and signed at the Nest, 266 Sandpiper Loop, Onipa Enclave. and dispatch to Accra, to Kumasi, to Bunkpurugu, to Half Assini and to the world. Chale. We go crosh."
  }

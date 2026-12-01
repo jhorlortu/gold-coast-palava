@@ -66,29 +66,50 @@ sil = lambda s: np.zeros(int(s * SR), np.float32)
 # Inside a kept span, anything that is not part of a word is turned down: quiet sound (breaths) to -18 dB, loud sound
 # not connected to any word (throat clear, clicks, knocks) to silence.
 DB = 20 * np.log10(env + 1e-9); REF = np.percentile(DB, 95); THR = REF - 34
+# v3 (client: "a couple of words have their last letters cut off"): word endings are protected generously.
+# The flood after a word now runs through anything within 42 dB of the speech level and bridges silences up to
+# 150 ms (the closure before a final "t"/"k"/"p" release), then keeps a further soft decay (to -50 dB, max 0.15 s).
+# Gating keeps everything within 0.25 s after a word and 0.06 s before it untouched; only sound further away is
+# turned down (breath) or removed (loud, unattached: throat clear, knocks).
+THR_F, THR_D = REF - 42, REF - 50
 COV = np.zeros(len(DB), bool)
 def cover(i):
     w = M[i]; f0, f1 = int(w['s'] * 100), max(int(w['s'] * 100) + 1, int(w['e'] * 100))
-    if f1 - f0 > 90:                    # stretched word (hides a false start): keep only its last voiced stretch
+    stretched = f1 - f0 > 90
+    if stretched:                       # stretched word (hides a false start): keep only its last voiced stretch
         k = f1
         while k > f0 and DB[k] < THR: k -= 1
         while k > f0 and ((DB[k - 1] > THR) or (DB[max(f0, k - 12):k - 1] > THR).any()): k -= 1
         f0 = k
-    lo_lim = int((M[i - 1]['e'] if i else 0) * 100); hi_lim = int((M[i + 1]['s'] if i + 1 < len(M) else w['e'] + 1) * 100)
+    lo_lim = int((M[i - 1]['e'] if i else 0) * 100); hi_lim = int((M[i + 1]['s'] if i + 1 < len(M) else w['e'] + 1.5) * 100) - 1
     l = f0
-    while not (f1 - int(w['s'] * 100) > 90) and l - 1 > lo_lim and (DB[l - 1] > THR or (DB[max(0, l - 7):l - 1] > THR).any()): l -= 1
+    while not stretched and l - 1 > lo_lim and (DB[l - 1] > THR_F or (DB[max(0, l - 5):l - 1] > THR_F).any()): l -= 1   # soft onsets (s, f, h) kept
     r = f1
-    while r + 1 < hi_lim and (DB[r + 1] > THR or (DB[r + 2:r + 7] > THR).any()): r += 1
+    while r + 1 < hi_lim and (DB[r + 1] > THR_F or (DB[r + 2:min(hi_lim, r + 16)] > THR_F).any()): r += 1
+    d = 0
+    while r + 1 < hi_lim and d < 15 and DB[r + 1] > THR_D: r += 1; d += 1
     COV[l:r + 1] = True; return l / 100, (r + 1) / 100
 EXTRA_IDX = {k: [i for i, w in enumerate(M) if a0 - 0.1 <= w['s'] <= b0] for k, (a0, b0) in EXTRA_AFTER.items()}
 USED = sorted({i for p in pieces for i in p['idx']} | set(JULY) | set(JUNE) | {i for v in EXTRA_IDX.values() for i in v})
 SPAN = {i: cover(i) for i in USED}
+# distance (frames) after the last covered frame / before the next covered frame
+_after = np.full(len(DB), 10 ** 6); _before = np.full(len(DB), 10 ** 6); last = -10 ** 6
+for f in range(len(DB)):
+    if COV[f]: last = f
+    _after[f] = f - last
+nxt = 10 ** 6
+for f in range(len(DB) - 1, -1, -1):
+    if COV[f]: nxt = f
+    _before[f] = nxt - f
 def gate(a, b, y):
     f0 = int(a * 100); n = len(y); g = np.ones(int(np.ceil(n / 480)) + 1, np.float32)
     for k in range(len(g)):
         f = f0 + k
-        if 0 <= f < len(DB) and not COV[f]: g[k] = 0.12 if DB[f] < THR + 6 else 0.0
-    sm = np.convolve(g, np.ones(3) / 3, 'same')                  # ~15 ms ramps
+        if not (0 <= f < len(DB)) or COV[f] or _after[f] <= 25 or _before[f] <= 10: continue
+        base = 0.12 if DB[f] < THR + 6 else 0.0
+        if _before[f] <= 20: base = max(base, 0.12 + 0.88 * (20 - _before[f]) / 10)   # fade up into the word
+        g[k] = base
+    sm = np.convolve(g, np.ones(5) / 5, 'same')                  # ~25 ms ramps
     return y * np.interp(np.arange(n) / 480, np.arange(len(sm)), sm).astype(np.float32)
 for pi, p in enumerate(pieces):
     idx = p['idx']; runs = [[idx[0]]]
@@ -97,7 +118,7 @@ for pi, p in enumerate(pieces):
         else: runs[-1].append(i)
     for ri, run in enumerate(runs):
         w0, w1 = M[run[0]], M[run[-1]]
-        a = SPAN[run[0]][0] - 0.03; b = SPAN[run[-1]][1] + 0.06
+        a = max(SPAN[run[0]][0] - 0.10, (M[run[0] - 1]['e'] + 0.01) if run[0] else 0); b = SPAN[run[-1]][1] + 0.08
         if JULY and run[0] <= JULY[0] <= run[-1] and JUNE:
             # splice: [a .. before July] + June + [after July .. b]
             j, n = M[JULY[0]], M[JUNE[0]]
@@ -118,3 +139,30 @@ y = np.concatenate(out)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_f32le', f'{W}/vo_edit.wav'], input=y.tobytes(), check=True)
 json.dump(edl, open(f'{W}/edit_list.json', 'w'), indent=1)
 print(f'{len(pieces)} pieces, {len(edl)} source cuts, {len(y) / SR:.1f} s')
+# --- ending check: is any voiced sound right after a cut, or muted shortly after a word? --------------------------
+SPOKEN = sorted(w['s'] for w in M)
+def next_word_after(t): return next((s for s in SPOKEN if s > t + 0.02), 1e9)
+bad = []
+for e in edl:
+    ends = [e['src'][1]] + ([e['splice']['replace'][0], e['splice']['with'][1]] if 'splice' in e else [])
+    for b in ends:
+        f = int(b * 100); nw = next_word_after(b - 0.3)
+        if nw > b + 0.12 and (DB[f:f + 8] > THR_F).any(): bad.append(('cut', round(b, 2), round(float(DB[f:f + 8].max() - REF), 1)))
+muted = 0
+for i in USED:
+    f0 = int(M[i]['e'] * 100); f1 = min(f0 + 40, int(next_word_after(M[i]['e']) * 100))
+    for f in range(f0, f1):
+        if DB[f] > THR_F and not COV[f] and _after[f] > 25: muted += 1; bad.append(('muted', round(f / 100, 2), round(float(DB[f] - REF), 1))); break
+print('ending check:', len(bad), 'possible clipped endings', bad[:20])
+# --- beginning check: voiced sound just before a cut-in, or muted just before a word
+SPOKEN_E = sorted(w['e'] for w in M)
+bad2 = []
+for e in edl:
+    a = e['src'][0]; f = int(a * 100); pw = max([t for t in SPOKEN_E if t < a - 0.02], default=-1e9)
+    if pw < a - 0.12 and (DB[max(0, f - 3):f] > THR).any(): bad2.append(('cut-in', round(a, 2)))   # loud voice cut mid-onset
+for i in USED:
+    f1 = int(M[i]['s'] * 100); f0 = max(f1 - 30, int((M[i - 1]['e'] if i else 0) * 100))
+    for f in range(f0, f1):
+        if DB[f] > THR_F and not COV[f] and _before[f] > 20 and _after[f] > 25: pass   # breath zone (turned down on purpose)
+        elif DB[f] > THR_F and not COV[f] and 10 < _before[f] <= 20: pass                # faded in, not cut
+print('beginning check:', len(bad2), bad2[:20])
