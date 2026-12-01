@@ -172,3 +172,18 @@ export function routeCar(p, pts, t0, t1, { w = 170 } = {}) {
   p.ev(t0);
   return `<div id="${id}" style="position:absolute;left:0;top:0;width:${w}px;opacity:0;z-index:5"><div id="${id}-b" style="filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))"><img src="${p.asset(`${MED}/cut/jeep-bw-r.png`)}" style="width:${w}px;display:block;background:none;border:4px solid transparent"></div></div>`;
 }
+
+// figure tied to a stake as a silhouette against headlight haze (reads in black and white): dark body, pale blindfold
+// and ropes, the post rising above the head
+export const stakeSilhouette = (w, k = 0) => {
+  const lean = [-2, 1.5, -1, 2][k % 4];
+  return `<svg viewBox="0 0 260 520" width="${w}" style="overflow:visible"><g transform="rotate(${lean} 130 500)">
+  <rect x="117" y="0" width="26" height="515" fill="#2A2420"/>
+  <path d="M130 118 C 100 118, 86 128, 78 146 L 66 250 C 62 280, 70 300, 84 304 L 88 330 L 90 500 L 122 500 L 126 352 L 134 352 L 138 500 L 170 500 L 172 330 L 176 304 C 190 300, 198 280, 194 250 L 182 146 C 174 128, 160 118, 130 118 Z" fill="#0C0C0C"/>
+  <rect x="116" y="92" width="28" height="34" fill="#0C0C0C"/>
+  <ellipse cx="130" cy="66" rx="34" ry="40" fill="#0C0C0C"/>
+  <path d="M95 60 Q 130 52 165 60 L 165 76 Q 130 68 95 76 Z" fill="#E6E6E6"/>
+  <path d="M164 64 L 186 56 M164 70 L 184 84" stroke="#E6E6E6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 200 L190 200 M68 262 L192 262 M88 430 L172 430" stroke="#CFC7B4" stroke-width="8" stroke-linecap="round"/>
+  </g></svg>`;
+};

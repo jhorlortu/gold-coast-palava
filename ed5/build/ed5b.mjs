@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { SP } from '/home/user/gcp/build/lib.mjs';
 import { banner, BANNER_CSS } from '/home/user/gcp/build/banner.mjs';
 import { livingNest } from '/home/user/gcp/ed2/build/nestlive.mjs';
-import { film82, jeepShot, photoCard, roadSign, figure, routeCar, person } from './ed5c.mjs';
+import { film82, jeepShot, photoCard, roadSign, figure, routeCar, person, stakeSilhouette } from './ed5c.mjs';
 import { art, stack, head, nameCard, counter, card, mono, H, nestBed, pin, st1, fx, cs, make, SFX, SFX1, PILOT, r3, realImg, TABLE, folder, fileCard, dateline, timeline, split, rain, rainBed, NIGHT, BW } from './ed5.mjs';
 const PS = '/home/user/gcp/project/media/sfx';
 const quote = (p, at, text, who, { x = 150, y = 560, w = 1100, size = 48 } = {}) => card(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:${size}px;line-height:1.18">“${text}”</div>${who ? `<div class="mono" style="font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--red);margin-top:14px">— ${who}</div>` : ''}`, at, { x, y, w, pad: '30px 38px' });
@@ -124,8 +124,9 @@ export function wire() {
   [0, 0.05, 0.11].forEach((d, i) => { p.tl.push(`tl.set("#${flash}", {opacity:${i === 1 ? 0.35 : 0.6}}, ${r3(b('and shot') + 0.22 + d)});`); p.tl.push(`tl.set("#${flash}", {opacity:0}, ${r3(b('and shot') + 0.255 + d)});`); });
   const push = p.id_('pu'); p.tl.push(`tl.fromTo("#${push}", {scale:1}, {scale:1.08, duration:${r3(tF - tS + 0.6)}, ease:"none"}, ${r3(tS)});`);
   p.scene(tS, tF, film82(p, tS, tF, `<div id="${push}" class="wrap" style="transform-origin:50% 60%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#101010 0%,#1C1C1C 55%,#2A2A2A 62%,#141414 100%)"></div>
-      <div style="position:absolute;left:-200px;top:300px;width:1500px;height:700px;background:radial-gradient(ellipse 60% 55% at 70% 55%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%)"></div>
-      ${[0, 1, 2, 3].map((k) => figure(p, 'stake', null, { x: 420 + k * 300, y: 330, w: 230, k })).join('')}</div>
+      <div style="position:absolute;left:0;right:0;top:120px;height:760px;background:radial-gradient(ellipse 55% 60% at 50% 55%, rgba(235,235,235,.85), rgba(200,200,200,.35) 45%, rgba(0,0,0,0) 80%)"></div>
+      <div style="position:absolute;left:0;right:0;top:800px;bottom:0;background:linear-gradient(180deg,#2A2A2A,#0A0A0A)"></div>
+      ${[0, 1, 2, 3].map((k) => `<div style="position:absolute;left:${380 + k * 300}px;top:300px">${stakeSilhouette(250, k)}</div>`).join('')}</div>
       <div id="${flash}" style="position:absolute;inset:0;background:#FFFFFF;opacity:0"></div>`, { seed: 83, sound: false }), { bg: 'none', enter: 'cut', drift: 0 });
   fx(p, 'range-night.wav', tS, -20, tF - tS + 0.8); fx(p, SFX1 + '/heartbeat.wav', tS + 0.15, -18, b('and shot') - tS + 0.1);
   fx(p, 'volley.wav', b('and shot') + 0.22, -3);
