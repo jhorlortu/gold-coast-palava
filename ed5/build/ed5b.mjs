@@ -200,6 +200,7 @@ export function palava() {
     ${p.chip('Amartey Kwei named Captain Tsikata', b('in that room'), { kind: 'chip red', x: 110, y: 820 })}
     ${p.chip('Tsikata gave evidence and denied it', b('captain tsikata gave'), { kind: 'chip light', x: 110, y: 905 })}
     ${p.chip('Kwei declined to cross-examine him', b('declined to cross-examine'), { kind: 'chip gold', x: 110, y: 990 })}
+    ${photo(p, person('amartey-kwei-mic'), b('in that room'), { x: 1330, y: 640, w: 480, rot: 3, grey: true, caption: 'AMARTEY KWEI, AT THE MICROPHONE' })}
     ${lane(p, c, [['national public tribunal', 'National Public Tribunal'], ['old state house', 'Old State House', 'ink'], ['twentieth of july', 'from 20 July 1983', 'red']], { until: t3b })}`)}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   p.scene(t3b, t3c, `${quote(p, t3b + 0.2, 'I am not a murderer, but there is a brain behind this: a national assignment authorised by the PNDC.', 'TEKPOR HEKLI TO THE TRIBUNAL, 9 AUGUST 1983', { x: 150, y: 260, w: 1500, size: 58 })}
     ${p.chip('he refused to open his defence', b('refused to open'), { kind: 'chip red', x: 150, y: 740 })}
