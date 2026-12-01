@@ -77,3 +77,5 @@ sp3/work/conf/
 sp3/work/mix.filter
 ed5/work/*.raw
 ed5/work/*.wav
+ed5/work/*.err
+ed5/work/*.log
