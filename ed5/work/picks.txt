@@ -144,7 +144,7 @@
 143 s6 1219.71-1221.69 q1.00 c1.00 t1 | The government says due process was followed.
 144 s6 1221.95-1226.25 q0.88 c1.00 t1 | The opposition, the MPP, says it fears for the independence of our judiciary.
 145 s6 1227.21-1228.75 q1.00 c1.00 t1 | No verdict from this desk.
-146 s6 1234.64-1239.42 q0.68 c0.90 t8 | On the 30th of July, 2026, the 44th Martyrs' Day,
+146 s6 1234.64-1239.42 q0.68 c0.90 t2 | On the 30th of July, 2026, the 44th Martyrs' Day,
 147 s6 1239.97-1246.31 q1.00 c1.00 t1 | Judges and lawyers gathered again while three busts in the forecourt of the Supreme Court 
 148 s6 1247.40-1249.58 q0.95 c1.00 t1 | And here is the item in the corner of page 1.
 149 s6 1250.51-1259.69 q0.98 c1.00 t2 | In 44 years, every verdict a court has delivered in this case was against the men who carr

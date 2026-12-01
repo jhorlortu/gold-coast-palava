@@ -83,7 +83,7 @@ def ops_for(ut, a, b):
     return sorted(kept), sorted(ins)
 
 # manual pins (heard in review): clause k may only use takes inside this source window (seconds)
-PIN = {72: (559, 571), 73: (559, 571), 74: (559, 571)}
+PIN = {72: (559, 571), 73: (559, 571), 74: (559, 571), 146: (1234.3, 1240.5)}
 cands = []
 for k, u in enumerate(units):
     ut = u['tok']; n = len(ut); found = []
