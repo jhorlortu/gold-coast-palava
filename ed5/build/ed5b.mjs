@@ -271,10 +271,10 @@ export function thennow() {
     ${card(p, `${mono('NOW · 2026')}${H(p, 'The fight over judges *happens in daylight.*', b('now the fight'), 46)}`, b('now the fight') - 0.1, { x: 1040, y: 110, w: 800 })}
     ${lane(p, c, [['at night', 'at night', 'ink']], { x: 80, y: 420, w: 800, until: t2 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   rainBed(p, 0, t2 * 0.5, -30); fx(p, 'key-lock.wav', b('curfew pass'), -16);
-  p.scene(t2, t3, `${fileCard(p, t2 + 0.1, { x: 110, y: 120, w: 900, name: 'Chief Justice Gertrude Torkornoo', meta: 'removed 1 September 2025 · the first since 1992', line: 'through the Constitution’s process for stated misbehaviour' })}
+  p.scene(t2, t3, `${photoCard(p, t2 + 0.1, { x: 110, y: 100, w: 940, name: 'Chief Justice Gertrude Torkornoo', meta: 'removed 1 September 2025 · the first since 1992', line: 'through the Constitution’s process for stated misbehaviour', img: person('torkornoo'), pw: 0.24 })}
     ${timeline(p, [['1 SEP 2025', 'removed', t2 + 0.6], ['24 JUN 2026', 'ECOWAS Court: challenge dismissed', b('the ecowas court')], ['2 JUL 2026', 'Supreme Court: dismissed', b('our supreme court')]], { t0: t2 + 0.4, y: 900 })}
     ${sc2 ? photo(p, sc2, t2 + 0.6, { x: 1120, y: 140, w: 680, rot: 2, caption: 'SUPREME COURT OF GHANA, ACCRA' }) : ''}
-    ${lane(p, c, [['became the first', 'the first since 1992', 'red'], ['stated misbehaviour', '“stated misbehaviour”'], ['threw out her', 'challenges dismissed', 'ink']], { x: 110, y: 520, w: 900, until: t3 })}`, { enter: 'wipeL' });
+    ${lane(p, c, [['became the first', 'the first since 1992', 'red'], ['stated misbehaviour', '“stated misbehaviour”'], ['threw out her', 'challenges dismissed', 'ink']], { x: 110, y: 560, w: 900, until: t3 })}`, { enter: 'wipeL' });
   p.scene(t3, t4, `${split(p, t3 + 0.1, ['THE GOVERNMENT', 'Says <b>due process was followed.</b>'], ['THE OPPOSITION NPP', 'Says it <b>fears for the independence</b> of our judiciary.'], { y: 260, atB: b('the opposition npp') })}
     ${p.stamp('NO VERDICT', b('no verdict from'), { x: 760, y: 700, rot: -6, size: 90 })}`, { enter: 'push' });
   const kb = p.id_('kb'), wb = b('while three busts');
