@@ -57,27 +57,18 @@ export function build() {
     <div style="position:absolute;left:720px;top:1150px">${C130(240)}</div>
     ${p.chip('…all for ONE man', one + 0.2, { kind: 'chip red', x: X0, y: 1340 })}`, { enter: 'iris' });
 
-  // ESPIONAGE — "assets": Washington's polite word for spies, for one Ghanaian citizen
-  [a, b] = win('espionage');
-  p.scene(a, b, `${kick(p, 'AHWOI: AUDACIOUS, DRAMATIC', a + 0.1)}
-    ${hl(p, 'America’s Ghanaian *“assets”*…', a + 0.1, { size: 100, y: 280 })}
-    ${p.chip('Washington’s polite word for spies', c('washingtons polite word'), { kind: 'chip gold', x: X0, y: 560 })}
-    ${tallPic(p, img('reagan-1985'), a + 0.3, { x: X0, y: 680, w: 455, h: 560, until: b, pos: '50% 25%' })}
-    ${tallPic(p, img('rawlings-civilian'), a + 0.6, { x: 555, y: 680, w: 455, h: 560, until: b, pos: '50% 30%' })}
-    ${p.chip('…for ONE Ghanaian citizen', c('for one ghanaian citizen'), { kind: 'chip red', x: X0, y: 1300 })}`, { enter: 'wipeU' });
-
   // THE MONTAGE
   [a, b] = win('brand');
   p.scene(a, b, bannerP(p, 'bnr', { t0: a + 0.1, until: b + 0.4, lockY: 800 }).html, { enter: 'iris', bg: 'paper' });
 
   // THE MAN — Michael Agbotui Soussoudis; the Chairman's first cousin
   [a, b] = win('man');
-  const [, b2] = win('cousin');
+  const b2 = b;   // one complete sentence: born 1946 … the Chairman's first cousin
   p.scene(a, b2, `${kick(p, 'ONE FOR EIGHT · THE ONE MAN', a + 0.1)}
     ${tallPic(p, img('soussoudis-1985'), a + 0.2, { y: 300, h: 720, until: b2, pos: '50% 30%' })}
     ${nameCard(p, a + 0.4, 'Michael Agbotui Soussoudis', 'Born Accra · April 1946', { y: 1040, w: 900 })}
-    ${p.chip('born in Accra, 1946', c('born in accra'), { kind: 'chip gold', x: X0, y: 1250 })}
-    ${p.chip('the Chairman’s cousin', c('which made him'), { kind: 'chip red', x: X0, y: 1350 })}
+    ${p.chip('a Greek father · an Agbotui mother', c('a greek father'), { kind: 'chip gold', x: X0, y: 1250 })}
+    ${p.chip('the same family as Rawlings’ mother', c('the same family as'), { kind: 'chip light', x: X0, y: 1350 })}
     ${p.stamp('RAWLINGS’ FIRST COUSIN', c('first cousin') - 0.2, { x: 120, y: 340, rot: -6, size: 50 })}`, { enter: 'wipeL' });
 
   // THE CLERK — May 1983, Sharon Scranage; lovers
@@ -87,12 +78,13 @@ export function build() {
     ${tallPic(p, img('scranage-portrait-hd'), a + 0.3, { x: X0, y: 380, w: 455, h: 620, until: b3, pos: '50% 30%' })}
     ${tallPic(p, img('soussoudis-1985'), c('she met michael'), { x: 555, y: 380, w: 455, h: 620, until: b3, pos: '50% 30%' })}
     ${nameCard(p, c('sharon scranage'), 'Sharon Scranage', 'CIA clerk · 27', { y: 1030, w: 700 })}
+    ${p.chip('→ the CIA station, US embassy, Accra', c('arrived at the cia station'), { kind: 'chip gold', x: X0, y: 1220 })}
     ${(() => { const id = p.id_('ht'); p.grow(id, c('became lovers'), { from: 0.1, preset: 'playful' }); e1('heartbeat.wav', c('became lovers'), -12); return `<div id="${id}" style="position:absolute;left:400px;top:560px">${HEART(280)}</div>`; })()}`, { enter: 'wipeU' });
 
   // "Yes you can, you are a CIA agent."
   [a, b] = win('yes');
   p.scene(a, b, `${dl('FBI TESTIMONY · 1985', a + 0.1)}
-    ${p.chip('he asked for the names of CIA officers…', a + 0.3, { kind: 'chip light', x: X0, y: 400 })}
+    ${p.chip('he asked for the names of CIA officers…', c('when michael asked'), { kind: 'chip light', x: X0, y: 400 })}
     ${p.chip('…and of the Ghanaians reporting to them', c('the ghanaians reporting'), { kind: 'chip light', x: X0, y: 500 })}
     ${quote('“Yes you can, you are a *CIA agent.*”', c('yes you can'), { who: 'HE ANSWERED', y: 680, size: 96 })}`, { enter: 'wipeL' });
 
@@ -123,7 +115,7 @@ export function build() {
   // THE DEAL — verdicts agreed in advance
   [a, b] = win('deal');
   p.scene(a, b, `${kick(p, 'HEADS OF AGREEMENT · CONFIDENTIAL', a + 0.05)}
-    <div class="doc" style="left:${X0}px;top:320px;width:940px"><div style="font-size:40px;line-height:1.7">${p.typed('EVERY ACCUSED: GUILTY.', a + 0.2, { cps: 30, cls: 'tw' })}<br>${p.typed('EVERY ACCUSED: 20 YEARS.', c('exactly twenty years') - 0.6, { cps: 30, cls: 'tw' })}</div></div>
+    <div class="doc" style="left:${X0}px;top:320px;width:940px"><div style="font-size:40px;line-height:1.7">${p.typed('COURTS SIT: SATURDAY + SUNDAY.', a + 0.2, { cps: 30, cls: 'tw' })}<br>${p.typed('EVERY ACCUSED: GUILTY.', c('found guilty') - 0.6, { cps: 30, cls: 'tw' })}<br>${p.typed('EVERY ACCUSED: 20 YEARS.', c('exactly twenty years') - 0.6, { cps: 30, cls: 'tw' })}</div></div>
     ${st('gavel', c('exactly twenty years') - 0.3, { x: 330, y: 880, w: 420, rot: -6, life: 'jiggle', sfx: '/home/user/gcp/ed2/media/sfx/thump.wav' })}
     ${p.stamp('VERDICTS AGREED IN ADVANCE', b - 1.0, { x: 80, y: 760, rot: -4, size: 52 })}`, { enter: 'iris' });
 
@@ -139,7 +131,8 @@ export function build() {
     ${people(c('intelligence service'), { y: 560, keepAt: c('down to eight men') })}
     ${p.chip('a clerk + a charming cousin: inside the CIA', c('a clerk'), { kind: 'chip gold', x: X0, y: 1280 })}
     ${p.chip('bargained: a demand for 400 people…', c('four hundred people') - 0.3, { kind: 'chip light', x: X0, y: 1370 })}
-    ${p.stamp('400 → 8', c('down to eight men') + 0.8, { x: 560, y: 380, rot: -8, size: 72 })}`, { enter: 'wipeL' });
+    ${p.stamp('400 → 8', c('down to eight men') + 0.8, { x: 560, y: 380, rot: -8, size: 72 })}
+    ${p.stamp('A PROFESSIONAL RESULT', c('professional result') - 0.3, { x: 110, y: 860, rot: -5, size: 56 })}`, { enter: 'wipeL' });
   [a, b] = win('cost');
   p.scene(a, b, `${kick(p, 'THE COST', a + 0.05)}
     ${tallPic(p, img('scranage-escorted'), a + 0.1, { y: 300, h: 560, until: b, pos: '30% 40%' })}

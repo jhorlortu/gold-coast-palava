@@ -27,6 +27,38 @@ def quiet(a, b):
         e = float(np.mean(pcm[k:k + 320] ** 2))
         if e < best: best, bt = e, (k + 160) / 16000
     return round(bt, 3)
+# energy in 10 ms frames, for silence-based cuts
+_E = 20 * np.log10(np.sqrt(np.convolve(pcm ** 2, np.ones(160) / 160, "same")[::160] + 1e-9) / 32768)
+SIL_DB, SIL_RUN = -46.0, 8          # silence: below -46 dBFS for >= 80 ms
+def _silent(i): return (_E[max(0, i):i + SIL_RUN] < SIL_DB).all()
+def _runs(a, b):
+    """silence runs (>= 80 ms below SIL_DB) inside [a, b] seconds, as (start, end) frame indices"""
+    out, i, i1 = [], max(0, int(a * 100)), int(b * 100)
+    while i < i1:
+        if _E[i] < SIL_DB:
+            j = i
+            while j < len(_E) and _E[j] < SIL_DB: j += 1
+            if j - i >= SIL_RUN: out.append((i, j))
+            i = j
+        else: i += 1
+    return out
+def sil_in(t):
+    """start of a line: the end of the real pause nearest the first word's start (word times can be off), -40 ms of room"""
+    r = _runs(t - 0.8, t + 1.0)
+    late = [q for q in r if q[1] / 100 >= t - 0.15]          # the pause that ends at (or after) the word's start
+    if late or r:
+        i, j = min(late or r, key=lambda q: abs(q[1] / 100 - t)); return round(max(i, j - 4) / 100, 3)
+    k = int((t - 0.3) * 100) + int(np.argmin(_E[int((t - 0.3) * 100):int((t + 0.05) * 100)]))   # no pause: deepest dip between words
+    if _E[k] < -30: return round(k / 100, 3)
+    raise SystemExit(f"no silence before {t:.2f}: pick a line that starts after a pause")
+def sil_out(t):
+    """end of a line: the start of the real pause nearest the last word's end, +60 ms of room"""
+    r = _runs(t - 0.6, t + 1.0)
+    if r:
+        i, j = min(r, key=lambda q: abs(q[0] / 100 - t)); return round(min(j, i + 6) / 100, 3)
+    k = int((t - 0.1) * 100) + int(np.argmin(_E[int((t - 0.1) * 100):int((t + 0.3) * 100)]))
+    if _E[k] < -30: return round(k / 100, 3)
+    raise SystemExit(f"no silence after {t:.2f}: pick a line that ends at a pause")
 def find(phrase, after=0.0):
     t = [norm(x) for x in phrase.split() if norm(x)]
     for k in range(len(WD)):
@@ -38,9 +70,14 @@ for it in S["items"]:
         beats.append({"id": it["id"], "kind": it["beat"], "T0": round(T, 3), "dur": it["dur"]}); T += it["dur"]; continue
     a0, _ = find(it["vo"][0], it.get("near", 0)); _, b1 = find(it["vo"][1], WD[a0]["s"])
     prev_e = WD[a0 - 1]["e"] if a0 else 0; nxt_s = WD[b1 + 1]["s"] if b1 + 1 < len(WD) else WD[b1]["e"] + 0.4
-    vin = quiet(WD[a0]["s"] - 0.25 - 2 * S.get("cap_lead", 0.0), WD[a0]["s"] - 0.01)
     LL = S.get("cap_lead", 0.0)
-    vout = quiet(WD[b1]["e"] + 0.01 - LL, max(min(nxt_s, WD[b1]["e"] + 0.3), WD[b1]["e"] + 0.05) + LL) if (nxt_s - WD[b1]["e"] > 0.04 or LL) else WD[b1]["e"]
+    if S.get("cut") == "silence":
+        # Special No. 3: cut in the REAL silence around the line (energy, not word timestamps), so a piece never
+        # carries the tail of the previous word or loses the end of its own last word.
+        vin, vout = sil_in(WD[a0]["s"]), sil_out(WD[b1]["e"])
+    else:
+        vin = quiet(WD[a0]["s"] - 0.25 - 2 * S.get("cap_lead", 0.0), WD[a0]["s"] - 0.01)
+        vout = quiet(WD[b1]["e"] + 0.01 - LL, max(min(nxt_s, WD[b1]["e"] + 0.3), WD[b1]["e"] + 0.05) + LL) if (nxt_s - WD[b1]["e"] > 0.04 or LL) else WD[b1]["e"]
     p = {"id": it["id"], "kind": "vo", "T0": round(T, 3), "vo_in": round(vin, 3), "vo_out": round(vout, 3), "dur": round(vout - vin, 3)}
     pieces.append(p)
     # captions: fix spellings on the whole line, align fixed words back to spoken times, then cut into phrases

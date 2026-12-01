@@ -13,15 +13,7 @@
     "all to be flown",
     "the Americans wanted back."
    ],
-   "gap": 0.4
-  },
-  {
-   "id": "espionage",
-   "vo": [
-    "the exchange of",
-    "one Ghanaian citizen."
-   ],
-   "gap": 0.3
+   "gap": 0.45
   },
   {
    "beat": "brand",
@@ -32,14 +24,6 @@
    "id": "man",
    "vo": [
     "Michael Agbotui Soussoudis was",
-    "in April 1946,"
-   ],
-   "gap": 0.3
-  },
-  {
-   "id": "cousin",
-   "vo": [
-    "which made him",
     "first cousin,"
    ],
    "gap": 0.45
@@ -48,9 +32,9 @@
    "id": "clerk",
    "vo": [
     "In May 1983,",
-    "Sharon Scranage,"
+    "embassy in Accra"
    ],
-   "gap": 0.3
+   "gap": 0.35
   },
   {
    "id": "lovers",
@@ -58,15 +42,15 @@
     "She met Michael,",
     "they became lovers."
    ],
-   "gap": 0.45
+   "gap": 0.5
   },
   {
    "id": "yes",
    "vo": [
-    "when Michael asked",
+    "According to FBI testimony,",
     "a CIA agent.\""
    ],
-   "gap": 0.4
+   "gap": 0.45
   },
   {
    "id": "first",
@@ -74,7 +58,7 @@
     "The CIA's own internal",
     "intelligence service."
    ],
-   "gap": 0.45
+   "gap": 0.5
   },
   {
    "id": "trap",
@@ -82,7 +66,7 @@
     "Then she picked up",
     "arrested him;"
    ],
-   "gap": 0.45
+   "gap": 0.5
   },
   {
    "id": "marines",
@@ -90,15 +74,15 @@
     "what if five hundred",
     "popped out of it?"
    ],
-   "gap": 0.4
+   "gap": 0.45
   },
   {
    "id": "deal",
    "vo": [
-    "Every accused would be",
+    "The courts in both",
     "exactly twenty years."
    ],
-   "gap": 0.45
+   "gap": 0.5
   },
   {
    "id": "eight",
@@ -106,15 +90,15 @@
     "Of all those names,",
     "agreed to go,"
    ],
-   "gap": 0.4
+   "gap": 0.45
   },
   {
    "id": "won",
    "vo": [
     "So, who won?",
-    "down to eight men;"
+    "a professional result."
    ],
-   "gap": 0.35
+   "gap": 0.4
   },
   {
    "id": "cost",
@@ -122,7 +106,7 @@
     "But Sharon Scranage",
     "answered in public."
    ],
-   "gap": 0.4
+   "gap": 0.45
   },
   {
    "id": "denial",
@@ -130,12 +114,13 @@
     "The deal was kept",
     "by one denial."
    ],
-   "gap": 0.35
+   "gap": 0.4
   },
   {
    "beat": "endcard",
    "id": "endcard",
    "dur": 3.8
   }
- ]
+ ],
+ "cut": "silence"
 }
