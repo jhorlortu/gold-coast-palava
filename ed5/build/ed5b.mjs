@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import { SP } from '/home/user/gcp/build/lib.mjs';
 import { banner, BANNER_CSS } from '/home/user/gcp/build/banner.mjs';
 import { livingNest } from '/home/user/gcp/ed2/build/nestlive.mjs';
-import { film82, jeepShot, photoCard, roadSign, figure, routeCar, person, stakeSilhouette } from './ed5c.mjs';
-import { art, stack, head, nameCard, counter, card, mono, H, nestBed, pin, st1, fx, cs, make, SFX, SFX1, PILOT, r3, realImg, TABLE, folder, fileCard, dateline, timeline, split, rain, rainBed, NIGHT, BW } from './ed5.mjs';
+import { film82, jeepShot, photoCard, roadSign, figure, routeCar, person, stakeSilhouette, music, bang } from './ed5c.mjs';
+import { streetNight, gateSoldiers, diningRoom, vanGate, plainsStorm, councilRoom, tribunalHall, prisonWall, rangeDawn, portYard, rainyGate, crowdStrip, smockMan, beats } from './ed5d.mjs';
+import { st, art, stack, head, nameCard, counter, card, mono, H, nestBed, pin, st1, fx, cs, make, SFX, SFX1, PILOT, r3, realImg, TABLE, folder, fileCard, dateline, timeline, split, rain, rainBed, NIGHT, BW } from './ed5.mjs';
 const PS = '/home/user/gcp/project/media/sfx';
 const quote = (p, at, text, who, { x = 150, y = 560, w = 1100, size = 48 } = {}) => card(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:${size}px;line-height:1.18">“${text}”</div>${who ? `<div class="mono" style="font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--red);margin-top:14px">— ${who}</div>` : ''}`, at, { x, y, w, pad: '30px 38px' });
 const photo = (p, src, at, { x, y, w, rot = 0, grey = false, caption = '' } = {}) => { if (!src) return ''; const id = p.id_('ph'); if (at != null) { p.grow(id, at, { rot, from: 0.85, preset: 'default', dy: 40 }); fx(p, SFX1 + '/paper-slap.wav', at + 0.2, -16); }
@@ -42,37 +43,37 @@ export function lead() {
   const [p, c, s] = make('lead');
   const b = (...q) => cs(c, ...q);
   const t2 = b('meet the four') - 0.1, t3 = b('what did they have') - 0.1, tj = b('a night curfew') - 0.1;
-  // 1 — six months earlier: 31 Dec 1981 (Rawlings, Limann); then the night curfew and the jeeps on 1982 film
-  p.scene(0, tj, `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, tj + 0.6, { n: 40, alpha: .3, seed: 3 })}</div>
-    ${photo(p, person('rawlings'), b('flight lieutenant'), { x: 1270, y: 150, w: 280, rot: -3, grey: true, caption: 'JERRY RAWLINGS' })}
-    ${photo(p, person('limann'), b('flight lieutenant') + 0.6, { x: 1580, y: 190, w: 260, rot: 3, grey: true, caption: 'HILLA LIMANN' })}
-    ${card(p, `${mono('START SIX MONTHS EARLIER')}${H(p, '31 December 1981: *a revolution.*', b('on the thirty-first') - 0.1, 62)}`, 0.2, { x: 110, y: 110, w: 980 })}
-    ${stack(p, [['Flight Lt Jerry Rawlings overthrows President Hilla Limann', b('flight lieutenant'), 'chip light'], ['the PNDC calls its rule a revolution', b('called its rule'), 'chip light'], ['people’s tribunals beside the ordinary courts', b('with people\'s tribunals', 'peoples tribunals'), 'chip gold']], { x: 110, y: 400 })}
-    ${timeline(p, [['31 DEC 1981', 'PNDC takes power', b('overthrew the elected')]], { t0: 0.6, x0: 1150, x1: 1800, y: 960, dark: true })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
-  p.scene(tj, t2, `${film82(p, tj, t2, jeepShot(p, tj, t2, { seed: 4 }), { seed: 81 })}
-    ${p.chip('a night curfew, enforced by soldiers in army jeeps', tj + 0.2, { kind: 'chip red', x: 110, y: 900 })}`, { bg: 'none', enter: 'cut', drift: 0 });
+  // 1 — six months earlier: 31 Dec 1981. The street under the new order; the two men in photographs; the coup and the
+  // tribunals as pictures, not words.
+  p.scene(0, tj, `${beats(p, streetNight(p, 0, tj, { seed: 2, roadblock: true }), 0, tj, { seed: 7 })}
+    ${card(p, `${mono('START SIX MONTHS EARLIER')}${H(p, '31 December 1981: *a revolution.*', b('on the thirty-first') - 0.1, 62)}`, 0.2, { x: 110, y: 110, w: 900 })}
+    ${photo(p, person('rawlings'), b('flight lieutenant'), { x: 110, y: 380, w: 300, rot: -3, grey: true, caption: 'FLT LT JERRY RAWLINGS' })}
+    ${photo(p, person('limann'), b('overthrew the elected') + 0.2, { x: 450, y: 410, w: 280, rot: 3, grey: true, caption: 'PRESIDENT HILLA LIMANN · OVERTHROWN' })}
+    ${st(p, 'gavel', b('with people\'s tribunals', 'peoples tribunals'), { x: 790, y: 560, w: 260, rot: -6, life: 'bob', until: tj })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+  fx(p, SFX1 + '/boom.wav', b('overthrew the elected') + 0.1, -18);
+  p.scene(tj, t2, `${film82(p, tj, t2, jeepShot(p, tj, t2, { seed: 4 }), { seed: 81 })}`, { bg: 'none', enter: 'cut', drift: 0 });
   fx(p, 'boots-wet.wav', tj + 0.8, -18);
-  // 2 — the four, as typed file cards laid one at a time (no portraits)
+  // 2 — the four: photo file cards laid one at a time
   const fcs = [
     [b('justice cecilia'), 'Justice Cecilia Koranteng-Addow', '46 · Assin Nsuta · High Court since 1975', 'a mother of three', 110, 140, -2],
-    [b('justice fred'), 'Justice Fred Poku Sarkodee', '54 · a father of five', 'dismissed from school in 1948 for joining the strike over the arrest of the Big Six', 1000, 120, 1.5],
-    [b('justice kwadwo'), 'Justice Kwadwo Agyei Agyepong', '55 · Oyoko, Ashanti · a father of ten', 'his youngest child was three months old', 110, 560, 1],
-    [b('and major sam'), 'Major Sam Acquah (rtd)', 'a father of five', 'Director of Personnel, GIHOC — the state’s industrial holding company', 1000, 590, -1.5]];
+    [b('justice fred'), 'Justice Fred Poku Sarkodee', '54 · a father of five', 'dismissed from school in 1948 for joining the strike over the arrest of the Big Six', 1010, 140, 1.5],
+    [b('justice kwadwo'), 'Justice Kwadwo Agyei Agyepong', '55 · Oyoko, Ashanti · a father of ten', 'his youngest child was three months old', 110, 570, 1],
+    [b('and major sam'), 'Major Sam Acquah (rtd)', 'a father of five', 'Director of Personnel, GIHOC — the state’s industrial holding company', 1010, 570, -1.5]];
   const IMG = [person('koranteng-addow'), person('sarkodee'), person('agyepong'), person('acquah')];
-  p.scene(t2, t3, `${TABLE([960, 540])}${fcs.map(([at, name, meta, line, x, y, rot], i) => photoCard(p, at, { x, y: y - 40, w: 800, rot, name, meta, line, img: IMG[i] })).join('')}
-    <div style="position:absolute;left:0;right:0;top:470px;text-align:center">${p.chip('MEET THE FOUR', t2 + 0.1, { kind: 'chip red' })}</div>
-    ${lane(p, c, [['forty-six', '46'], ['since 1975', 'High Court since 1975'], ['mother of three', 'a mother of three', 'red'], ['fifty-four', '54'], ['in 1948', '1948 · the Big Six strike', 'red'], ['fifty-five', '55'], ['three months old', 'youngest: three months old', 'red'], ['retired from the army', 'retired from the army'], ['director of personnel', 'Director of Personnel, GIHOC', 'red']], { x: 740, y: 950, w: 520, until: t3 })}`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
-  // 3 — what they had in common; the red thread to a fifth card
-  const k5 = b('joachim amartey'), th = b('at gihoc major');
-  p.scene(t3, s.dur, `${TABLE([960, 540])}
-    ${fileCard(p, null, { x: 110, y: 120, w: 520, rot: -2, name: 'The three judges', meta: 'sat on 1979 detention cases · ordered releases' })}
-    ${fileCard(p, null, { x: 110, y: 470, w: 520, rot: 1, name: 'Major Sam Acquah', meta: 'GIHOC' })}
-    ${card(p, `${mono('THE RECONCILIATION COMMISSION LATER WROTE')}<div style="font-family:'Playfair Display',serif;font-size:36px;line-height:1.25;margin-top:10px">The judges had sat on cases of people jailed in 1979 and <b>ordered releases</b>; Justice Koranteng-Addow <b>dismissed a case brought by GIHOC workers.</b></div>`, b('the reconciliation commission'), { x: 720, y: 120, w: 1080 })}
-    ${card(p, `${mono('GIHOC · DISMISSAL NOTICE')}<div class="elite" style="font-size:32px;margin-top:8px">Signed: Maj. S. Acquah</div>`, th, { x: 720, y: 500, w: 560, rot: 2 })}
-    ${p.stamp('RELEASES ORDERED', b('and had ordered'), { x: 760, y: 360, rot: -4, size: 30 })}${p.stamp('A GIHOC CASE DISMISSED', b('had dismissed a case'), { x: 1220, y: 380, rot: 3, size: 30 })}
-    ${thread(p, th + 0.8, [[630, 560], [900, 760], [1240, 800]], { dur: 1.4 })}
-    ${photoCard(p, k5, { x: 1200, y: 690, w: 600, rot: -1, red: true, name: 'J. Amartey Kwei', meta: 'union leader · PNDC member from Jan 1982', img: person('amartey-kwei'), pw: 0.3 })}
-    ${p.stamp('ON THE RULING COUNCIL · JUNE 1982', b('by june 1982'), { x: 900, y: 960, rot: -3, size: 34 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
+  p.scene(t2, t3, `${TABLE([960, 540])}${beats(p, fcs.map(([at, name, meta, line, x, y, rot], i) => photoCard(p, at, { x, y: y - 30, w: 800, rot, name, meta, line, img: IMG[i] })).join(''), t2 + 6, t3, { seed: 21, max: 1.035, every: 3.4 })}
+    <div style="position:absolute;left:0;right:0;top:470px;text-align:center">${p.chip('MEET THE FOUR', t2 + 0.1, { kind: 'chip red' })}</div>`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
+  music(p, 'score-sorrow.wav', t2 - 0.5, t3 + 1.0, -24);
+  // 3 — what they had in common: the courtroom; the judges' faces; GIHOC; the red thread to Amartey Kwei
+  const k5 = b('joachim amartey'), th = b('at gihoc major'), jj = b('the judges had sat', 'the reconciliation commission');
+  p.scene(t3, s.dur, `${beats(p, tribunalHall(p, t3, s.dur, { crowd: false, seed: 13 }), t3, s.dur, { seed: 8 })}<div style="position:absolute;inset:0;background:rgba(22,16,10,.55)"></div>
+    ${card(p, `${mono('WHAT DID THEY HAVE IN COMMON?')}${H(p, 'Releases ordered. *A GIHOC case dismissed.*', t3 + 0.2, 48)}`, t3 + 0.1, { x: 110, y: 100, w: 900 })}
+    ${[['koranteng-addow', 'KORANTENG-ADDOW'], ['sarkodee', 'SARKODEE'], ['agyepong', 'AGYEPONG']].map(([k, cap], i) => photo(p, person(k), jj + i * 0.3, { x: 1060 + i * 260, y: 110, w: 230, rot: [-3, 2, -1][i], grey: true, caption: cap })).join('')}
+    ${p.chip('releases ordered for 1979 detainees', b('and had ordered'), { kind: 'chip light', x: 1060, y: 470 })}
+    ${fileCard(p, th - 0.2, { x: 110, y: 420, w: 560, rot: 1, name: 'Major Sam Acquah', meta: 'GIHOC · signed the dismissals' })}
+    ${card(p, `${mono('GIHOC · DISMISSAL NOTICE')}<div class="elite" style="font-size:30px;margin-top:8px">Signed: Maj. S. Acquah</div>`, th + 0.4, { x: 110, y: 660, w: 520, rot: -2 })}
+    ${thread(p, th + 1.0, [[630, 720], [900, 800], [1200, 760]], { dur: 1.4 })}
+    ${photoCard(p, k5, { x: 1200, y: 600, w: 600, rot: -1, red: true, name: 'J. Amartey Kwei', meta: 'union leader · on the ruling council by June 1982', img: person('amartey-kwei'), pw: 0.3 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
+  fx(p, '/home/user/gcp/project/media/sfx/stamp-1.mp3', b('had dismissed a case') + 0.1, -14);
   return p;
 }
 
@@ -84,27 +85,27 @@ export function wire() {
   const b = (...q) => cs(c, ...q);
   const T = [b('at justice agyepongs'), b('at dzorwulu'), b('all four were driven'), b('a rainstorm put'), b('chairman rawlings condemned'), b('soldiers had taken'), b('on the first of july')].map((t) => t - 0.1);
   // 1 — dateline in the rain
-  p.scene(0, T[0], `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, T[0] + 0.6, { seed: 11 })}</div>
-    ${dateline(p, 0.05, 'WEDNESDAY, 30 JUNE 1982 · ACCRA · CURFEW IN FORCE', { size: 44, w: 1500 })}
-    ${stack(p, [['the last night before Republic Day', b('the last night'), 'chip light'], ['between 9 and 10:30 pm, armed men went door to door', b('between nine and'), 'chip red']], { y: 420 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+  p.scene(0, T[0], `${beats(p, gateSoldiers(p, 0, T[0], { seed: 2, rainN: 50 }), 0, T[0], { seed: 5 })}
+    ${dateline(p, 0.05, 'WEDNESDAY, 30 JUNE 1982 · ACCRA · CURFEW IN FORCE', { size: 40, x: 110, y: 110, w: 1100 })}
+    ${p.chip('between 9 and 10:30 pm, armed men went door to door', b('between nine and'), { kind: 'chip red', x: 110, y: 280 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   const tS = b('and shot') - 1.95, tF = b('their bodies were') - 0.1;
-  rainBed(p, 0, b('all four were driven') + 1.0, -26); rainBed(p, b('the sky opened') - 0.3, s.dur, -26);
+  // the night's score: sorrow under the abductions; tension on the drive; silence before the volley; sorrow back for the storm
+  music(p, 'score-sorrow.wav', 0.5, T[2] + 0.5, -23); music(p, 'score-tension.wav', T[2] - 0.5, tS - 0.2, -21, { flen: 60, fade: 1.2 });
+  music(p, 'score-sorrow.wav', b('the sky opened') - 0.5, T[4] + 0.6, -22);
+  fx(p, 'rain-soft.wav', b('the sky opened') - 0.4, -20, T[4] - b('the sky opened') + 1);
   fx(p, 'boots-wet.wav', b('armed men went'), -12);
   [0, 0.42, 0.84].forEach((d) => fx(p, SFX1 + '/knock.wav', b('door to door') + 0.1 + d, -12));
   // 2 — Ridge: sandals, the unfinished supper
-  p.scene(T[0], T[1], `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, T[0], T[1] + 0.6, { seed: 12, n: 50 })}</div>
-    ${card(p, `${mono('NEAR RIDGE · JUSTICE AGYEPONG’S HOUSE')}${H(p, '“Justice Koranteng-Addow has been taken ill to *Ridge Hospital.*”', T[0] + 0.3, 46)}`, T[0] + 0.1, { x: 110, y: 110, w: 1100 })}
-    ${photo(p, person('ahenema'), b('his native sandals'), { x: 1260, y: 120, w: 520, rot: -4, grey: true, caption: 'AHENEMA · NATIVE SANDALS' })}
-    ${p.chip('the kind worn to funerals', b('the kind worn'), { kind: 'chip gold', x: 1250, y: 600 })}
-    ${p.chip('as his son Kwabena, then 19, later told JoyNews', b('as his son'), { kind: 'chip light', x: 110, y: 480 })}
-    ${art(p, 'plate', b('his supper left'), { x: 300, y: 620, w: 420, rot: 3, life: 'bob', until: T[1], sfx: '/home/user/gcp/ed1/media/sfx/glass.wav', db: -20 })}
-    ${p.chip('his supper left unfinished on the table', b('his supper left'), { kind: 'chip red', x: 760, y: 820 })}`, { bg: 'none', enter: 'wipeL', drift: 0.03 });
+  p.scene(T[0], T[1], `${beats(p, diningRoom(p, T[0], T[1]), T[0], T[1], { seed: 1 })}
+    ${card(p, `${mono('NEAR RIDGE · JUSTICE AGYEPONG’S HOUSE')}${H(p, '“Justice Koranteng-Addow has been taken ill to *Ridge Hospital.*”', T[0] + 0.3, 44)}`, T[0] + 0.1, { x: 110, y: 110, w: 860 })}
+    ${photo(p, person('ahenema'), b('his native sandals'), { x: 110, y: 470, w: 440, rot: -3, grey: true, caption: 'AHENEMA — THE KIND WORN TO FUNERALS' })}`, { bg: 'none', enter: 'wipeL', drift: 0.03 });
+  fx(p, '/home/user/gcp/ed1/media/sfx/glass.wav', b('his supper left'), -20);
   // 3 — Dzorwulu: the man in a smock, the curfew pass
-  p.scene(T[1], T[2], `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, T[1], T[2] + 0.6, { seed: 13, n: 50 })}</div>
-    ${roadSign(p, T[1] + 0.05, 'DZORWULU', { x: 1240, y: 170, w: 560 })}
-    ${card(p, `${mono('DZORWULU · MRS JEMIMA ACQUAH')}${H(p, 'A man in a smock. *A pass to go anywhere during curfew.*', T[1] + 0.3, 48)}`, T[1] + 0.1, { x: 110, y: 110, w: 1000 })}
-    ${stack(p, [['“I came in a broadcasting vehicle”', b('a broadcasting vehicle'), 'chip light'], ['“your husband is wanted at Burma Camp”', b('burma camp'), 'chip red']], { x: 110, y: 760 })}
-    ${card(p, `<div class="mono" style="font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--red)">CURFEW PASS</div><div class="elite" style="font-size:30px">Valid: ANYWHERE · ALL HOURS</div>`, b('carried a pass'), { x: 110, y: 470, w: 640, rot: -3 })}`, { bg: 'none', enter: 'push', drift: 0.03 });
+  p.scene(T[1], T[2], `${beats(p, vanGate(p, T[1], T[2]), T[1], T[2], { seed: 2 })}
+    ${roadSign(p, T[1] + 0.05, 'DZORWULU', { x: 110, y: 300, w: 400 })}
+    ${card(p, `${mono('DZORWULU · MRS JEMIMA ACQUAH')}${H(p, 'A man in a smock. *A pass to go anywhere.*', T[1] + 0.3, 46)}`, T[1] + 0.1, { x: 110, y: 100, w: 860 })}
+    ${card(p, `<div class="mono" style="font-size:20px;font-weight:700;letter-spacing:.2em;color:var(--red)">CURFEW PASS</div><div class="elite" style="font-size:26px">Valid: ANYWHERE · ALL HOURS</div>`, b('carried a pass'), { x: 1420, y: 110, w: 400, rot: -3 })}
+    ${card(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:34px;line-height:1.15">“Your husband is wanted at <b>Burma Camp.</b>”</div>`, b('burma camp') - 0.3, { x: 1300, y: 440, w: 520, rot: 1 })}`, { bg: 'none', enter: 'push', drift: 0.03 });
   fx(p, 'car-door.wav', b('a broadcasting vehicle') + 0.6, -12); fx(p, 'rustle.wav', b('his native sandals') + 0.1, -16);
   // 4 — the route, hand-drawn on newsprint; fire
   const R = [[520, 640], [560, 470], [1430, 300]], tD = b('all four were driven');
@@ -129,36 +130,31 @@ export function wire() {
       ${[0, 1, 2, 3].map((k) => `<div style="position:absolute;left:${380 + k * 300}px;top:300px">${stakeSilhouette(250, k)}</div>`).join('')}</div>
       <div id="${flash}" style="position:absolute;inset:0;background:#FFFFFF;opacity:0"></div>`, { seed: 83, sound: false }), { bg: 'none', enter: 'cut', drift: 0 });
   fx(p, 'range-night.wav', tS, -20, tF - tS + 0.8); fx(p, SFX1 + '/heartbeat.wav', tS + 0.15, -18, b('and shot') - tS + 0.1);
-  fx(p, 'volley.wav', b('and shot') + 0.22, -3);
+  bang(p, 'volley2.wav', b('and shot') + 0.22, -1);
   p.scene(tF, T[3], `${mapBg}${marks(null)}<svg style="position:absolute;left:0;top:0" width="1920" height="1080"><path d="M${R.map((q) => q.join(' ')).join(' L')}" fill="none" stroke="#A4241B" stroke-width="5" stroke-linecap="round"/></svg>
     <div id="${fire}" style="position:absolute;left:1340px;top:180px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, #FFD36A 0%, #E8622C 45%, rgba(164,36,27,0) 70%);opacity:0"></div>
     ${card(p, `${mono('BUNDASE · THE ACCRA PLAINS')}${H(p, 'To hide *what had been done.*', tF + 0.2, 52)}`, tF + 0.1, { x: 110, y: 110, w: 980 })}
     ${p.chip('doused in petrol and set alight — to hide what had been done', b('their bodies were') + 0.3, { kind: 'chip red', x: 110, y: 760 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   fx(p, 'fire.wav', b('set alight'), -12); fx(p, 'thunder.wav', b('the sky opened') - 0.2, -8);
   // 5 — the rain kept the evidence
-  p.scene(T[3], T[4], `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, T[3], T[4] + 0.6, { seed: 14, n: 140, alpha: .7 })}</div>
-    ${card(p, `${H(p, 'A rainstorm put the fires out *before they could finish.*', T[3] + 0.2, 56)}`, T[3] + 0.1, { x: 110, y: 120, w: 1200 })}
-    ${p.chip('days later, the charred remains were found', b('days later'), { kind: 'chip light', x: 110, y: 460 })}
-    ${painNote(p, b('the thing pain'), { x: 1380, y: 330 })}
-    ${card(p, `<div style="font-family:'Playfair Display',serif;font-size:50px;line-height:1.15">The rain did what the curfew would not do: <b style="color:var(--red)">it kept the evidence.</b></div>`, b('the rain did'), { x: 110, y: 620, w: 1300 })}`, { bg: 'none', enter: 'iris', drift: 0.03 });
-  fx(p, 'hiss.wav', T[3] + 0.2, -8);
+  p.scene(T[3], T[4], `${beats(p, plainsStorm(p, T[3], T[4], { fireAt: T[3] }), T[3], T[4], { seed: 3 })}
+    ${card(p, `${H(p, 'A rainstorm put the fires out *before they could finish.*', T[3] + 0.2, 52)}`, T[3] + 0.1, { x: 110, y: 110, w: 1000 })}
+    ${painNote(p, b('the thing pain'), { x: 1360, y: 140 })}
+    ${card(p, `<div style="font-family:'Playfair Display',serif;font-size:46px;line-height:1.15">The rain did what the curfew would not do: <b style="color:var(--red)">it kept the evidence.</b></div>`, b('the rain did'), { x: 110, y: 640, w: 1100 })}`, { bg: 'none', enter: 'iris', drift: 0.03 });
+  fx(p, 'hiss.wav', T[3] + 0.2, -12); fx(p, 'thunder.wav', T[3] + 2.4, -14);
   // 6 — condemnation; the Board; the logbook
-  p.scene(T[4], T[5], `${photoCard(p, T[4] + 0.1, { x: 110, y: 80, w: 860, name: 'Chairman Rawlings', meta: '“hideous acts of terrorism” · denied any part', img: person('rawlings'), pw: 0.24 })}
-    ${p.stamp('CONDEMNED · DENIED', b('and denied that'), { x: 480, y: 330, rot: -4, size: 36 })}
-    ${timeline(p, [['30 JUN 1982', 'abductions', T[4] + 0.4], ['DAYS LATER', 'bodies found', T[4] + 0.8], ['15 JUL 1982', 'Special Investigation Board', b('on the fifteenth of july')]], { t0: T[4] + 0.3, y: 940 })}
-    ${fileCard(p, b('chaired by a former'), { x: 1010, y: 120, w: 800, rot: 1, name: 'Special Investigation Board', meta: 'chair: former Chief Justice Samuel Azu Crabbe', line: 'police team led by Chief Supt Jacob Jebuni Yidana' })}
-    ${art(p, 'logbook', b('broke the case'), { x: 640, y: 440, w: 480, rot: -3, life: 'bob', until: T[5], sfx: SFX1 + '/paper-slap.wav' })}
-    ${p.stamp('BROKEN BY A LOGBOOK', b('with a logbook'), { x: 1180, y: 560, rot: -6, size: 44 })}`, { enter: 'wipeL' });
+  p.scene(T[4], T[5], `${beats(p, councilRoom(p, T[4], T[5], { files: true }), T[4], T[5], { seed: 4 })}
+    ${photoCard(p, T[4] + 0.1, { x: 110, y: 100, w: 820, name: 'Chairman Rawlings', meta: 'condemned “hideous acts of terrorism” · denied any part', img: person('rawlings'), pw: 0.24 })}
+    ${fileCard(p, b('on the fifteenth of july'), { x: 110, y: 520, w: 820, rot: 1, name: 'Special Investigation Board · 15 July 1982', meta: 'chair: former Chief Justice Samuel Azu Crabbe', line: 'police team led by Chief Supt Jacob Jebuni Yidana' })}
+    ${art(p, 'logbook', b('broke the case'), { x: 1220, y: 620, w: 420, rot: -3, life: 'bob', until: T[5], sfx: SFX1 + '/paper-slap.wav' })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
   // 7 — the jeeps, the signature, the names
   const t7 = b('after about three months') - 0.1;
   p.scene(T[5], t7, `${film82(p, T[5], t7, jeepShot(p, T[5], t7, { seed: 9 }), { seed: 85 })}
     ${card(p, `${mono('TEMA PORT · 1982')}${H(p, 'New Fiat Campagnola jeeps, *taken out.*', T[5] + 0.2, 50)}`, T[5] + 0.1, { x: 110, y: 80, w: 1000 })}`, { bg: 'none', enter: 'cut', drift: 0 });
-  p.scene(t7, T[6], `${TABLE([700, 560])}
-    ${art(p, 'logbook', t7 + 0.1, { x: 200, y: 440, w: 560, rot: -3, life: 'bob', until: T[6], sfx: SFX1 + '/paper-slap.wav' })}
-    ${card(p, `${mono('THE VEHICLE LOG')}${H(p, 'Three months of searching, *one signature.*', t7 + 0.2, 50)}`, t7 + 0.1, { x: 110, y: 90, w: 1000 })}
-    ${fileCard(p, b('the signature of'), { x: 1080, y: 300, w: 720, rot: -2, red: true, name: 'L/Cpl Samuel Amedeka', meta: 'the signature in the log' })}
-    ${p.stamp('SIGNED OUT', b('the signature of') + 0.5, { x: 560, y: 380, rot: -8, size: 46 })}
-    ${stack(p, [['Michael Senya', b('michael senya'), 'chip light'], ['Johnny Dzandu', b('johnny dzandu'), 'chip light'], ['Tekpor Hekli', b('tekpor hekli'), 'chip light'], ['…and above them: Amartey Kwei', b('and the man above'), 'chip red']], { x: 1100, y: 620 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
+  p.scene(t7, T[6], `${beats(p, portYard(p, t7, T[6]), t7, T[6], { seed: 6 })}
+    ${card(p, `${mono('TEMA PORT · THE VEHICLE LOG')}${H(p, 'Three months of searching, *one signature.*', t7 + 0.2, 48)}`, t7 + 0.1, { x: 110, y: 100, w: 900 })}
+    ${fileCard(p, b('the signature of'), { x: 1100, y: 100, w: 700, rot: -2, red: true, name: 'L/Cpl Samuel Amedeka', meta: 'his signature in the vehicle log' })}
+    ${stack(p, [['Michael Senya', b('michael senya'), 'chip light'], ['Johnny Dzandu', b('johnny dzandu'), 'chip light'], ['Tekpor Hekli', b('tekpor hekli'), 'chip light'], ['…and above them: Amartey Kwei', b('and the man above'), 'chip red']], { x: 110, y: 330, pitch: 84 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   for (let k = 0; k < 3; k++) fx(p, '/home/user/gcp/project/media/sfx/page-turn-2.mp3', t7 + 0.4 + k * 0.35, -16);
   fx(p, '/home/user/gcp/project/media/sfx/pen-1.mp3', b('the signature of') + 0.2, -12);
   // 8 — the world that week: Buenos Aires
@@ -180,80 +176,88 @@ export function palava() {
   const R1 = b('room one'), R2 = b('room two'), R3 = b('room three'), TP = b('then came a tape'), R4 = b('room four'), JN = b('that june'), IR = b('in its report'), BD = b('both men denied'), ENDQ = b('we print every');
   const L = ['INVESTIGATION BOARD · 1982', 'ATTORNEY-GENERAL · 1983', 'TRIBUNAL · 1983', 'RECONCILIATION COMMISSION · 2004'];
   const NOTE = ['MASTERMIND:<br>TSIKATA', 'EVIDENCE<br>TENUOUS', 'FIVE<br>GUILTY', 'CO-CONSPIRATOR<br>· AND HIGHER'];
-  const room = (i, at, extra) => `${TABLE([960, 520])}${L.map((l, j) => folder(p, null, l, { x: 120 + j * 440, y: 330, w: 330, rot: [-3, 2, -1, 3][j], note: j < i ? NOTE[j] : j === i ? NOTE[j] : '<span style="font-size:20px">~~ ~~~</span>', noteAt: j === i ? at + 0.4 : null, noteSize: 30 })).join('')}${extra}`;
-  // 0 — intro
-  p.scene(0, R1 - 0.1, `${room(-1, 0, '')}${card(p, `${mono('THE PALAVA DESK')}${H(p, 'Four rooms, *in the order their doors opened.*', 0.2, 56)}`, 0.1, { x: 110, y: 90, w: 1100 })}
-    ${lane(p, c, [['and i will take', 'four rooms', 'ink'], ['the four rooms', 'one question'], ['their doors opened', 'in order', 'red']], { until: R1 - 0.1 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  // 1 — the Board
-  p.scene(R1 - 0.1, R2 - 0.1, `${room(0, R1, `${card(p, `${mono('ROOM ONE · THE INVESTIGATION BOARD')}${H(p, 'Hatched with the connivance of *members of the Council.*', R1 + 0.3, 44)}`, R1, { x: 110, y: 60, w: 1200 })}
-    ${p.chip('ten recommended for prosecution', b('recommended ten'), { kind: 'chip light', x: 110, y: 900 })}
-    ${photoCard(p, b('and named captain'), { x: 1130, y: 700, w: 680, rot: -2, red: true, name: 'Capt. Kojo Tsikata', meta: 'PNDC national security chief · named “the mastermind”', img: person('tsikata'), pw: 0.26 })}
-    ${p.chip('no evidence Rawlings or his wife knew in advance', b('it also said'), { kind: 'chip gold', x: 110, y: 990 })}
-    ${lane(p, c, [['the plot was hatched', '“the plot was hatched…”'], ['members of the council', '…members of the Council', 'red'], ['national security chief', 'PNDC security chief'], ['as the mastermind', '“THE MASTERMIND”', 'red'], ['or his wife', 'no evidence they knew', 'ink']], { until: R2 - 0.1 })}`)}`, { bg: 'none', enter: 'cut', drift: 0.02 });
+  const room = (i, at, extra, end = null) => { const row = L.map((l, j) => folder(p, null, l, { x: 120 + j * 440, y: 330, w: 330, rot: [-3, 2, -1, 3][j], note: j <= i ? NOTE[j] : '<span style="font-size:20px">~~ ~~~</span>', noteAt: j === i ? at + 0.4 : null, noteSize: 30 })).join('');
+    return `${TABLE([960, 520])}${end ? beats(p, row, at + 1, end, { seed: 30 + i, max: 1.03, every: 3.4 }) : row}${extra}`; };
+  const roomCard = (at, kick, head, size = 50) => card(p, `${mono(kick)}${H(p, head, at + 0.2, size)}`, at, { x: 110, y: 90, w: 1100 });
+  // 0 — intro: the four folders
+  p.scene(0, R1 - 0.1, `${room(-1, 0, '')}${card(p, `${mono('THE PALAVA DESK')}${H(p, 'Four rooms, *in the order their doors opened.*', 0.2, 56)}`, 0.1, { x: 110, y: 90, w: 1100 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
+  // 1 — the Board: the folder opens, then the dark room where it says the plot was hatched
+  const r1b = Math.min(R1 + 3.2, b('members of the council', 'the plot was hatched') - 0.6);
+  p.scene(R1 - 0.1, r1b, room(0, R1, roomCard(R1, 'ROOM ONE · THE INVESTIGATION BOARD · 1982', 'The Board’s *answer.*')), { bg: 'none', enter: 'cut', drift: 0.02 });
+  p.scene(r1b, R2 - 0.1, `${beats(p, councilRoom(p, r1b, R2, { files: false }), r1b, R2, { seed: 9 })}
+    ${card(p, `${mono('THE BOARD FOUND')}${H(p, 'Hatched with the connivance of *members of the Council.*', r1b + 0.2, 44)}`, r1b + 0.1, { x: 110, y: 100, w: 880 })}
+    ${photoCard(p, b('and named captain'), { x: 110, y: 560, w: 700, rot: -2, red: true, name: 'Capt. Kojo Tsikata', meta: 'PNDC national security chief · named “the mastermind”', img: person('tsikata'), pw: 0.28 })}
+    ${p.chip('no evidence Rawlings or his wife knew in advance', b('it also said'), { kind: 'chip gold', x: 110, y: 440 })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
   // 2 — the Attorney-General
-  p.scene(R2 - 0.1, R3 - 0.1, `${room(1, R2, `${card(p, `${mono('ROOM TWO · THE ATTORNEY-GENERAL, GEORGE AIKINS')}${H(p, 'Prosecuted five. *Declined the rest.*', R2 + 0.3, 50)}`, R2, { x: 110, y: 60, w: 1200 })}
-    ${p.chip('published the Board’s report with his own commentary', b('he published'), { kind: 'chip light', x: 110, y: 900 })}
-    ${p.chip('evidence against Tsikata “tenuous” — it rested on Amartey Kwei’s word', b('calling the evidence'), { kind: 'chip red', x: 110, y: 990 })}
-    ${lane(p, c, [['his own commentary', '+ his own commentary'], ['prosecuted five', 'prosecuted: five', 'red'], ['declined to prosecute', 'declined: the rest', 'ink'], ['tenuous', '“TENUOUS”', 'red']], { until: R3 - 0.1 })}`)}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  // 3 — the Tribunal
+  p.scene(R2 - 0.1, R3 - 0.1, room(1, R2, `${roomCard(R2, 'ROOM TWO · THE ATTORNEY-GENERAL, GEORGE AIKINS', 'Prosecuted five. *Declined the rest.*')}
+    ${p.chip('the evidence against Tsikata: “tenuous” — it rested on Amartey Kwei’s word', b('calling the evidence'), { kind: 'chip red', x: 110, y: 860 })}`, R3), { bg: 'none', enter: 'cut', drift: 0.02 });
+  // 3 — the Tribunal: the hall; Kwei names Tsikata, face to face
   const t3b = b('on the ninth of august') - 0.1, t3c = b('on monday the fifteenth') - 0.1, t3d = b('amedeka escaped') - 0.1;
-  p.scene(R3 - 0.1, t3b, `${room(2, R3, `${card(p, `<div class="elite" style="font-size:36px">OLD STATE HOUSE · CASE No. 24/83 · from 20 July</div>${mono('ROOM THREE · NATIONAL PUBLIC TRIBUNAL · chair George Agyekum')}`, R3, { x: 110, y: 60, w: 1300 })}
-    ${p.chip('Amartey Kwei named Captain Tsikata', b('in that room'), { kind: 'chip red', x: 110, y: 820 })}
-    ${p.chip('Tsikata gave evidence and denied it', b('captain tsikata gave'), { kind: 'chip light', x: 110, y: 905 })}
-    ${p.chip('Kwei declined to cross-examine him', b('declined to cross-examine'), { kind: 'chip gold', x: 110, y: 990 })}
-    ${photo(p, person('amartey-kwei-mic'), b('in that room'), { x: 1330, y: 640, w: 480, rot: 3, grey: true, caption: 'AMARTEY KWEI, AT THE MICROPHONE' })}
-    ${lane(p, c, [['national public tribunal', 'National Public Tribunal'], ['old state house', 'Old State House', 'ink'], ['twentieth of july', 'from 20 July 1983', 'red']], { until: t3b })}`)}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  p.scene(t3b, t3c, `${quote(p, t3b + 0.2, 'I am not a murderer, but there is a brain behind this: a national assignment authorised by the PNDC.', 'TEKPOR HEKLI TO THE TRIBUNAL, 9 AUGUST 1983', { x: 150, y: 260, w: 1500, size: 58 })}
-    ${p.chip('he refused to open his defence', b('refused to open'), { kind: 'chip red', x: 150, y: 740 })}
-    ${lane(p, c, [['brain behind this', '“a brain behind this”', 'red'], ['national assignment', '“a national assignment”']], { x: 150, y: 840, w: 900, until: t3c })}`, { enter: 'wipeL' });
+  const r3b = R3 + 2.6;
+  p.scene(R3 - 0.1, r3b, room(2, R3, roomCard(R3, 'ROOM THREE · NATIONAL PUBLIC TRIBUNAL', 'The *tribunal.*')), { bg: 'none', enter: 'cut', drift: 0.02 });
+  const kn = b('in that room'), tg = b('captain tsikata gave');
+  p.scene(r3b, t3b, `${beats(p, tribunalHall(p, r3b, t3b, { seed: 3 }), r3b, t3b, { seed: 10 })}
+    ${card(p, `<div class="elite" style="font-size:30px">OLD STATE HOUSE · CASE No. 24/83 · from 20 July 1983</div>${mono('CHAIR: GEORGE AGYEKUM')}`, r3b + 0.1, { x: 110, y: 90, w: 900 })}
+    ${photo(p, person('amartey-kwei-mic'), kn, { x: 140, y: 330, w: 520, rot: -2, grey: true, caption: 'AMARTEY KWEI — NAMED TSIKATA' })}
+    ${thread(p, kn + 0.8, [[680, 520], [1000, 470], [1280, 520]], { dur: 1.0 })}
+    ${photo(p, person('tsikata'), tg, { x: 1300, y: 300, w: 380, rot: 3, grey: true, caption: 'CAPT. TSIKATA — DENIED IT' })}
+    ${p.chip('Kwei declined to cross-examine him', b('declined to cross-examine'), { kind: 'chip gold', x: 700, y: 720 })}`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
+  p.scene(t3b, t3c, `${beats(p, tribunalHall(p, t3b, t3c, { seed: 4 }), t3b, t3c, { seed: 11 })}<div style="position:absolute;inset:0;background:rgba(26,18,10,.55)"></div>
+    ${quote(p, t3b + 0.2, 'I am not a murderer, but there is a brain behind this: a national assignment authorised by the PNDC.', 'TEKPOR HEKLI TO THE TRIBUNAL, 9 AUGUST 1983', { x: 150, y: 240, w: 1500, size: 56 })}
+    ${p.chip('he refused to open his defence', b('refused to open'), { kind: 'chip red', x: 150, y: 720 })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
+  // the verdict and the executions: four blindfolded on chairs, an empty fifth; tense hush, then the volley
   const vfl = p.id_('vf'); p.tl.push(`tl.set("#${vfl}", {opacity:.5}, ${r3(b('firing squad') + 0.35)});`); p.tl.push(`tl.set("#${vfl}", {opacity:0}, ${r3(b('firing squad') + 0.42)});`);
   const NM5 = ['AMARTEY KWEI', 'DZANDU', 'SENYA', 'HEKLI', 'AMEDEKA'];
-  const chairs = [0, 1, 2, 3, 4].map((i) => figure(p, 'seat', i === 4 ? b('amedeka escaped') : t3c + 0.3 + i * 0.25, { x: 110 + i * 240, y: 470, w: 200, k: i, empty: i === 4 })
-    + `<div class="mono" style="position:absolute;left:${110 + i * 240}px;top:810px;width:200px;text-align:center;font-size:20px;font-weight:700;letter-spacing:.1em;color:${i === 4 ? 'var(--red)' : 'var(--ink)'}">${NM5[i]}</div>`).join('');
-  p.scene(t3c, TP - 0.1, `${card(p, `${mono('MONDAY, 15 AUGUST 1983')}${H(p, 'All five guilty, sentenced to death. *Four died by firing squad.*', t3c + 0.2, 48)}`, t3c + 0.1, { x: 110, y: 90, w: 1500 })}
+  const chairs = [0, 1, 2, 3, 4].map((i) => figure(p, 'seat', t3c + 0.3 + i * 0.25, { x: 330 + i * 270, y: 430, w: 220, k: i, empty: i === 4 })
+    + `<div class="mono" style="position:absolute;left:${330 + i * 270}px;top:800px;width:220px;text-align:center;font-size:22px;font-weight:700;letter-spacing:.1em;color:${i === 4 ? 'var(--red)' : 'var(--ink)'}">${NM5[i]}</div>`).join('');
+  p.scene(t3c, t3d, `${card(p, `${mono('MONDAY, 15 AUGUST 1983')}${H(p, 'All five guilty, sentenced to death. *Four died by firing squad.*', t3c + 0.2, 48)}`, t3c + 0.1, { x: 110, y: 90, w: 1500 })}
     ${chairs}<div id="${vfl}" style="position:absolute;inset:0;background:#FFF;opacity:0;pointer-events:none;z-index:50"></div>
-    ${p.chip('Hekli: shot two days before the verdict, under a separate sentence', b('who had in fact'), { kind: 'chip red', x: 110, y: 380 })}
-    ${p.chip('the Commission: a gross violation of his right to a fair trial', b('which the reconciliation'), { kind: 'chip gold', x: 110, y: 880 })}
-    ${p.stamp('ESCAPED', b('amedeka escaped') + 0.2, { x: 1030, y: 560, rot: -8, size: 42 })}
-    ${p.chip('Kwamena Ahwoi (2020): believed still outside Ghana', b('kwamena ahwoi'), { kind: 'chip light', x: 110, y: 970 })}
-    ${lane(p, c, [['found guilty', 'FIVE GUILTY', 'red'], ['sentenced to death', 'sentenced to death', 'ink'], ['firing squad', 'four executed', 'red'], ['separate sentence', 'a separate sentence'], ['june jailbreak', 'the June jailbreak', 'ink'], ['wrote in 2020', 'Ahwoi · 2020']], { x: 1300, y: 260, w: 520, until: TP - 0.1 })}`, { enter: 'push' });
-  fx(p, 'range-night.wav', b('sentenced to death') - 0.2, -24, b('firing squad') - b('sentenced to death') + 1.2); fx(p, 'volley.wav', b('firing squad') + 0.35, -6);
-  // the tape
-  const play = b('pronounced captain');
-  p.scene(TP - 0.1, R4 - 0.1, `${TABLE([800, 560])}
-    ${art(p, 'cassette', TP, { x: 1300, y: 90, w: 440, rot: -4, life: 'bob', until: R4, sfx: '/home/user/gcp/ed5/media/sfx/cassette.wav', db: -8 })}
-    ${card(p, `${mono('THEN CAME A TAPE')}${H(p, 'At the firing range, *a recorder.*', TP + 0.2, 50)}`, TP + 0.1, { x: 110, y: 80, w: 980 })}
-    ${split(p, play - 0.3, ['RAWLINGS TOLD THE COMMISSION', 'Kwei, tied to the stake, <b>pronounced Captain Tsikata innocent</b>; the Daily Graphic reported he had cleared him.'], ['A WITNESS AT THE RANGE', 'What he heard on the tape was Kwei <b>asking for an estate house</b> for his wife and child.'], { y: 560, atB: b('but a witness') })}
-    ${p.stamp('“MUST HAVE BEEN DOCTORED” — THE COMMISSION', b('the commission concluded'), { x: 520, y: 960, rot: -3, size: 34 })}
-    ${lane(p, c, [['was executed', 'the morning of the execution', 'ink'], ['with a recorder', 'a recorder'], ['daily graphic', 'Daily Graphic: “cleared”', 'red'], ['estate house', '“an estate house”'], ['doctored', 'DOCTORED?', 'red']], { x: 110, y: 330, w: 900, until: R4 - 0.1 })}`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
-  // room four — 2004
+    ${p.chip('Hekli: shot two days before the verdict, under a separate sentence', b('who had in fact'), { kind: 'chip red', x: 330, y: 870 })}`, { enter: 'push' });
+  fx(p, 'range-night.wav', b('sentenced to death') - 0.2, -24, b('firing squad') - b('sentenced to death') + 1.2); bang(p, 'volley2.wav', b('firing squad') + 0.35, -3);
+  music(p, 'score-sorrow.wav', t3c - 0.3, b('firing squad') + 0.1, -23, { fade: 1.0 });
+  // Amedeka: the prison wall, the gate ajar
+  p.scene(t3d, TP - 0.1, `${beats(p, prisonWall(p, t3d, TP), t3d, TP, { seed: 12 })}
+    ${card(p, `${mono('JUNE 1983 · THE JAILBREAK')}${H(p, 'Amedeka *escaped.*', t3d + 0.2, 60)}`, t3d + 0.1, { x: 110, y: 100, w: 760 })}
+    ${p.chip('Kwamena Ahwoi (2020): believed still outside Ghana', b('kwamena ahwoi'), { kind: 'chip light', x: 110, y: 330 })}`, { bg: 'none', enter: 'wipeL', drift: 0.03 });
+  fx(p, SFX1 + '/wind.wav', t3d + 0.2, -22);
+  // the tape: dawn at the range, Kwei tied to the stake, a man with a recorder — then one echoing shot
+  const shotAt = b('room four') - 2.35;
+  const sfl = p.id_('sf'); p.tl.push(`tl.set("#${sfl}", {opacity:.7}, ${r3(shotAt)});`); p.tl.push(`tl.set("#${sfl}", {opacity:0}, ${r3(shotAt + 0.07)});`); p.tl.push(`tl.to("#${sfl}-k", {opacity:1, duration:0.6, ease:"power2.in", immediateRender:false}, ${r3(shotAt + 0.5)});`);
+  p.scene(TP - 0.1, R4 - 0.1, `${film82(p, TP - 0.1, R4, rangeDawn(p, TP - 0.1, R4, { recorderAt: b('with a recorder', 'went to the firing range') - 0.2 }), { seed: 87 })}
+    ${card(p, `${mono('THEN CAME A TAPE')}${H(p, 'At the firing range, *a recorder.*', TP + 0.2, 48)}`, TP + 0.1, { x: 110, y: 90, w: 820 })}
+    ${card(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:34px;line-height:1.15">“He pronounced Tsikata <b>innocent.</b>”</div>${mono('— RAWLINGS', { size: 18 })}`, b('pronounced captain') - 0.4, { x: 110, y: 330, w: 620, rot: -1 })}
+    ${card(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:34px;line-height:1.15">“He asked for an <b>estate house.</b>”</div>${mono('— A WITNESS AT THE RANGE', { size: 18 })}`, b('but a witness'), { x: 110, y: 540, w: 620, rot: 1 })}
+    ${p.chip('the Commission: “must have been doctored”', b('the commission concluded'), { kind: 'chip red', x: 110, y: 760 })}
+    <div id="${sfl}" style="position:absolute;inset:0;background:#FFF;opacity:0"></div><div id="${sfl}-k" style="position:absolute;inset:0;background:#000;opacity:0"></div>`, { bg: 'none', enter: 'cut', drift: 0.02 });
+  fx(p, 'cassette.wav', b('with a recorder', 'went to the firing range') + 0.2, -12);
+  music(p, 'score-tension.wav', TP + 0.5, shotAt - 0.6, -23, { flen: 60, fade: 1.5 });
+  fx(p, 'range-night.wav', shotAt - 2.2, -22, 4.5); bang(p, 'shot-echo.wav', shotAt, -1);
+  // room four — 2004: the Commission at Old Parliament House, crowds pressing
   const fp = realImg('former-parliament');
-  p.scene(R4 - 0.1, JN - 0.1, `${room(3, R4, '')}<div style="position:absolute;inset:0;background:rgba(10,8,6,.55)"></div>
-    ${card(p, `${mono('ROOM FOUR · TWENTY-ONE YEARS LATER')}${H(p, 'The National Reconciliation Commission.', R4 + 0.3, 50)}`, R4, { x: 110, y: 60, w: 1100 })}
-    ${photo(p, fp, b('on thursday the twelfth'), { x: 1080, y: 320, w: 720, rot: 2, grey: true, caption: 'OLD PARLIAMENT HOUSE, ACCRA · archive' })}
-    ${photo(p, person('kufuor'), b('president kufuor'), { x: 1540, y: 120, w: 250, rot: 4, grey: true, caption: 'PRES. J. A. KUFUOR' })}
-    ${card(p, `<div class="elite" style="font-size:32px">THURSDAY, 12 FEBRUARY 2004 · OLD PARLIAMENT HOUSE</div>`, b('on thursday the twelfth'), { x: 110, y: 330, w: 900, rot: -1 })}
-    ${stack(p, [['Rawlings, under subpoena · about 30 minutes', b('under subpoena'), 'chip light'], ['crowds pressing at the gates', b('with crowds pressing'), 'chip light'], ['“I no longer have the tape”', b('he said he no longer'), 'chip red']], { x: 110, y: 560 })}
-    ${lane(p, c, [['twenty-one years', '21 years later', 'ink'], ['president kufuor', 'set up under President Kufuor'], ['libel case', 'last seen: a libel case', 'red']], { x: 110, y: 860, w: 900, until: JN - 0.1 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  fx(p, SFX1 + '/murmur.wav', b('with crowds pressing'), -16);
-  // Adabuga v Asamoah (equal halves)
-  p.scene(JN - 0.1, IR - 0.1, `${card(p, `<div class="elite" style="font-size:36px">JUNE 2004</div>`, JN, { x: 110, y: 90, w: 420 })}
-    ${photo(p, person('adabuga'), JN + 0.4, { x: 600, y: 20, w: 200, rot: -3, grey: true, caption: 'M. ADABUGA' })}
-    ${split(p, JN + 0.3, ['EX-CORPORAL MATTHEW ADABUGA', 'Said Rawlings and Captain Tsikata were <b>the real killers</b>, and that he was with Rawlings when Amartey Kwei came to report the job done.'], ['OBED ASAMOAH, FOR TSIKATA', '<b>Attacked his credibility</b>, and put to him Kwei’s own statement, which placed Adabuga nowhere near.'], { y: 300, atB: b('captain tsikatas lawyer') })}
-    ${lane(p, c, [['took part in', 'claimed a role in the 1981 coup'], ['the real killers', '“the real killers”', 'red'], ['report the job', '“the job done”', 'ink'], ['credibility', 'credibility attacked'], ['nowhere near', '“nowhere near”', 'red']], { x: 150, y: 860, w: 1000, until: IR - 0.1 })}`, { enter: 'wipeL' });
+  const r4b = R4 + 2.8;
+  p.scene(R4 - 0.1, r4b, room(3, R4, roomCard(R4, 'ROOM FOUR · TWENTY-ONE YEARS LATER', 'The National Reconciliation *Commission.*')), { bg: 'none', enter: 'cut', drift: 0.02 });
+  p.scene(r4b, JN - 0.1, `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#D9D2C2,#B8AE9A)"></div>
+    ${beats(p, photo(p, fp, r4b + 0.1, { x: 780, y: 120, w: 1000, rot: 1.5, grey: true, caption: 'OLD PARLIAMENT HOUSE, ACCRA · archive' }), r4b + 3, JN, { seed: 22, max: 1.035 })}
+    ${photo(p, person('kufuor'), b('president kufuor'), { x: 110, y: 330, w: 260, rot: -4, grey: true, caption: 'PRES. J. A. KUFUOR' })}
+    ${card(p, `${mono('THURSDAY, 12 FEBRUARY 2004')}${H(p, 'Rawlings, under subpoena: *“I no longer have the tape.”*', r4b + 0.2, 40)}`, r4b + 0.1, { x: 110, y: 90, w: 600 })}
+    <div id="${p.id_('cw')}" style="position:absolute;inset:0">${crowdStrip(4, { y: 900 })}</div>
+    ${photo(p, person('rawlings'), b('under subpoena'), { x: 420, y: 380, w: 260, rot: 3, grey: true, caption: 'J. J. RAWLINGS · 2004' })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
+  fx(p, SFX1 + '/murmur.wav', b('with crowds pressing'), -14); fx(p, SFX1 + '/murmur.wav', b('with crowds pressing') + 2.5, -16);
+  // Adabuga v Asamoah: two faces, two claims
+  const az = p.id_('az'); for (let d = 4, k = 0; JN + d < IR - 1; d += 3.4, k++) { p.tl.push(`tl.to("#${az}", {scale:${k % 2 ? 1.0 : 1.03}, duration:2.4, ease:"sp-default", immediateRender:false}, ${r3(JN + d)});`); p.ev(JN + d); }
+  p.scene(JN - 0.1, IR - 0.1, `<div id="${az}" class="wrap" style="transform-origin:50% 50%">${card(p, `<div class="elite" style="font-size:36px">JUNE 2004 · THE HEARING</div>`, JN, { x: 110, y: 90, w: 560 })}
+    ${photo(p, person('adabuga'), JN + 0.3, { x: 380, y: 210, w: 270, rot: -3, grey: true, caption: 'EX-CPL MATTHEW ADABUGA' })}
+    ${photo(p, person('asamoah'), b('captain tsikatas lawyer') - 0.2, { x: 1250, y: 210, w: 270, rot: 3, grey: true, caption: 'OBED ASAMOAH · FOR TSIKATA' })}
+    ${split(p, JN + 0.6, ['ADABUGA SAID', 'Rawlings and Captain Tsikata were <b>the real killers</b>; he was with Rawlings when Kwei came to report the job done.'], ['ASAMOAH REPLIED', '<b>Attacked his credibility</b>; Kwei’s own statement placed Adabuga nowhere near.'], { y: 580, atB: b('captain tsikatas lawyer') + 0.4 })}</div>`, { bg: 'paper', enter: 'wipeL' });
   // the Commission's finding
-  p.scene(IR - 0.1, BD - 0.1, `${room(3, IR - 3, `${card(p, `${mono('THE COMMISSION’S REPORT · OCTOBER 2004')}${H(p, 'The captain: *a co-conspirator.* And higher:', IR + 0.2, 48)}`, IR, { x: 110, y: 60, w: 1300 })}
-    ${quote(p, b('without chairman'), 'Without Chairman Rawlings’s express orders or tacit approval, the operational pass would not have been issued to Amedeka and his gang.', 'NATIONAL RECONCILIATION COMMISSION', { x: 150, y: 600, w: 1620, size: 40 })}
-    ${lane(p, c, [['co-conspirator', 'CO-CONSPIRATOR', 'red'], ['pointed higher', '…and higher', 'ink'], ['tacit approval', '“express orders or tacit approval”'], ['operational pass', 'the operational pass', 'red']], { until: BD - 0.1 })}`)}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  // both denied
-  p.scene(BD - 0.1, s.dur, `${split(p, BD + 0.2, ['CAPTAIN KOJO TSIKATA', '“In no way involved” in any conspiracy to kidnap and murder the judges; the Board turned a murder inquiry into <b>a political conspiracy against him.</b>'], ['JERRY RAWLINGS', 'Called the allegations <b>“atrocious fabrications”</b>; in 2018 asked why he would want to kill judges years later, when tempers had cooled.'], { y: 200, atB: b('jerry rawlings called') })}
-    ${p.stamp('DENIED', BD + 0.6, { x: 790, y: 560, rot: -8, size: 100 })}
-    ${card(p, `<div class="mono" style="font-size:26px;font-weight:700">Rawlings d. 12 Nov 2020 · Tsikata d. 20 Nov 2021</div>`, b('rawlings died'), { x: 150, y: 820, w: 900 })}
-    ${p.chip('We print every room, chale — you weigh them.', ENDQ, { kind: 'chip red', x: 1100, y: 840 })}
-    ${lane(p, c, [['kidnap and murder', '“in no way involved”', 'ink'], ['atrocious fabrications', '“atrocious fabrications”', 'red'], ['in 2018', 'JoyNews documentary · 2018'], ['in 2021', 'both died untried', 'ink']], { x: 150, y: 90, w: 900, until: ENDQ })}
-    ${st1(p, 'scales-balance', ENDQ + 0.2, { x: 1560, y: 560, w: 220, life: 'sway', until: s.dur })}
-    ${p.stamp('“A POLITICAL CONSPIRACY”', b('and that the board'), { x: 160, y: 690, rot: 3, size: 30 })}
-    ${p.stamp('“WHEN TEMPERS HAD COOLED”', b('when tempers had'), { x: 1100, y: 690, rot: -3, size: 30 })}`, { enter: 'iris' });
+  p.scene(IR - 0.1, BD - 0.1, room(3, IR - 3, `${card(p, `${mono('THE COMMISSION’S REPORT · OCTOBER 2004')}${H(p, 'The captain: *a co-conspirator.* And higher:', IR + 0.2, 48)}`, IR, { x: 110, y: 90, w: 1300 })}
+    ${quote(p, b('without chairman'), 'Without Chairman Rawlings’s express orders or tacit approval, the operational pass would not have been issued to Amedeka and his gang.', 'NATIONAL RECONCILIATION COMMISSION', { x: 150, y: 560, w: 1620, size: 40 })}`, BD), { bg: 'none', enter: 'cut', drift: 0.02 });
+  // both denied — and both are gone: the two men together
+  const bz = p.id_('bz'); for (let d = 4, k = 0; BD + d < s.dur - 1; d += 3.4, k++) { p.tl.push(`tl.to("#${bz}", {scale:${k % 2 ? 1.0 : 1.03}, duration:2.4, ease:"sp-default", immediateRender:false}, ${r3(BD + d)});`); p.ev(BD + d); }
+  p.scene(BD - 0.1, s.dur, `<div id="${bz}" class="wrap" style="transform-origin:50% 45%">${split(p, BD + 0.2, ['CAPTAIN KOJO TSIKATA', '“In no way involved”; the Board turned a murder inquiry into <b>a political conspiracy against him.</b>'], ['JERRY RAWLINGS', '<b>“Atrocious fabrications”</b>; in 2018 asked why he would kill judges years later, when tempers had cooled.'], { y: 110, atB: b('jerry rawlings called') })}
+    ${photo(p, person('rawlings-tsikata'), b('rawlings died') - 0.2, { x: 760, y: 430, w: 300, rot: -2, grey: true, caption: 'RAWLINGS d. 2020 · TSIKATA d. 2021' })}
+    ${p.chip('We print every room, chale — you weigh them.', ENDQ, { kind: 'chip red', x: 950, y: 560 })}
+    ${st1(p, 'scales-balance', ENDQ + 0.2, { x: 1500, y: 660, w: 200, life: 'sway', until: s.dur })}</div>`, { enter: 'iris' });
   return p;
 }
 
@@ -265,34 +269,32 @@ export function thennow() {
   const b = (...q) => cs(c, ...q);
   const t2 = b('on the first of september') - 0.1, t3 = b('the government says') - 0.1, t4 = b('on the thirtieth of june') - 0.1, t5 = b('and here is the item') - 0.1;
   const sc = realImg('supreme-court'), sc2 = realImg('supreme-court-2006');
-  p.scene(0, t2, `<div style="position:absolute;left:0;top:0;width:960px;height:1080px;overflow:hidden">${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, t2 + 0.6, { n: 30, alpha: .35, seed: 41 })}</div>
+  p.scene(0, t2, `<div style="position:absolute;left:0;top:0;width:960px;height:1080px;overflow:hidden"><div style="position:absolute;left:-700px;top:0;width:1920px;height:1080px">${streetNight(p, 0, t2, { seed: 5, roadblock: true })}</div>
       ${card(p, `<div class="mono" style="font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--red)">CURFEW PASS · 1982</div><div class="elite" style="font-size:30px">Valid: ANYWHERE · ALL HOURS</div>`, b('curfew pass') - 0.2, { x: 120, y: 640, w: 620, rot: -4 })}</div>
     <div style="position:absolute;left:960px;top:0;width:960px;height:1080px;overflow:hidden;background:#EAF0F4">${sc ? `<img src="${p.asset(sc)}" style="width:100%;height:100%;object-fit:cover;filter:saturate(1.1)">` : ''}</div>
     ${card(p, `${mono('THEN · 1982')}${H(p, 'Danger came at night, *with a curfew pass.*', 0.2, 46)}`, 0.1, { x: 80, y: 110, w: 800 })}
-    ${card(p, `${mono('NOW · 2026')}${H(p, 'The fight over judges *happens in daylight.*', b('now the fight'), 46)}`, b('now the fight') - 0.1, { x: 1040, y: 110, w: 800 })}
-    ${lane(p, c, [['at night', 'at night', 'ink']], { x: 80, y: 420, w: 800, until: t2 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
-  rainBed(p, 0, t2 * 0.5, -30); fx(p, 'key-lock.wav', b('curfew pass'), -16);
+    ${card(p, `${mono('NOW · 2026')}${H(p, 'The fight over judges *happens in daylight.*', b('now the fight'), 46)}`, b('now the fight') - 0.1, { x: 1040, y: 110, w: 800 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
+  fx(p, 'key-lock.wav', b('curfew pass'), -16);
   p.scene(t2, t3, `${photoCard(p, t2 + 0.1, { x: 110, y: 100, w: 940, name: 'Chief Justice Gertrude Torkornoo', meta: 'removed 1 September 2025 · the first since 1992', line: 'through the Constitution’s process for stated misbehaviour', img: person('torkornoo'), pw: 0.24 })}
-    ${timeline(p, [['1 SEP 2025', 'removed', t2 + 0.6], ['24 JUN 2026', 'ECOWAS Court: challenge dismissed', b('the ecowas court')], ['2 JUL 2026', 'Supreme Court: dismissed', b('our supreme court')]], { t0: t2 + 0.4, y: 900 })}
-    ${sc2 ? photo(p, sc2, t2 + 0.6, { x: 1120, y: 140, w: 680, rot: 2, caption: 'SUPREME COURT OF GHANA, ACCRA' }) : ''}
-    ${lane(p, c, [['became the first', 'the first since 1992', 'red'], ['stated misbehaviour', '“stated misbehaviour”'], ['threw out her', 'challenges dismissed', 'ink']], { x: 110, y: 560, w: 900, until: t3 })}`, { enter: 'wipeL' });
+    ${timeline(p, [['1 SEP 2025', 'removed', t2 + 0.6], ['24 JUN 2026', 'ECOWAS Court: challenge dismissed', b('the ecowas court')], ['2 JUL 2026', 'Supreme Court: dismissed', b('our supreme court')]], { t0: t2 + 0.4, y: 840 })}
+    ${sc2 ? beats(p, photo(p, sc2, t2 + 0.6, { x: 1120, y: 140, w: 680, rot: 2, caption: 'SUPREME COURT OF GHANA, ACCRA' }), t2 + 2, t3, { seed: 24, max: 1.03, every: 3.2 }) : ''}`, { enter: 'wipeL' });
   p.scene(t3, t4, `${split(p, t3 + 0.1, ['THE GOVERNMENT', 'Says <b>due process was followed.</b>'], ['THE OPPOSITION NPP', 'Says it <b>fears for the independence</b> of our judiciary.'], { y: 260, atB: b('the opposition npp') })}
-    ${p.stamp('NO VERDICT', b('no verdict from'), { x: 760, y: 700, rot: -6, size: 90 })}`, { enter: 'push' });
+    ${st1(p, 'scales-balance', b('no verdict from') - 0.2, { x: 840, y: 600, w: 240, life: 'sway', until: t4 })}`, { enter: 'push' });
   const kb = p.id_('kb'), wb = b('while three busts');
   p.tl.push(`tl.fromTo("#${kb}", {scale:1.22, x:0, y:-40}, {scale:1.3, x:0, y:-60, duration:${r3(wb - t4)}, ease:"none"}, ${r3(t4)});`);
   p.tl.push(`tl.to("#${kb}", {scale:1.0, x:0, y:0, duration:${SP.heavy}, ease:"sp-heavy", immediateRender:false}, ${r3(wb)});`); p.ev(wb);
-  p.scene(t4, t5, `<div style="position:absolute;inset:0;background:#DCE4EA"></div><div id="${kb}" class="wrap" style="transform-origin:50% 55%"><img src="${p.asset(person('martyrs-busts'))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;filter:saturate(1.02) contrast(1.03)"></div>
+  p.scene(t4, t5, `<div style="position:absolute;inset:0;background:#DCE4EA"></div><div id="${kb}" class="wrap" style="transform-origin:50% 55%">${beats(p, `<img src="${p.asset(person('martyrs-busts'))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;filter:saturate(1.02) contrast(1.03)">`, t4, wb, { seed: 23, max: 1.04 })}</div>
     <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45))"></div>
     ${card(p, `${mono('30 JUNE 2026 · THE 44TH MARTYRS’ DAY')}${H(p, 'Judges and lawyers *gathered again.*', t4 + 0.2, 52)}`, t4 + 0.1, { x: 110, y: 780, w: 960 })}
     ${p.chip('three busts in the forecourt of the Supreme Court looked on', wb, { kind: 'chip light', x: 110, y: 680 })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
   fx(p, '/home/user/gcp/ed1/media/sfx/bell.wav', b('judges and lawyers'), -18);
-  p.scene(t5, s.dur, `<div style="position:absolute;left:110px;top:110px;right:110px;bottom:110px;border:5px dashed var(--ink);background:#FCF5E8"></div>
+  const pz = p.id_('pz'); [8, 14, 20, 26].forEach((d, k) => { if (t5 + d < s.dur - 1) { p.tl.push(`tl.to("#${pz}", {scale:${k % 2 ? 1.0 : 1.025}, duration:2.4, ease:"sp-default", immediateRender:false}, ${r3(t5 + d)});`); p.ev(t5 + d); } });
+  p.scene(t5, s.dur, `<div id="${pz}" class="wrap" style="transform-origin:50% 50%"><div style="position:absolute;left:110px;top:110px;right:110px;bottom:110px;border:5px dashed var(--ink);background:#FCF5E8"></div>
     <div class="hl" style="left:190px;top:160px;width:1540px">${p.kicker('CLASSIFIED · THE 1%', t5 + 0.1)}<h1 style="font-size:70px">${p.words(p.id_('cl'), 'In forty-four years, *no court has ruled on who gave the order.*', t5 + 0.25)}</h1></div>
-    ${split(p, b('in forty-four years') + 0.3, ['THE COURTS · THE HANDS', 'Every verdict was against <b>the men who carried it out</b> and <b>the Council member who arranged it.</b>'], ['A BOARD AND A COMMISSION · THE ORDERS', 'Not courts. “Ours was not a law court” — <b>Archbishop Charles Palmer-Buckle</b>, commissioner.'], { y: 450, atB: b('whether anyone above') })}
+${split(p, b('in forty-four years') + 0.3, ['THE COURTS · THE HANDS', 'Every verdict was against <b>the men who carried it out</b> and <b>the Council member who arranged it.</b>'], ['A BOARD AND A COMMISSION · THE ORDERS', 'Not courts. “Ours was not a law court” — <b>Archbishop Charles Palmer-Buckle</b>, commissioner.'], { y: 450, atB: b('whether anyone above') })}
     ${p.chip('the two men they pointed to died without ever being tried', b('and the two men'), { kind: 'chip red', x: 190, y: 840 })}
-    ${p.stamp('E NO BE SMALL THING', b('e no be small'), { x: 1130, y: 920, rot: -6, size: 46 })}
-    ${p.stamp('NOT COURTS', b('which are not courts'), { x: 1400, y: 360, rot: 6, size: 34 })}
-    ${p.stamp('NO COURT HAS RULED', b('so no court in'), { x: 190, y: 940, rot: -3, size: 36 })}`, { enter: 'iris' });
+    ${photo(p, person('palmer-buckle'), b('archbishop charles', 'palmer-buckle', 'ours was not') - 0.1, { x: 1580, y: 700, w: 180, rot: 3, grey: true, caption: 'ABP. PALMER-BUCKLE' })}
+    ${p.stamp('E NO BE SMALL THING', b('e no be small'), { x: 960, y: 700, rot: -4, size: 36 })}</div>`, { enter: 'iris' });
   return p;
 }
 
@@ -336,12 +338,10 @@ export function editor() {
   const [p, c, s] = make('editor');
   const b = (...q) => cs(c, ...q);
   const mid = b('a country protects') - 0.1;
-  p.scene(0, mid, `${NIGHT(p)}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, mid + 0.6, { n: 30, alpha: .3, seed: 31 })}</div>
-    ${card(p, `${mono('THE EDITOR’S NOTE · THE PASS')}${H(p, 'A lock protects nothing when the danger is *the one carrying the pass.*', b('the first lesson') - 0.2, 52)}`, 0.1, { x: 110, y: 120, w: 1100 })}
-    ${art(p, 'padlock', 0.3, { x: 1320, y: 260, w: 420, rot: 6, life: 'sway', until: mid, sfx: '/home/user/gcp/ed5/media/sfx/key-lock.wav', db: -8 })}
-    ${p.chip('before editing a paper: security systems', 0.8, { kind: 'chip light', x: 110, y: 560 })}
-    ${p.chip('the first lesson of that trade', b('the first lesson'), { kind: 'chip gold', x: 110, y: 650 })}
-    ${p.stamp('THE ONE CARRYING THE PASS', b('carrying the pass'), { x: 120, y: 760, rot: -3, size: 40 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+  fx(p, 'rain-soft.wav', 0, -24, mid + 0.8); fx(p, 'key-lock.wav', 0.6, -14);
+  p.scene(0, mid, `${beats(p, rainyGate(p, 0, mid), 0, mid, { seed: 13 })}
+    ${card(p, `${mono('THE EDITOR’S NOTE · THE PASS')}${H(p, 'A lock protects nothing when the danger is *the one carrying the pass.*', b('the first lesson') - 0.2, 50)}`, 0.1, { x: 110, y: 120, w: 820 })}
+    ${p.chip('before editing a paper: security systems', 0.8, { kind: 'chip light', x: 110, y: 560 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   p.scene(mid, s.dur, `${head(p, 'IN DAYLIGHT', mid + 0.1, 'A country protects its judges with *institutions that work in daylight.*', mid + 0.2, { size: 70, w: 1300 })}
     ${st1(p, 'scales-balance', mid + 0.5, { x: 1450, y: 520, w: 320, life: 'sway', until: s.dur })}`, { enter: 'wipeU' });
   return p;

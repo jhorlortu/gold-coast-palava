@@ -33,6 +33,11 @@ TENSE = 1.8
 for i, (a, b) in enumerate(zip(WD, WD[1:])):
     if a["w"].strip().lower().startswith("range") and b["w"].strip().lower() == "and" and i + 2 < len(WD) and WD[i + 2]["w"].strip().lower().startswith("shot"):
         splits.append((quiet(a["e"] + 0.03, max(b["s"], a["e"] + 0.08) + 0.02), TENSE)); print("tense pause at", splits[-1])
+# …and after "…must have been doctored." a held beat for the single echoing shot (Amartey Kwei at the stake)
+for i, (a, b) in enumerate(zip(WD, WD[1:])):
+    if a["w"].strip().lower().startswith("doctored") and b["w"].strip().lower() == "room":
+        q = quiet(a["e"] + 0.03, max(b["s"], a["e"] + 0.25) + 0.06)
+        splits = [(t, pz) for t, pz in splits if abs(t - q) > 0.3] + [(q, 2.6)]; print("shot pause at", q)
 splits.sort()
 
 parts, T = [], COLD_IN

@@ -187,3 +187,13 @@ export const stakeSilhouette = (w, k = 0) => {
   <path d="M70 200 L190 200 M68 262 L192 262 M88 430 L172 430" stroke="#CFC7B4" stroke-width="8" stroke-linecap="round"/>
   </g></svg>`;
 };
+
+// score cue: long, soft in and out (sfx bus: fadein/fade honoured), looped if longer than the file
+export function music(p, file, t0, t1, db = -21, { flen = 96, fadein = 2.5, fade = 3.0 } = {}) {
+  for (let t = t0, k = 0; t < t1 - 0.5; t += flen - 4, k++) {
+    const len = Math.min(flen, t1 - t + 0.2);
+    p.sfx.push({ file: `/home/user/gcp/ed5/media/sfx/${file}`, T: r3(p.T0 + t), db, len: r3(len), fadein: k ? 4 : fadein, fade: t + flen - 4 < t1 - 0.5 ? 4 : fade });
+  }
+}
+// a shot: the transient must survive (no fade-in), long echo tail
+export const bang = (p, file, at, db = -2) => p.sfx.push({ file: `/home/user/gcp/ed5/media/sfx/${file}`, T: r3(p.T0 + at), db, fadein: 0.001, fade: 1.6 });

@@ -205,7 +205,7 @@ const rain = (p, t0, t1, { n = 80, seed = 5, alpha = .55 } = {}) => {
     p.tl.push(`tl.fromTo("#${id}", {y:-220}, {y:1260, duration:${r3(per)}, ease:"none", repeat:${Math.max(0, Math.ceil((t1 - t0) / per))}}, ${r3(t0 - R() * per)});`);
     return `<i id="${id}" style="position:absolute;left:${r3(x)}px;top:0;width:2px;height:${r3(len)}px;background:linear-gradient(transparent, rgba(220,230,240,${alpha}));transform:rotate(10deg)"></i>`; }).join('');
 };
-const rainBed = (p, t0, t1, db = -28) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-heavy.wav', t, db, Math.min(12, t1 - t)); };
+const rainBed = (p, t0, t1, db = -28) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-soft.wav', t, db, Math.min(12, t1 - t)); };
 // Accra at night under curfew: dark sky, one streetlight cone, wet road with reflections, optionally the jeep
 const NIGHT = (p, { jeep = false, at = null } = {}) => `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0E1116 0%,#1B2028 55%,#14181E 100%)"></div>
   <div style="position:absolute;left:0;right:0;top:640px;bottom:0;background:linear-gradient(180deg,#22272F,#101317)"></div>
@@ -228,7 +228,7 @@ export function cold() {
   p.scene(0, aEnd, `${N.html}
     ${card(p, `${mono(p.typed('TONIGHT · THE NEST', 0.3, { cps: 18 }))}${H(p, 'Heavy rain on *the louvres.*', 0.6, 60)}`, 0.2, { x: 110, y: 120, w: 820 })}
     ${p.chip('Accra sounds like one big typewriter', b('like one big'), { kind: 'chip gold', x: 110, y: 470 })}`, { bg: 'none', enter: 'cut', drift: 0 });
-  rainBed(p, 0, s.dur + 0.5, -27); fx(p, 'thunder.wav', 1.2, -24);
+  rainBed(p, 0, s.dur + 0.5, -24); fx(p, 'thunder.wav', 1.2, -24);
   for (let k = 0; k < 8; k++) fx(p, 'key.wav', b('like one big') + 0.2 + k * 0.18, -24);
   const zoom = p.id_('zm');
   p.tl.push(`tl.fromTo("#${zoom}", {scale:1, x:0, y:0}, {scale:1.32, x:-300, y:-220, duration:${r3(bEnd - b('on each folder') + 0.5)}, ease:"sine.inOut"}, ${r3(b('on each folder'))});`); p.ev(b('on each folder'));
@@ -292,6 +292,8 @@ const qcard = (p, at, { x, y, w, h, tag, q, rot = 0, lead = false, classified = 
   const style = classified ? 'background:#FCF5E8;border:3px dashed var(--ink);box-shadow:none' : '';
   return `<div id="${id}" class="card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${style}"><div class="lbl"><span>${classified ? 'CLASSIFIED' : 'FRONT PAGE'}</span><b>${tag}</b></div><h3 style="font-size:${fs}px">${q}</h3></div>`;
 };
+const photo5 = (p, src, at, { x, y, w, rot = 0, caption = '' }) => { const id = p.id_('ph'); p.grow(id, at, { rot, from: 0.85, preset: 'default', dy: 40 }); fx(p, SFX1 + '/paper-slap.wav', at + 0.2, -16);
+  return `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;background:#FCF5E8;padding:12px 12px 6px;box-shadow:0 26px 44px -18px rgba(0,0,0,.6);transform:rotate(${rot}deg)"><img src="${p.asset(src)}" style="width:100%;height:${Math.round(w * 0.52)}px;object-fit:cover;object-position:50% 30%;display:block;filter:grayscale(1) contrast(1.05)"><div class="mono" style="font-size:16px;padding:6px 2px 2px;color:#5A4A30">${caption}</div></div>`; };
 export function front() {
   const [p, c, s] = make('front');
   const b = (...q) => cs(c, ...q);
@@ -300,17 +302,14 @@ export function front() {
     ${p.chip('page one', 0.3, { kind: 'chip red', x: 150, y: 600 })}`, { enter: 'cut' });
   const q1 = b('who killed three'), q2 = b('what did a rainstorm'), q3 = b('why did the man'), q4 = b('and tucked in');
   const fc = p.id_('fc');
-  const foc = (x, y, sc, at) => p.move(`#${fc}`, { scale: sc, x: r3((960 - x) * (sc - 1)), y: r3((540 - y) * (sc - 1)) }, at, 'heavy');
-  foc(550, 360, 1.15, q1 + 0.8); foc(1430, 275, 1.22, q2 + 0.3); foc(1430, 555, 1.22, q3 + 0.3); foc(960, 540, 1, q4 - 0.1); foc(1300, 800, 1.3, q4 + 1.3);
   [q2, q3, q4 + 1.2].forEach((t) => fx(p, 'swoop.wav', t + 0.2, -22));
-  p.scene(aEnd, s.dur, `<div id="${fc}" class="wrap" style="transform-origin:0 0"><div class="hl" style="left:110px;top:96px;width:900px">${p.kicker('OUR LEAD', aEnd + 0.1)}</div>
-    ${qcard(p, q1 - 0.15, { x: 110, y: 150, w: 880, h: 440, tag: '30 JUNE 1982', q: 'Who killed three High Court judges and a retired army officer — and why does Ghana still give <i style="color:var(--red)">more than one answer?</i>', rot: -1.5, lead: true, fs: 42 })}
-    ${p.stamp('LEAD STORY', q1 + 0.5, { x: 560, y: 500, rot: -7, size: 46 })}
-    ${qcard(p, q2, { x: 1040, y: 150, w: 780, h: 250, tag: 'THAT NIGHT', q: 'What did a <i style="color:var(--red)">rainstorm</i> save that the killers meant to burn?', rot: 1.2, fs: 40 })}
-    ${qcard(p, q3, { x: 1040, y: 430, w: 780, h: 250, tag: 'THE BOARD', q: 'Why did the man called the <i style="color:var(--red)">mastermind</i> never stand trial?', rot: -1, fs: 40 })}
-    ${qcard(p, q4, { x: 900, y: 712, w: 820, h: 190, tag: 'THE 1%', q: 'In this whole case, what has <i style="color:var(--red)">no court in Ghana</i> ever been asked to decide?', rot: -2, classified: true, fs: 30 })}
-    ${p.stamp('THREE JUDGES · ONE OFFICER', b('three high court'), { x: 150, y: 420, rot: -3, size: 30 })}${p.stamp('30 JUNE 1982', b('of june 1982'), { x: 600, y: 360, rot: 4, size: 30 })}
-    ${p.stamp('MORE THAN ONE ANSWER', b('more than one answer'), { x: 140, y: 620, rot: 4, size: 34 })}</div>`, { enter: 'wipeL', drift: 0 });
+  p.scene(aEnd, s.dur, `<div id="${fc}" class="wrap" style="transform-origin:0 0"><div class="hl" style="left:110px;top:100px;width:900px">${p.kicker('OUR LEAD', aEnd + 0.1)}</div>
+    ${qcard(p, q1 - 0.15, { x: 110, y: 160, w: 880, h: 440, tag: '30 JUNE 1982', q: 'Who killed three High Court judges and a retired army officer — and why does Ghana still give <i style="color:var(--red)">more than one answer?</i>', rot: -1.5, lead: true, fs: 42 })}
+    ${p.stamp('LEAD STORY', q1 + 0.6, { x: 640, y: 520, rot: -4, size: 40 })}
+    ${qcard(p, q2, { x: 1040, y: 160, w: 770, h: 250, tag: 'THAT NIGHT', q: 'What did a <i style="color:var(--red)">rainstorm</i> save that the killers meant to burn?', rot: 1.2, fs: 40 })}
+    ${qcard(p, q3, { x: 1040, y: 440, w: 770, h: 250, tag: 'THE BOARD', q: 'Why did the man called the <i style="color:var(--red)">mastermind</i> never stand trial?', rot: -1, fs: 40 })}
+    ${qcard(p, q4, { x: 110, y: 690, w: 880, h: 190, tag: 'THE 1%', q: 'In this whole case, what has <i style="color:var(--red)">no court in Ghana</i> ever been asked to decide?', rot: -2, classified: true, fs: 30 })}
+    ${photo5(p, '/home/user/gcp/ed5/media/people/martyrs-busts.jpg', q4 + 0.6, { x: 1040, y: 720, w: 400, rot: 2, caption: 'MARTYRS OF THE RULE OF LAW' })}</div>`, { enter: 'wipeL', drift: 0 });
   fx(p, 'thunder.wav', q2 + 0.6, -20);
   return p;
 }
