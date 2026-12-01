@@ -28,6 +28,12 @@ for a, b in zip(WD, WD[1:]):
     g = b["s"] - a["e"]
     # never cut before the word has ended (whisper often ends sibilants early: "suspen|se")
     splits.append((quiet(a["e"] + 0.03, max(b["s"], a["e"] + 0.25) + 0.06), PARA_PAUSE if g >= 0.5 else SENT_PAUSE))
+# Ed5 revision: a held, tense silence after "…to the Bundase military firing range," before "and shot." (the volley)
+TENSE = 1.8
+for i, (a, b) in enumerate(zip(WD, WD[1:])):
+    if a["w"].strip().lower().startswith("range") and b["w"].strip().lower() == "and" and i + 2 < len(WD) and WD[i + 2]["w"].strip().lower().startswith("shot"):
+        splits.append((quiet(a["e"] + 0.03, max(b["s"], a["e"] + 0.08) + 0.02), TENSE)); print("tense pause at", splits[-1])
+splits.sort()
 
 parts, T = [], COLD_IN
 for k, sp in enumerate(EDL):

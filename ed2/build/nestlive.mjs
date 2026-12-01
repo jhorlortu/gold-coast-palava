@@ -19,7 +19,7 @@ export const aimAt = (x, y, sc) => { const mx = (sc - 1) * 960 - 4, my = (sc - 1
  * opts.grade: 'evening' (warm dusk, default) | 'night' | 'haze'; opts.truck: px of lateral camera travel;
  * opts.start: initial aim {x,y,scale}; opts.seed
  */
-export function livingNest(p, t0, t1, { grade = 'evening', truck = 40, start = null, seed = 1, fan = true, steam = true, bgExtra = '', fgExtra = '' } = {}) {
+export function livingNest(p, t0, t1, { grade = 'evening', truck = 40, start = null, seed = 1, fan = true, steam = true, bgExtra = '', fgExtra = '', glassExtra = '' } = {}) {
   const id = p.id_('ln'), D = r3(t1 - t0 + 0.6), rnd = mulberry32(seed * 977 + 13);
   const tl = (s) => p.tl.push(s);
   const A = (f) => p.asset(`${NM}/${f}`);
@@ -74,7 +74,7 @@ export function livingNest(p, t0, t1, { grade = 'evening', truck = 40, start = n
       <div style="position:absolute;inset:0;-webkit-mask-image:url(${A('glass-alpha.png')});-webkit-mask-size:1920px 1080px;mask-image:url(${A('glass-alpha.png')});mask-size:1920px 1080px">
         <div id="${id}-mn" style="position:absolute;left:1443px;top:75px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle, rgba(255,250,230,.9), rgba(255,250,230,0) 65%)"></div>
         <div id="${id}-cl" style="position:absolute;left:600px;top:60px;width:4800px;height:360px;background:url(${A('clouds.png')}) repeat-x;background-size:1600px 360px"></div>
-        ${glints}</div>
+        ${glints}${glassExtra}</div>
       ${fanSvg}${clock}${bgExtra}</div></div>
     <div id="${id}-fg" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
       <img src="${A('nest-fg.png')}" style="position:absolute;inset:0;width:1920px;height:1080px">

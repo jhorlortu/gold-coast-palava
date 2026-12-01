@@ -378,6 +378,16 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
   people grid (400 → 8), clippings, typed documents, maps via ed3/build/maps.mjs (npm i world-atlas topojson-client).
 - Client photos (Scranage, Soussoudis) used as originals, cropped clear of a stock watermark.
 
+## Edition 5 ("Who Killed the Judges?", Dec 2026) — client revision notes
+- **Rain is outside.** Never lay rain over the Nest interior. livingNest takes `glassExtra` (rendered inside the window-glass mask): put rain there. Rain beds sit about -27 dB; they must never compete with the voice.
+- **Real people get real photos, in black and white**, where a usable image exists (client supplies or Wikimedia Commons). `photoCard` (ed5/build/ed5c.mjs) is a typed file card with a B&W portrait. Where no image is found, say so and keep the typed card.
+- **Show a vehicle only where the script names it.** A jeep on screen with no line about it confused the client. Use real vehicles (a cut-out photo), never a cartoon, and give them real motion: `jeepShot` is a tracking shot with parallax, spring bounce and a headlight beam, wrapped in `film82` (B&W grain, flicker, gate weave, scratches, projector sound) for 1982.
+- **Places get a sign.** When the voice names a place, show a roadside name board with a pulsing location pin (`roadSign`). Journeys move: a small real vehicle drives the map route (`routeCar`), with engine sound and muffled, wordless voices inside.
+- **Violence is figurative, never graphic.** Use blindfolded cartoon figures (on chairs, or tied to stakes). For a killing, hold a tense silence (cut the rain and music, keep wind and a heartbeat; plan.py can insert a voice pause), then break it with the volley. The silence is the effect.
+- **Pidgin asides get their own visual.** "The thing pain me oo" was a yellow note in Kofi's hand with a drop running down it. A spoken feeling line must never play over nothing new.
+- **Memorials: use the real thing.** For Martyrs' Day, use the photo of the actual busts, not a drawn wreath.
+- **Section boundaries.** A sting placed mid-sentence ("…the junta's own commanders on trial") is a boundary bug. Check sections.txt ends against the transcript before rendering.
+
 ## Next
 
 ## Open items carried forward

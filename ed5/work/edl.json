@@ -26,12 +26,12 @@
  {
   "id": "wire",
   "vo_in": 195.32,
-  "vo_out": 339.93,
+  "vo_out": 341.45,
   "gap_after": "sting:The Palava Desk"
  },
  {
   "id": "palava",
-  "vo_in": 340.08,
+  "vo_in": 342.7,
   "vo_out": 597.1,
   "gap_after": "sting:Then v Now"
  },

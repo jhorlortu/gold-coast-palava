@@ -205,7 +205,7 @@ const rain = (p, t0, t1, { n = 80, seed = 5, alpha = .55 } = {}) => {
     p.tl.push(`tl.fromTo("#${id}", {y:-220}, {y:1260, duration:${r3(per)}, ease:"none", repeat:${Math.max(0, Math.ceil((t1 - t0) / per))}}, ${r3(t0 - R() * per)});`);
     return `<i id="${id}" style="position:absolute;left:${r3(x)}px;top:0;width:2px;height:${r3(len)}px;background:linear-gradient(transparent, rgba(220,230,240,${alpha}));transform:rotate(10deg)"></i>`; }).join('');
 };
-const rainBed = (p, t0, t1, db = -20) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-heavy.wav', t, db, Math.min(12, t1 - t)); };
+const rainBed = (p, t0, t1, db = -28) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-heavy.wav', t, db, Math.min(12, t1 - t)); };
 // Accra at night under curfew: dark sky, one streetlight cone, wet road with reflections, optionally the jeep
 const NIGHT = (p, { jeep = false, at = null } = {}) => `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0E1116 0%,#1B2028 55%,#14181E 100%)"></div>
   <div style="position:absolute;left:0;right:0;top:640px;bottom:0;background:linear-gradient(180deg,#22272F,#101317)"></div>
@@ -223,12 +223,12 @@ export function cold() {
   const [p, c, s] = make('cold');
   const b = (...q) => cs(c, ...q);
   const aEnd = b('and on the shared') - 0.1, bEnd = b('whose handwriting') - 0.1;
-  const N = livingNest(p, 0, aEnd, { grade: 'night', truck: 34, seed: 51, start: { scale: 1.12, x: 0, y: 0 } });
+  const N = livingNest(p, 0, aEnd, { grade: 'night', truck: 34, seed: 51, start: { scale: 1.12, x: 0, y: 0 }, glassExtra: rain(p, 0, aEnd + 0.6, { n: 90, alpha: .6 }) });
   N.aim('window', 1.5, 0.6); N.aim([900, 560], 1.3, b('like one big') - 0.2);
-  p.scene(0, aEnd, `${N.html}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, aEnd + 0.6, { n: 60, alpha: .35 })}</div>
+  p.scene(0, aEnd, `${N.html}
     ${card(p, `${mono(p.typed('TONIGHT · THE NEST', 0.3, { cps: 18 }))}${H(p, 'Heavy rain on *the louvres.*', 0.6, 60)}`, 0.2, { x: 110, y: 120, w: 820 })}
     ${p.chip('Accra sounds like one big typewriter', b('like one big'), { kind: 'chip gold', x: 110, y: 470 })}`, { bg: 'none', enter: 'cut', drift: 0 });
-  rainBed(p, 0, s.dur + 0.5, -16); fx(p, 'thunder.wav', 1.2, -20);
+  rainBed(p, 0, s.dur + 0.5, -27); fx(p, 'thunder.wav', 1.2, -24);
   for (let k = 0; k < 8; k++) fx(p, 'key.wav', b('like one big') + 0.2 + k * 0.18, -24);
   const zoom = p.id_('zm');
   p.tl.push(`tl.fromTo("#${zoom}", {scale:1, x:0, y:0}, {scale:1.32, x:-300, y:-220, duration:${r3(bEnd - b('on each folder') + 0.5)}, ease:"sine.inOut"}, ${r3(b('on each folder'))});`); p.ev(b('on each folder'));
@@ -255,9 +255,9 @@ export function nest() {
   const [p, c, s] = make('nest');
   const b = (...q) => cs(c, ...q);
   const aEnd = b('and this fifth') - 0.1, bEnd = b('if you missed') - 0.1;
-  const N = livingNest(p, 0, aEnd, { grade: 'night', truck: 36, seed: 53, start: { scale: 1.3, x: 160, y: -120 } });
+  const N = livingNest(p, 0, aEnd, { grade: 'night', truck: 36, seed: 53, start: { scale: 1.3, x: 160, y: -120 }, glassExtra: rain(p, 0, aEnd + 0.6, { n: 70, alpha: .55, seed: 9 }) });
   N.aim('typewriter', 1.7, 0.4); N.aim('laptop', 1.5, b('i am kofi') - 0.2); N.aim([960, 540], 1.1, b('this is the gold') - 0.1);
-  p.scene(0, aEnd, `${N.html}<div style="position:absolute;inset:0;overflow:hidden">${rain(p, 0, aEnd + 0.6, { n: 40, alpha: .3, seed: 9 })}</div>
+  p.scene(0, aEnd, `${N.html}
     ${card(p, `${H(p, 'My people, what dey *go on?*', 0.1, 84)}<div class="sub" style="font-size:46px;margin-top:14px">${p.words(p.id_('k'), 'I am *Kofi*, the Editor.', b('i am kofi'), { stagger: 0.08 })}</div>`, 0.05, { x: 110, y: 130, w: 980 })}
     <div style="position:absolute;left:110px;top:520px">${p.chip('THE GOLD COAST PALAVA', b('this is the gold'), { kind: 'chip red' })}</div>
     ${pin(p, 'the editor’s desk', 760, 720, b('i am kofi') + 0.4, 40, 30)}`, { bg: 'none', enter: 'cut', drift: 0 });
