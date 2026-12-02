@@ -1,0 +1,169 @@
+{
+ "transcript": "/home/user/gcp/ed5/work/transcript.json",
+ "vo": "/home/user/gcp/ed5/src/vo.wav",
+ "subs": "/home/user/gcp/ed5/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cut": "silence",
+ "items": [
+  {
+   "id": "hook",
+   "vo": [
+    "who killed three",
+    "more than one answer?"
+   ],
+   "near": 52,
+   "gap": 0.45
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "curfew",
+   "vo": [
+    "On Wednesday the",
+    "door to door."
+   ],
+   "near": 187
+  },
+  {
+   "id": "sandals",
+   "vo": [
+    "the judge asked",
+    "worn to funerals,"
+   ],
+   "near": 214
+  },
+  {
+   "id": "dzorwulu",
+   "vo": [
+    "At Dzorwulu, a",
+    "a broadcasting vehicle,"
+   ],
+   "near": 224
+  },
+  {
+   "id": "driven",
+   "vo": [
+    "All four were",
+    "and shot."
+   ],
+   "near": 236,
+   "gap": 1.6
+  },
+  {
+   "id": "rain",
+   "vo": [
+    "A rainstorm put",
+    "remains were found."
+   ],
+   "near": 250
+  },
+  {
+   "id": "pain",
+   "vo": [
+    "The thing pain",
+    "kept the evidence."
+   ],
+   "near": 257,
+   "gap": 0.5
+  },
+  {
+   "id": "jeeps",
+   "vo": [
+    "Soldiers had taken",
+    "of Tema Port,"
+   ],
+   "near": 290
+  },
+  {
+   "id": "hekli",
+   "vo": [
+    "I am not",
+    "by the PNDC."
+   ],
+   "near": 404
+  },
+  {
+   "id": "squad",
+   "vo": [
+    "On Monday the",
+    "by firing squad:"
+   ],
+   "near": 416,
+   "gap": 1.4
+  },
+  {
+   "id": "tape",
+   "vo": [
+    "On the morning",
+    "with a recorder,"
+   ],
+   "near": 451
+  },
+  {
+   "id": "doctored",
+   "vo": [
+    "the Commission concluded",
+    "have been doctored."
+   ],
+   "near": 472,
+   "gap": 2.4
+  },
+  {
+   "id": "orders",
+   "vo": [
+    "without Chairman Rawlings's",
+    "and his gang."
+   ],
+   "near": 537
+  },
+  {
+   "id": "denied",
+   "vo": [
+    "Both men denied",
+    "to the end."
+   ],
+   "near": 550
+  },
+  {
+   "id": "died",
+   "vo": [
+    "Rawlings died in",
+    "in 2021."
+   ],
+   "near": 580
+  },
+  {
+   "id": "nocourt",
+   "vo": [
+    "So no court",
+    "the order."
+   ],
+   "near": 674
+  },
+  {
+   "id": "small",
+   "vo": [
+    "E no be",
+    "small thing."
+   ],
+   "near": 678,
+   "gap": 0.5
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 4.4
+  }
+ ],
+ "fix_extra": [
+  [
+   "\\bnine and half past ten\\b",
+   "9 and half past 10,"
+  ]
+ ]
+}
