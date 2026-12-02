@@ -92,6 +92,6 @@ sys.path.insert(0, "/home/user/video-studio")
 r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", raw, "-af", "loudnorm=I=-13.7:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
 m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
 subprocess.run(["ffmpeg", "-hide_banner", "-y", "-loglevel", "error", "-i", raw, "-af",
-    f"loudnorm=I=-13.7:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=192000,lowpass=f=16500:poles=2,alimiter=limit=0.62:attack=0.5:release=50:level=false,aresample=48000"  # Ed5 v3: sharp gunshot cracks overshot in AAC; pre-filter + harder limit,
+    f"loudnorm=I=-13.7:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=192000,lowpass=f=16500:poles=2,alimiter=limit=0.62:attack=0.5:release=50:level=false,aresample=48000",  # Ed5 v3: sharp gunshot cracks overshot in AAC; pre-filter + harder limit,
     "-c:a", "pcm_s24le", f"{W}/mix.wav"], check=True)
 print(f"mix.wav: {TOTAL}s, measured {m['input_i']} LUFS -> -14, {len(sfx)} sfx")

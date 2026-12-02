@@ -31,19 +31,19 @@
   "db": -21
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/rain-soft.wav",
+  "file": "/home/user/gcp/ed5/media/sfx/rain-heavy.wav",
   "T": 0,
   "db": -24,
   "len": 12
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/rain-soft.wav",
+  "file": "/home/user/gcp/ed5/media/sfx/rain-heavy.wav",
   "T": 11,
   "db": -24,
   "len": 12
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/rain-soft.wav",
+  "file": "/home/user/gcp/ed5/media/sfx/rain-heavy.wav",
   "T": 22,
   "db": -24,
   "len": 8
@@ -588,7 +588,7 @@
   "db": -18
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/rain-soft.wav",
+  "file": "/home/user/gcp/ed5/media/sfx/rain-heavy.wav",
   "T": 824.538,
   "db": -24,
   "len": 11.860000000000001
@@ -2645,7 +2645,7 @@
   "fade": 3
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/rain-soft.wav",
+  "file": "/home/user/gcp/ed5/media/sfx/rain-heavy.wav",
   "T": 295.122,
   "db": -20,
   "len": 19.03
