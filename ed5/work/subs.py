@@ -13,6 +13,10 @@ for w in words:
 for i in range(len(merged) - 2):
     if merged[i]["w"].strip() == "Loop" and merged[i+1]["w"].strip() == "or" and merged[i+2]["w"].strip().startswith("Nipah"):
         merged[i]["w"] = " Loop,"; merged[i+2]["w"] = " Onipa"; merged[i+2]["s"] = merged[i+1]["s"]; merged[i+1]["w"] = ""
+# word-level fix: "between nine and half past ten armed men" -> "between 9 and half past 10," | "armed men…" (client)
+for i in range(len(merged) - 5):
+    if [m["w"].strip().lower() for m in merged[i:i + 6]] == ["between", "nine", "and", "half", "past", "ten"]:
+        merged[i + 1]["w"] = " 9"; merged[i + 5]["w"] = " 10,"
 merged = [w for w in merged if w["w"].strip()]
 FIX = [(r"\bPallava\b", "Palava"), (r"\bthe nest\b", "the Nest"), (r"\bThe Nest\b", "the Nest"), (r"^the Nest", "The Nest"), (r"\bprogram\b", "programme"),
        (r"\bGoldbod\b", "GoldBod"), (r"\bBaba\b", "Baaba"), (r"\bfifty megabytes\b", "50 MB"), (r"\bcenter\b", "centre"), (r"\bthe Ascendant\b", "The Ascendant"),
@@ -29,7 +33,7 @@ def toT(time):
     for p in vo:
         if p["vo_in"] - 0.05 <= time <= p["vo_out"] + 0.05: return p["T0"] + (time - p["vo_in"]), p["id"]
     return None, None
-GLUE = {('the','Nest'), ('the','Nest,'), ('Half','Assini'), ('Bank','Square'), ('De','La'), ('La','Rue'), ('Crane','Currency'), ('Orell','Füssli'), ('Gold','Coast'), ('Coast','Palava'), ('Coast','Palava.'), ('Sandpiper','Loop'), ('Sandpiper','Loop,'), ('Half','Assini'), ('Sir','Charles'), ('Charles','McCarthy')}
+GLUE = {('past','10,'), ('half','past'), ('the','Nest'), ('the','Nest,'), ('Half','Assini'), ('Bank','Square'), ('De','La'), ('La','Rue'), ('Crane','Currency'), ('Orell','Füssli'), ('Gold','Coast'), ('Coast','Palava'), ('Coast','Palava.'), ('Sandpiper','Loop'), ('Sandpiper','Loop,'), ('Half','Assini'), ('Sir','Charles'), ('Charles','McCarthy')}
 glued = lambda a, b: (a.strip(',.'), b) in GLUE or (a, b) in GLUE
 cues, cur = [], []
 def flush():
@@ -46,6 +50,11 @@ for w in merged:
     cur.append({"w": text, "s": T, "e": Te, "pid": pid})
     if re.search(r"[,;:]$", text) and len(" ".join(x["w"] for x in cur)) > 14: flush()
 flush()
+# keep "half past 10," together (client): pull a leading "10," back onto the line that ends "half past"
+for i in range(len(cues) - 1):
+    if cues[i][-1]["w"] == "past" and cues[i + 1] and cues[i + 1][0]["w"] == "10,":
+        cues[i].append(cues[i + 1].pop(0))
+cues = [c for c in cues if c]
 def ts(x):
     cs = int(round(x * 100)); h, cs = divmod(cs, 360000); m, cs = divmod(cs, 6000); s, cs = divmod(cs, 100)
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"

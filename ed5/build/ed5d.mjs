@@ -3,6 +3,7 @@
 // bulbs sway and flicker, lightning, searchlights, smoke, rain. Seeded (mulberry32). Leave the left ~45% calm for one
 // headline card; the depiction lives centre-right.
 import { r3, rain } from './ed5.mjs';
+import { SP } from '/home/user/gcp/build/lib.mjs';
 import { stakeSilhouette } from './ed5c.mjs';
 const MED = '/home/user/gcp/ed5/media';
 const mul = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -185,18 +186,16 @@ export function prisonWall(p, t0, t1, { seed = 8 } = {}) {
 export function rangeDawn(p, t0, t1, { seed = 9, recorderAt = null } = {}) {
   const id = p.id_('rd');
   loopTo(p, `#${id}-rec`, { opacity: 1 }, { opacity: 0.15 }, 0.5, t0, t1, 'none');
-  if (recorderAt != null) p.tl.push(`tl.fromTo("#${id}-man", {x:220, opacity:0}, {x:0, opacity:1, duration:1.4, ease:"power2.out"}, ${r3(recorderAt)});`);
+  if (recorderAt != null) p.tl.push(`tl.fromTo("#${id}-man", {y:160, opacity:0, rotation:-4}, {y:0, opacity:1, rotation:0, duration:${SP.default}, ease:"sp-default"}, ${r3(recorderAt)});`);
+  ['l', 'r'].forEach((k) => p.tl.push(`tl.fromTo("#${id}-reel${k}", {rotation:0}, {rotation:${Math.round((t1 - t0 + 1) * 140)}, duration:${r3(t1 - t0 + 1)}, ease:"none", svgOrigin:"0 0"}, ${r3(t0)});`));
   loopTo(p, `#${id}-mist`, { x: -40 }, { x: 40 }, 6, t0, t1);
   return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#5B6068 0%,#A8A49A 48%,#D8CDB4 60%,#6A6658 61%,#3A3830 100%)"></div>
     <div style="position:absolute;left:760px;top:520px;width:400px;height:200px;border-radius:50%;background:radial-gradient(circle,#F7EBD0 0 20%,rgba(247,235,208,.4) 32%,rgba(247,235,208,0) 65%)"></div>
     <div id="${id}-mist" style="position:absolute;left:-100px;top:560px;width:2120px;height:140px;background:linear-gradient(180deg, rgba(220,214,200,0), rgba(220,214,200,.55), rgba(220,214,200,0))"></div>
     <div style="position:absolute;left:840px;top:300px;filter:brightness(.9)">${stakeSilhouette(220, 0)}</div>
-    <div id="${id}-man" style="position:absolute;left:1180px;top:330px;width:700px;height:760px">${svg(`<g transform="translate(-1180 -330)" fill="#0A0B0D">
-      <path d="M1500 360 Q 1440 360 1430 420 Q 1424 470 1450 500 L 1560 500 Q 1586 470 1580 420 Q 1570 360 1500 360 Z"/><path d="M1440 392 Q 1500 340 1572 388 L 1566 404 Q 1500 368 1446 408 Z"/>
-      <path d="M1360 1080 L1360 640 Q 1370 540 1500 520 Q 1640 540 1650 640 L1650 1080 Z"/>
-      <path d="M1380 640 Q 1320 700 1300 760 L 1250 760 L 1250 700 Q 1300 640 1370 600 Z"/>
-      <rect x="1170" y="690" width="180" height="110" rx="10"/><circle cx="1215" cy="745" r="26" fill="#2A2A2A"/><circle cx="1300" cy="745" r="26" fill="#2A2A2A"/><circle cx="1215" cy="745" r="9" fill="#555"/><circle cx="1300" cy="745" r="9" fill="#555"/></g>`)}
-      <div id="${id}-rec" style="position:absolute;left:150px;top:372px;width:14px;height:14px;border-radius:50%;background:#FF3B2E;box-shadow:0 0 14px #FF3B2E"></div></div>`;
+    <div style="position:absolute;left:1150px;top:930px;width:660px;height:60px;border-radius:50%;background:radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%)"></div>
+    <div id="${id}-man" style="position:absolute;left:1160px;top:520px;width:640px;height:430px">${recorder1982(id, 640)}
+      <div id="${id}-rec" style="position:absolute;left:566px;top:118px;width:18px;height:18px;border-radius:50%;background:#FF3B2E;box-shadow:0 0 16px #FF3B2E"></div></div></div>`;
 }
 
 // --- 10. Tema Port at night: gantry cranes, floodlights, new jeeps behind a fence --------------------------------
@@ -244,3 +243,23 @@ export function beats(p, html, t0, t1, { every = 3.6, seed = 1, max = 1.07 } = {
   }
   return `<div id="${id}" class="wrap" style="transform-origin:62% 50%">${html}</div>`;
 }
+
+// a 1982 portable cassette recorder (the kind carried to the range): handle, piano keys, speaker grille, cassette
+// window with two turning reels, REC light. Reel groups carry ids <id>-reell / <id>-reelr for the turning tween.
+export const recorder1982 = (id, w = 640) => {
+  const reel = (cx, k) => `<g transform="translate(${cx} 228)"><g id="${id}-reel${k}"><circle r="34" fill="#E9E6DE"/>${[0, 60, 120, 180, 240, 300].map((d) => `<rect x="-4" y="-34" width="8" height="12" fill="#2A2A2A" transform="rotate(${d})"/>`).join('')}<circle r="12" fill="#2A2A2A"/></g></g>`;
+  return `<svg viewBox="0 0 640 430" width="${w}" style="display:block;overflow:visible;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))">
+    <path d="M150 70 L150 22 Q150 6 166 6 L474 6 Q490 6 490 22 L490 70" stroke="#1E1E20" stroke-width="18" fill="none" stroke-linejoin="round"/>
+    ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${56 + i * 56}" y="${i === 0 ? 48 : 44}" width="46" height="40" rx="4" fill="${i === 0 ? '#9C2A22' : '#C9CCD1'}" stroke="#1A1A1C" stroke-width="3"/>`).join('')}
+    <rect x="20" y="78" width="600" height="330" rx="26" fill="#2C2C30" stroke="#121214" stroke-width="6"/>
+    <rect x="20" y="78" width="600" height="46" rx="20" fill="#B7BAC0"/><rect x="20" y="104" width="600" height="20" fill="#B7BAC0"/>
+    <text x="40" y="110" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="20" fill="#2C2C30" letter-spacing="3">CASSETTE · RECORDER</text>
+    <rect x="46" y="150" width="210" height="220" rx="14" fill="#1A1A1D"/>
+    ${Array.from({ length: 9 }, (_, r) => Array.from({ length: 8 }, (_, c) => `<circle cx="${66 + c * 25}" cy="${170 + r * 23}" r="6" fill="#0C0C0E"/>`).join('')).join('')}
+    <rect x="290" y="150" width="300" height="160" rx="10" fill="#141416" stroke="#8E9198" stroke-width="5"/>
+    <rect x="306" y="166" width="268" height="124" rx="8" fill="#D8D1BE"/><rect x="306" y="166" width="268" height="30" fill="#A4241B"/>
+    <rect x="336" y="200" width="208" height="58" rx="26" fill="#1E1E20"/>${reel(370, 'l')}${reel(510, 'r')}
+    <rect x="290" y="330" width="140" height="40" rx="6" fill="#1A1A1D"/><rect x="300" y="340" width="${Math.round(120 * 0.62)}" height="20" fill="#D9A23A"/>
+    <circle cx="530" cy="350" r="22" fill="#B7BAC0" stroke="#121214" stroke-width="4"/><path d="M530 332 L530 350" stroke="#121214" stroke-width="4"/>
+    <circle cx="600" cy="100" r="9" fill="#5A5A5E"/></svg>`;
+};

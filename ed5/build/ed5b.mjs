@@ -92,7 +92,7 @@ export function wire() {
   // the night's score: sorrow under the abductions; tension on the drive; silence before the volley; sorrow back for the storm
   music(p, 'score-sorrow.wav', 0.5, T[2] + 0.5, -23); music(p, 'score-tension.wav', T[2] - 0.5, tS - 0.2, -21, { flen: 60, fade: 1.2 });
   music(p, 'score-sorrow.wav', b('the sky opened') - 0.5, T[4] + 0.6, -22);
-  fx(p, 'rain-soft.wav', b('the sky opened') - 0.4, -20, T[4] - b('the sky opened') + 1);
+  fx(p, 'rain-heavy.wav', b('the sky opened') - 0.4, -20, T[4] - b('the sky opened') + 1);
   fx(p, 'boots-wet.wav', b('armed men went'), -12);
   [0, 0.42, 0.84].forEach((d) => fx(p, SFX1 + '/knock.wav', b('door to door') + 0.1 + d, -12));
   // 2 — Ridge: sandals, the unfinished supper
@@ -241,7 +241,7 @@ export function palava() {
     ${photo(p, person('kufuor'), b('president kufuor'), { x: 110, y: 330, w: 260, rot: -4, grey: true, caption: 'PRES. J. A. KUFUOR' })}
     ${card(p, `${mono('THURSDAY, 12 FEBRUARY 2004')}${H(p, 'Rawlings, under subpoena: *“I no longer have the tape.”*', r4b + 0.2, 40)}`, r4b + 0.1, { x: 110, y: 90, w: 600 })}
     <div id="${p.id_('cw')}" style="position:absolute;inset:0">${crowdStrip(4, { y: 900 })}</div>
-    ${photo(p, person('rawlings'), b('under subpoena'), { x: 420, y: 380, w: 260, rot: 3, grey: true, caption: 'J. J. RAWLINGS · 2004' })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
+    ${photo(p, person('rawlings-nrc'), b('under subpoena'), { x: 400, y: 410, w: 360, rot: 3, grey: true, caption: 'RAWLINGS AT THE COMMISSION · 2004' })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
   fx(p, SFX1 + '/murmur.wav', b('with crowds pressing'), -14); fx(p, SFX1 + '/murmur.wav', b('with crowds pressing') + 2.5, -16);
   // Adabuga v Asamoah: two faces, two claims
   const az = p.id_('az'); for (let d = 4, k = 0; JN + d < IR - 1; d += 3.4, k++) { p.tl.push(`tl.to("#${az}", {scale:${k % 2 ? 1.0 : 1.03}, duration:2.4, ease:"sp-default", immediateRender:false}, ${r3(JN + d)});`); p.ev(JN + d); }
@@ -338,7 +338,7 @@ export function editor() {
   const [p, c, s] = make('editor');
   const b = (...q) => cs(c, ...q);
   const mid = b('a country protects') - 0.1;
-  fx(p, 'rain-soft.wav', 0, -24, mid + 0.8); fx(p, 'key-lock.wav', 0.6, -14);
+  fx(p, 'rain-heavy.wav', 0, -24, mid + 0.8); fx(p, 'key-lock.wav', 0.6, -14);
   p.scene(0, mid, `${beats(p, rainyGate(p, 0, mid), 0, mid, { seed: 13 })}
     ${card(p, `${mono('THE EDITOR’S NOTE · THE PASS')}${H(p, 'A lock protects nothing when the danger is *the one carrying the pass.*', b('the first lesson') - 0.2, 50)}`, 0.1, { x: 110, y: 120, w: 820 })}
     ${p.chip('before editing a paper: security systems', 0.8, { kind: 'chip light', x: 110, y: 560 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });

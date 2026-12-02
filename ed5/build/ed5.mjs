@@ -205,7 +205,7 @@ const rain = (p, t0, t1, { n = 80, seed = 5, alpha = .55 } = {}) => {
     p.tl.push(`tl.fromTo("#${id}", {y:-220}, {y:1260, duration:${r3(per)}, ease:"none", repeat:${Math.max(0, Math.ceil((t1 - t0) / per))}}, ${r3(t0 - R() * per)});`);
     return `<i id="${id}" style="position:absolute;left:${r3(x)}px;top:0;width:2px;height:${r3(len)}px;background:linear-gradient(transparent, rgba(220,230,240,${alpha}));transform:rotate(10deg)"></i>`; }).join('');
 };
-const rainBed = (p, t0, t1, db = -28) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-soft.wav', t, db, Math.min(12, t1 - t)); };
+const rainBed = (p, t0, t1, db = -28) => { for (let t = t0; t < t1 - 0.5; t += 11) fx(p, 'rain-heavy.wav', t, db, Math.min(12, t1 - t)); };
 // Accra at night under curfew: dark sky, one streetlight cone, wet road with reflections, optionally the jeep
 const NIGHT = (p, { jeep = false, at = null } = {}) => `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0E1116 0%,#1B2028 55%,#14181E 100%)"></div>
   <div style="position:absolute;left:0;right:0;top:640px;bottom:0;background:linear-gradient(180deg,#22272F,#101317)"></div>
