@@ -42,8 +42,7 @@ for sp in EDL:
     elif g == "signoff":
         T += 0.4; parts.append({"id": "signoff", "kind": "gap", "T0": round(T, 3), "dur": SIGNOFF}); T += SIGNOFF
     elif g == "outro":
-        T += 0.5; parts.append({"id": "outro", "kind": "outro", "T0": round(T, 3), "dur": OUTRO}); T += OUTRO
-        parts.append({"id": "credits", "kind": "credits", "T0": round(T, 3), "dur": CREDITS}); T += CREDITS
+        T += 0.5; parts.append({"id": "outro", "kind": "outro", "T0": round(T, 3), "dur": OUTRO}); T += OUTRO   # script: cut to black, no Colophon
 TOTAL = round(T, 3)
 P = {p["id"]: p for p in parts}
 
@@ -51,7 +50,7 @@ P = {p["id"]: p for p in parts}
 # first pinned card, returns quietly under the verdict, rises for COMBO2 (its ending aligned to the outro's end).
 ST_LEN_END = 387.30
 c1 = P["combo1"]["T0"]; out_at = P["pin-q1"]["T0"]; back_at = P["verdict"]["T0"] + 1.0
-END = P["credits"]["T0"]; end_vo = P["outro"]["T0"]
+END = P["outro"]["T0"] + OUTRO; end_vo = P["outro"]["T0"]
 seg2_src = ST_LEN_END - (END - back_at)
 DUCK, QUIET = -21.0, -26.0
 env = [(0, -60), (c1 - 0.05, -60), (c1, 0), (c1 + COMBO1 - 1.0, 0), (c1 + COMBO1 + 0.6, DUCK),

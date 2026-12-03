@@ -1,0 +1,29 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 546.12,
+  "db": -24
+ },
+ {
+  "file": "/home/user/gcp/sp4/media/sfx/wa-typing.wav",
+  "T": 545.02,
+  "db": -24,
+  "len": 1.1
+ },
+ {
+  "file": "/home/user/gcp/sp4/media/sfx/wa-in.wav",
+  "T": 546.07,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-1.mp3",
+  "T": 544.52,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/sp4/media/sfx/clock.wav",
+  "T": 544.67,
+  "db": -22,
+  "len": 3.2
+ }
+]

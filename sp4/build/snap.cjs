@@ -4,14 +4,14 @@ const { chromium } = require('playwright');
 (async () => {
   const [sec, out, ...ts] = process.argv.slice(2);
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await pg.goto(`file:///home/user/gcp/sp4/build/hf/${sec}/index.html`); await pg.waitForTimeout(800);
+  await pg.goto(`file:///home/user/gcp/sp4/build/hf/${sec}/index.html`); await pg.waitForTimeout(2500);
   for (const t of ts) {
     await pg.evaluate((t) => {
       const T = +t;
       document.querySelectorAll('.clip').forEach((el) => { const s = +el.dataset.start, d = +el.dataset.duration; el.style.visibility = (T >= s && T < s + d) ? 'visible' : 'hidden'; });
       window.__timelines.main.seek(T);
     }, t);
-    await pg.waitForTimeout(120);
+    await pg.waitForTimeout(350);
     await pg.screenshot({ path: out.replace('.png', `-${t}.png`) });
   }
   await b.close();
