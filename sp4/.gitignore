@@ -7,3 +7,7 @@ work/*.raw
 work/score/
 build/hf/
 build/renders/
+work/mix.filter
+work/mix.wav
+work/picture.mp4
+work/conf/
