@@ -33,6 +33,18 @@ def toT(time):
     for p in vo:
         if p["vo_in"] - 0.05 <= time <= p["vo_out"] + 0.05: return p["T0"] + (time - p["vo_in"]), p["id"]
     return None, None
+# Phrase starts snap to the voice's measured energy onsets (Whisper places soft first words up to 0.25 s off).
+import numpy as np, subprocess
+_SR = 16000
+_vo = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','/home/user/gcp/sp4/src/vo_final.wav','-ac','1','-ar',str(_SR),'-f','s16le','-'],capture_output=True).stdout,np.int16).astype(np.float32)
+_tr = np.zeros(int(plan['total']*_SR)+_SR, np.float32)
+for p in vo:
+    a,b=int(p['vo_in']*_SR),int(p['vo_out']*_SR); t0=int(round(p['T0']*_SR)); seg=_vo[a:b]; _tr[t0:t0+len(seg)]+=seg
+_rms=np.sqrt(np.convolve(_tr**2,np.ones(160)/160,'same')[::160]+1e-9); _thr=np.percentile(_rms[_rms>1],20)*2.5; _on=_rms>_thr
+ONSETS=np.array([j/100 for j in range(15,len(_on)-5) if _on[j] and _on[j:j+5].all() and not _on[j-15:j].any()])
+def snap(T, last_s):
+    k = np.argmin(abs(ONSETS - T)); o = ONSETS[k]
+    return float(o) if abs(o - T) < 0.4 and (last_s is None or o > last_s + 0.12) else T
 GLUE = {('Jerry','John'), ('John','Rawlings'), ('Gold','Coast'), ('Coast','Palava'), ('Coast','Palava.'), ('Hilla','Limann.'), ('Kwamena','Ahwoi,'), ('Kume','Preko,'), ('Jeffrey','Haynes,'), ('Kevin','Shillington,'), ('John','Kufuor,'), ('World','Bank'), ('South',"Korea's."), ('Ghana','Must'), ('Must','Go.'), ('Chris','Hesse,'), ('Santrofi','anomaa,'), ('Economic','Recovery'), ('Recovery','Programme:'), ('District','Assemblies,'), ('Makola','Market')}
 glued = lambda a, b: (a.strip(',.'), b) in GLUE or (a, b) in GLUE
 cues, cur = [], []
@@ -43,7 +55,8 @@ for w in merged:
     T, pid = toT(w["s"])
     if T is None: continue
     Te, _ = toT(min(w["e"], next(p["vo_out"] for p in vo if p["id"] == pid)))
-    T -= SUB_LEAD; Te -= SUB_LEAD   # Whisper word starts run ~0.38 s late (measured); client saw the voice ahead of the subtitles
+    T -= SUB_LEAD; Te -= SUB_LEAD
+    T = snap(T, prev); prev = T; Te = max(Te, T + 0.1)   # Whisper word starts run ~0.38 s late (measured); client saw the voice ahead of the subtitles
     text = w["w"].strip()
     if cur:
         gap = T - cur[-1]["e"]; length = len(" ".join(x["w"] for x in cur) + " " + text)

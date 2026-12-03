@@ -30,4 +30,6 @@ reveal = np.array(sorted(set(reveal)))
 d = np.array([reveal[np.argmin(abs(reveal - o))] - o for o in onsets if np.min(abs(reveal - o)) < 0.6]) + off
 m = np.median(d); worst = d[np.argmax(abs(d))]
 print(f'{len(onsets)} phrase onsets, {len(d)} matched: caption minus voice (positive = caption late) median {m:+.3f} s, IQR {np.percentile(d,25):+.3f}..{np.percentile(d,75):+.3f}, worst {worst:+.3f} s, beyond 0.1 s: {int(np.sum(abs(d) > 0.1))}')
-print('PASS' if abs(m) <= 0.04 and np.sum(abs(d) > 0.1) == 0 else 'CHECK')
+bad=[(o,reveal[np.argmin(abs(reveal-o))]-o+off) for o in onsets if np.min(abs(reveal-o))<0.6 and abs(reveal[np.argmin(abs(reveal-o))]-o+off)>0.1]
+for o,e in bad: print(f"  {o:8.2f}  {e:+.3f}")
+print("PASS" if abs(m) <= 0.04 and np.sum(abs(d) > 0.1) == 0 else 'CHECK')
