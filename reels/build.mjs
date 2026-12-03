@@ -8,6 +8,7 @@ const name = args.find((a) => !a.startsWith('--') && !['draft', 'looks'].include
 const quality = args.includes('--quality') ? args[args.indexOf('--quality') + 1] : 'looks';
 if (name === 'sp1') process.env.GCP_CUE_LEAD ??= '0.4';   // client: voice slightly ahead of graphics in the Special
 if (name === 'sp2') process.env.GCP_CUE_LEAD ??= '0.1';
+if (name === 'sp4') process.env.GCP_CUE_LEAD ??= '0.1';
 if (name === 'sp3') process.env.GCP_CUE_LEAD ??= '0.05';   // master VO, words snapped to onsets (fix_sync.py)   // client's own recording, word times corrected in fix_transcript.py
 const M = await import(`./${name}.mjs`);
 let { p } = M.build();

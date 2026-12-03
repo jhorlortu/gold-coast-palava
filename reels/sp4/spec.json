@@ -1,0 +1,94 @@
+{
+ "transcript": "/home/user/gcp/sp4/work/transcript.json",
+ "vo": "/home/user/gcp/sp4/src/vo_final.wav",
+ "subs": "/home/user/gcp/sp4/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cap_lead": 0.0,
+ "items": [
+  {
+   "id": "hook",
+   "vo": [
+    "Nkrumah was on the new",
+    "one man or six?"
+   ],
+   "gap": 0.45
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "fare",
+   "vo": [
+    "Paa Grant paid the fare,",
+    "the Working Committee."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "big6",
+   "vo": [
+    "Here's the one per cent:",
+    "caught in the swoop."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "cpp",
+   "vo": [
+    "On the twelfth of June 1949,",
+    "Self-Government Now."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "jail",
+   "vo": [
+    "From a cell in James Fort",
+    "to lead the government."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "death",
+   "vo": [
+    "On the fourth of February 1965,",
+    "ever facing a trial."
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "coup",
+   "vo": [
+    "A year and twenty days",
+    "pulled down and broken up,"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "apos",
+   "vo": [
+    "Two governments, one apostrophe,",
+    "back and forth."
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "facts",
+   "vo": [
+    "Move the apostrophe as",
+    "do not move."
+   ],
+   "gap": 0.4
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 3.8
+  }
+ ],
+ "cut": "silence"
+}
