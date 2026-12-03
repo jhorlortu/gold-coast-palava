@@ -656,7 +656,7 @@
  {
   "file": "/home/user/gcp/sp4/work/score/wind.wav",
   "T": 198.69,
-  "db": -22,
+  "db": -15,
   "len": 7.34,
   "fadein": 0.6,
   "fade": 0.3
@@ -664,7 +664,7 @@
  {
   "file": "/home/user/gcp/sp4/work/score/heart.wav",
   "T": 199.09,
-  "db": -16,
+  "db": -9,
   "len": 6.24,
   "fadein": 0.3,
   "fade": 0.1
