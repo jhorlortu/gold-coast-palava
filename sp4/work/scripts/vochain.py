@@ -2,7 +2,7 @@
 # Order: HPF -> matching EQ -> de-ess -> pre-gain (to ~-20 LUFS) -> 2 gentle compressors -> make-up -> light limiter -> 44.1 kHz.
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRE_GAIN = 13.0     # dfn cut measures ~-33 LUFS; brings speech to ~-20 before the compressors
+PRE_GAIN = 4.0      # sp4 dfn cut measures ~-24 LUFS; brings speech to ~-20 before the compressors
 
 def eq(gains):
     g = gains or {"1000": 0.0}
