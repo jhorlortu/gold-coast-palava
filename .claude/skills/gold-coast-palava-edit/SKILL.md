@@ -399,6 +399,15 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
 - **Emotion score.** For sad or suspense passages, synthesize a score (score-sorrow.wav: string pad in A minor with a slow melody; score-tension.wav: drone, heartbeat, tremolo) and place it with `music()`: long fades, about -22 dB, dropping out before a shot.
 - **Image generation.** Creative Claw can generate backdrops, but it needs credits (12 per image). Ask the client before using it; this time they chose code-drawn scenes.
 
+## Special No. 4 ("The Men Who Founded Ghana", Dec 2026) — client notes
+- **The Colophon (COMBO3) is always included**, even when the script says "No Colophon" (asked again at Sp4).
+- **Delivery (client, Sp4): the 1080p YouTube cut + the 9:16 reel. No 720p preview.**
+- Client-supplied B-roll plays **muted** (its own audio is not relevant); our SFX sit under it. Placed with `p.broll()` in
+  the YouTube cut and `tallVid()` in the reel (`sp4/media/broll/release-1951.mp4`, cropped to 16:9, 30 fps, no audio).
+- Real banknote images from the client replace any stand-in illustration (`sp4/media/art/note200.jpg`).
+- Captions: `subs.py` snaps phrase-start words to measured voice onsets (±0.4 s, only after a new onset) — fixed 9
+  phrase starts that were 0.11–0.23 s off; final 236/236 within 0.04 s.
+
 ## Next
 
 ## Open items carried forward
