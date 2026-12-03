@@ -1,0 +1,498 @@
+[
+ {
+  "section": "cold-open",
+  "src_in": 2.07,
+  "src_out": 36.48,
+  "out_at": 0.5,
+  "note": "This evening the first harmattan haze ... I will tell you before we close."
+ },
+ {
+  "section": "cold-open",
+  "out_start": 0.0,
+  "out_dur": 33.08
+ },
+ {
+  "section": "welcome",
+  "src_in": 38.64,
+  "src_out": 51.99,
+  "out_at": 34.78,
+  "note": "Chale, how the thing dey go? ... instead of your brightness,"
+ },
+ {
+  "section": "welcome",
+  "src_in": 55.76,
+  "src_out": 57.91,
+  "out_at": 48.18,
+  "note": "because tonight's story is one you hear.  [retake: 1st said 'one you should hear']"
+ },
+ {
+  "section": "welcome",
+  "src_in": 59.21,
+  "src_out": 70.66,
+  "out_at": 50.75,
+  "note": "And if you missed ... both of them are at the table."
+ },
+ {
+  "section": "welcome",
+  "out_start": 34.28,
+  "out_dur": 27.42
+ },
+ {
+  "section": "front-page",
+  "src_in": 72.69,
+  "src_out": 75.95,
+  "out_at": 63.4,
+  "note": "Page one, and every headline is a question."
+ },
+ {
+  "section": "front-page",
+  "src_in": 76.84,
+  "src_out": 86.72,
+  "out_at": 66.79,
+  "note": "Our lead: what did a trumpeter ... where he came from?"
+ },
+ {
+  "section": "front-page",
+  "src_in": 90.4,
+  "src_out": 97.42,
+  "out_at": 76.61,
+  "note": "Why did the young government ... Black Star Line?  [retake after false start]"
+ },
+ {
+  "section": "front-page",
+  "src_in": 98.48,
+  "src_out": 113.63,
+  "out_at": 84.05,
+  "note": "What kept a hundred thousand ... in Ghanaian company?"
+ },
+ {
+  "section": "front-page",
+  "out_start": 62.9,
+  "out_dur": 34.99
+ },
+ {
+  "section": "lead-story",
+  "src_in": 117.35,
+  "src_out": 148.4,
+  "out_at": 99.59,
+  "note": "Start with the sound before the state ... gave highlife its jazz touch."
+ },
+ {
+  "section": "lead-story",
+  "src_in": 165.77,
+  "src_out": 175.16,
+  "out_at": 130.03,
+  "note": "From 1950 the Tempos toured Nigeria ... swing and ballroom,  [2nd take, 1st had a long stall]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 176.94,
+  "src_out": 183.64,
+  "out_at": 139.53,
+  "note": "and by the mid-fifties ... to keep their dancers.  [after two false starts]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 185.33,
+  "src_out": 226.13,
+  "out_at": 146.88,
+  "note": "Then politics found the music ... Ghana Dance Ensemble at Legon."
+ },
+ {
+  "section": "lead-story",
+  "src_in": 231.5,
+  "src_out": 238.84,
+  "out_at": 186.69,
+  "note": "In 1961 it even poured the concrete ... the Queen's visit.  [retake: 1st said 'toured']"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 239.46,
+  "src_out": 244.66,
+  "out_at": 194.45,
+  "note": "But the thing be say ... locked by the next."
+ },
+ {
+  "section": "lead-story",
+  "src_in": 281.29,
+  "src_out": 296.2,
+  "out_at": 200.07,
+  "note": "After the coup of February 1966 ... Nkrumah's court jester.  [4th take, the only complete one]"
+ },
+ {
+  "section": "lead-story",
+  "out_start": 99.09,
+  "out_dur": 115.32
+ },
+ {
+  "section": "wire",
+  "src_in": 298.86,
+  "src_out": 339.58,
+  "out_at": 216.11,
+  "note": "On Wednesday the twenty-third of May 1956 ... a tune renamed for the day,"
+ },
+ {
+  "section": "wire",
+  "src_in": 340.08,
+  "src_out": 341.56,
+  "out_at": 255.32,
+  "note": "All for You, Louie,"
+ },
+ {
+  "section": "wire",
+  "src_in": 346.8,
+  "src_out": 351.98,
+  "out_at": 257.02,
+  "note": "and Armstrong pulled out his trumpet ... to the cars.  [retake]"
+ },
+ {
+  "section": "wire",
+  "src_in": 352.88,
+  "src_out": 363.40999999999997,
+  "out_at": 262.62,
+  "note": "Within hours ... before a crowd"
+ },
+ {
+  "section": "wire",
+  "src_in": 364.01,
+  "src_out": 366.54,
+  "out_at": 272.6,
+  "note": "counted at about a hundred thousand,  [1st take: 'at'; retake said 'as']"
+ },
+ {
+  "section": "wire",
+  "src_in": 370.23,
+  "src_out": 374.78,
+  "out_at": 275.35,
+  "note": "and the next day he jammed with E.T. at Mensah's own Paramount club."
+ },
+ {
+  "section": "wire",
+  "src_in": 376.78,
+  "src_out": 383.9,
+  "out_at": 280.55,
+  "note": "At Achimota the dancers came out ... while Louis played."
+ },
+ {
+  "section": "wire",
+  "src_in": 407.76,
+  "src_out": 417.22,
+  "out_at": 288.09,
+  "note": "Among the dancers he saw a woman ... from here, way back.  [4th take, the only complete one]"
+ },
+ {
+  "section": "wire",
+  "src_in": 418.17,
+  "src_out": 429.93,
+  "out_at": 297.97,
+  "note": "On Thursday the twenty-fourth ... so black and blue,"
+ },
+ {
+  "section": "wire",
+  "src_in": 432.73,
+  "src_out": 439.12,
+  "out_at": 310.14,
+  "note": "and Murrow's cameras caught Nkrumah visibly moved. Armstrong flew out on the twenty-fifth."
+ },
+ {
+  "section": "wire",
+  "src_in": 440.22,
+  "src_out": 441.49,
+  "out_at": 316.74,
+  "note": "The world that week:"
+ },
+ {
+  "section": "wire",
+  "src_in": 460.01,
+  "src_out": 472.29,
+  "out_at": 318.43,
+  "note": "on that same Thursday ... the host country's Lys Assia  [3rd take]"
+ },
+ {
+  "section": "wire",
+  "src_in": 473.55,
+  "src_out": 475.77,
+  "out_at": 330.53,
+  "note": "won with a song called Refrain."
+ },
+ {
+  "section": "wire",
+  "src_in": 481.14,
+  "src_out": 488.57,
+  "out_at": 333.17,
+  "note": "Europe was using music ... a nation that did not exist yet.  [retake]"
+ },
+ {
+  "section": "wire",
+  "out_start": 215.61,
+  "out_dur": 124.43
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 491.53,
+  "src_out": 494.76,
+  "out_at": 341.74,
+  "note": "Now the palava, and it comes in two rounds."
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 494.76,
+  "src_out": 498.03,
+  "out_at": 345.39,
+  "note": "Round one: can a government make a culture?"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 498.9,
+  "src_out": 543.72,
+  "out_at": 348.9,
+  "note": "Fifteen years after Armstrong ... had fans charging the stage;"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 544.22,
+  "src_out": 550.44,
+  "out_at": 391.91,
+  "note": "Ike and Tina Turner ... after two in the morning;"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 551.7,
+  "src_out": 556.38,
+  "out_at": 398.55,
+  "note": "Ghana sent up Kwaa Mensah, Charlotte Dada and the Aliens;  [1st take]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 565.74,
+  "src_out": 573.2,
+  "out_at": 403.45,
+  "note": "and the Voices of East Harlem closed with gospel ... after the start.  [2nd take]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 573.81,
+  "src_out": 576.89,
+  "out_at": 411.22,
+  "note": "The Daily Graphic called it Ghana's answer to Woodstock."
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 581.13,
+  "src_out": 605.26,
+  "out_at": 414.72,
+  "note": "The case for the state ... phones and YouTube."
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 606.9,
+  "src_out": 641.12,
+  "out_at": 438.93,
+  "note": "Round two: who owns the story of Afrobeats? ... No verdict from this desk."
+ },
+ {
+  "section": "palava-desk",
+  "out_start": 341.24,
+  "out_dur": 130.39
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 643.35,
+  "src_out": 649.73,
+  "out_at": 473.33,
+  "note": "Then, the state built the stage ... trying something else."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 653.0,
+  "src_out": 662.59,
+  "out_at": 480.13,
+  "note": "On the tenth of December 2025 ... heritage of humanity.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 669.88,
+  "src_out": 674.08,
+  "out_at": 490.14,
+  "note": "On the eighth of June this year, Vice President Jane Naana Opoku-Agyemang  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 678.51,
+  "src_out": 689.04,
+  "out_at": 494.54,
+  "note": "launched a revised national Cultural Policy ... more as infrastructure.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 689.91,
+  "src_out": 696.29,
+  "out_at": 505.16,
+  "note": "On the second of August ... to carry the music abroad  [ends before 'ahead of Ghana's 70']"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 698.88,
+  "src_out": 700.47,
+  "out_at": 511.76,
+  "note": "ahead of Ghana at Seventy,  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 701.08,
+  "src_out": 705.5,
+  "out_at": 513.77,
+  "note": "and in July voices in the arts were urging that Adinkra symbols"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 710.2,
+  "src_out": 714.23,
+  "out_at": 518.29,
+  "note": "and our indigenous crafts be built into the anniversary's very brand.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 715.86,
+  "src_out": 717.79,
+  "out_at": 522.97,
+  "note": "Look east for the other model."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 718.14,
+  "src_out": 729.64,
+  "out_at": 525.32,
+  "note": "In 1994, a report ... one and a half million Hyundai cars."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 743.24,
+  "src_out": 758.21,
+  "out_at": 537.24,
+  "note": "That same year Korea ... what kind of stage it builds this time."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 867.92,
+  "src_out": 870.22,
+  "out_at": 551.87,
+  "note": "And here is the item in the corner of page one.  [3rd pass]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 870.95,
+  "src_out": 876.3,
+  "out_at": 554.59,
+  "note": "Follow one trumpet line. E.T. Mensah's Tempos toured Nigeria from 1950,"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 879.38,
+  "src_out": 883.91,
+  "out_at": 559.76,
+  "note": "and a Lagos trumpeter named Victor Olaiya built his Cool Cats in the Tempos' style,"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 886.74,
+  "src_out": 888.53,
+  "out_at": 564.49,
+  "note": "with a Ghanaian on saxophone.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 888.98,
+  "src_out": 898.61,
+  "out_at": 566.7,
+  "note": "A young Fela Kuti ... filed under James Brown's soul,"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 840.59,
+  "src_out": 843.4,
+  "out_at": 576.55,
+  "note": "Fela gave it a name: Afrobeat.  [1st pass: the 3rd pass said 'Afrobeats']"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 901.37,
+  "src_out": 909.74,
+  "out_at": 579.78,
+  "note": "Then in April 2011 ... for his new radio show."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 910.31,
+  "src_out": 915.56,
+  "out_at": 588.57,
+  "note": "Both names ... in Ghanaian company. E no be small thing."
+ },
+ {
+  "section": "then-v-now",
+  "out_start": 472.83,
+  "out_dur": 120.35
+ },
+ {
+  "section": "team-aside",
+  "src_in": 936.17,
+  "src_out": 947.69,
+  "out_at": 594.88,
+  "note": "Back at the Nest ... tonight it was his ears.  [3rd take]"
+ },
+ {
+  "section": "team-aside",
+  "src_in": 948.15,
+  "src_out": 995.63,
+  "out_at": 606.75,
+  "note": "Aba, The Restless ... I will tell you more about Amo in good time."
+ },
+ {
+  "section": "team-aside",
+  "out_start": 594.38,
+  "out_dur": 55.97
+ },
+ {
+  "section": "editors-note",
+  "src_in": 1014.65,
+  "src_out": 1033.87,
+  "out_at": 652.05,
+  "note": "Before I edited a paper ... strike with its culture.  [retake]"
+ },
+ {
+  "section": "editors-note",
+  "out_start": 651.55,
+  "out_dur": 18.79
+ },
+ {
+  "section": "letters",
+  "src_in": 1047.75,
+  "src_out": 1066.6,
+  "out_at": 672.04,
+  "note": "Letters Page ... pin the strongest argument.  [retake]"
+ },
+ {
+  "section": "letters",
+  "out_start": 671.54,
+  "out_dur": 18.18
+ },
+ {
+  "section": "dispatch",
+  "src_in": 1107.12,
+  "src_out": 1124.81,
+  "out_at": 691.42,
+  "note": "That is the sixth edition ... and to the world.  [3rd pass]"
+ },
+ {
+  "section": "dispatch",
+  "src_in": 1125.03,
+  "src_out": 1127.87,
+  "out_at": 709.53,
+  "note": "Menners, vim dey. Make we chat later."
+ },
+ {
+  "section": "dispatch",
+  "out_start": 690.92,
+  "out_dur": 20.95
+ }
+]
