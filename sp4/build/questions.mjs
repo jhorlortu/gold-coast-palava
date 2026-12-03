@@ -183,8 +183,8 @@ export function q2() {
   bed(p, 'march', sat - 0.3, stopped + 1.2, -20, { fadein: 1.5, fade: 0.6 });
   scape(p, 'march', unarmed - 0.3, -18, stopped - unarmed + 1.6, { fade: 0.4 });
   scape(p, 'crowd', marching, -22, stopped - marching + 1.0, { fade: 0.4 });
-  scape(p, 'wind', stopped + 1.0, -22, fireAt - stopped + 0.2, { fadein: 0.6, fade: 0.3 });
-  scape(p, 'heart', stopped + 1.4, -16, fireAt - stopped - 0.9, { fadein: 0.3, fade: 0.1 });
+  scape(p, 'wind', stopped + 1.0, -15, fireAt - stopped + 0.2, { fadein: 0.6, fade: 0.3 });
+  scape(p, 'heart', stopped + 1.4, -9, fireAt - stopped - 0.9, { fadein: 0.3, fade: 0.1 });
   bang(p, 'volley2.wav', fireAt + 0.05, -1); bang(p, 'shot-echo.wav', fireAt + 0.7, -8);
   scape(p, 'toll', adj - 0.1, -16); scape(p, 'toll', odl + 0.4, -18);
   bed(p, 'requiem', killing - 0.3, burned + 0.6, -24, { fadein: 1.0, fade: 1.0 });
