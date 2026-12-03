@@ -3,7 +3,7 @@
 # 2) words inside phrases: Whisper starts run ~0.08 s late on this recording (raw median vs onsets) -> shift -0.09 s (Sp3 measured +0.11 s late),
 #    never before the previous word's start. Writes transcript.json in place (keeps transcript_aligned.json).
 import json, shutil, numpy as np
-W = '/home/user/gcp/sp3/work'
+W = '/home/user/gcp/sp4/work'
 import os
 if not os.path.exists(f'{W}/transcript_aligned.json'): shutil.copy(f'{W}/transcript.json', f'{W}/transcript_aligned.json')
 p = np.fromfile(f'{W}/vo16k.raw', np.int16).astype(np.float32)
@@ -23,7 +23,7 @@ for o in onsets:
 for k, w in enumerate(WD):
     if k in snapped: continue
     lo = WD[k - 1]['s'] + 0.05 if k else 0
-    w['s'] = round(max(lo, w["s"] - 0.09), 3)
+    w['s'] = round(max(lo, w["s"] - 0.0), 3)
 for k in range(1, len(WD)):
     if WD[k]['s'] <= WD[k - 1]['s']: WD[k]['s'] = round(WD[k - 1]['s'] + 0.03, 3)
     WD[k]['e'] = max(WD[k]['e'], WD[k]['s'] + 0.06)

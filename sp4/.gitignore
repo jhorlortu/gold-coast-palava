@@ -2,3 +2,8 @@
 src/*.wav
 src/vo/
 work/*.npy
+work/*.pcm
+work/*.raw
+work/score/
+build/hf/
+build/renders/

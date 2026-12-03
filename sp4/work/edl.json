@@ -1,0 +1,56 @@
+[
+ {
+  "id": "cold-open",
+  "vo_in": 0.38,
+  "vo_out": 37.46,
+  "gap_after": "combo1"
+ },
+ {
+  "id": "welcome",
+  "vo_in": 38.39,
+  "vo_out": 61.77,
+  "gap_after": "pin:q1"
+ },
+ {
+  "id": "q1",
+  "vo_in": 62.7,
+  "vo_out": 123.6,
+  "gap_after": "pin:q2"
+ },
+ {
+  "id": "q2",
+  "vo_in": 124.53,
+  "vo_out": 217.38,
+  "gap_after": "pin:q3"
+ },
+ {
+  "id": "q3",
+  "vo_in": 218.31,
+  "vo_out": 327.79,
+  "gap_after": "pin:q4"
+ },
+ {
+  "id": "q4",
+  "vo_in": 328.72,
+  "vo_out": 436.15,
+  "gap_after": "pin:q5"
+ },
+ {
+  "id": "q5",
+  "vo_in": 437.08,
+  "vo_out": 509.43,
+  "gap_after": "beat:askverdict"
+ },
+ {
+  "id": "verdict",
+  "vo_in": 510.36,
+  "vo_out": 565.15,
+  "gap_after": "signoff"
+ },
+ {
+  "id": "close",
+  "vo_in": 566.08,
+  "vo_out": 570.97,
+  "gap_after": "outro"
+ }
+]
