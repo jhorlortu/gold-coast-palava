@@ -45,6 +45,7 @@ export function build() {
     ${nameCard(p, c('afenyo-markin'), 'Alexander Afenyo-Markin', 'Minority Leader', { y: 1150, w: 800 })}`, { enter: 'wipeL' });
   p.scene(typed - 0.2, b, `${kick(p, '70 YEARS OF THE SAME ARGUMENT', typed)}
     ${hl(p, 'So who founded *Ghana?*', who, { size: 120, y: 280 })}
+    ${tallPic(p, img('three-busts'), typed, { y: 640, h: 640, until: one - 0.1, pos: '50% 40%' })}
     ${tallPic(p, img('nkrumah-portrait'), one, { x: X0, y: 640, w: 455, h: 640, until: b, pos: '50% 25%' })}
     ${tallPic(p, img('bigsix-plaques'), six, { x: 555, y: 640, w: 455, h: 640, until: b, pos: '50% 40%' })}
     ${p.chip('ONE man…', one + 0.1, { kind: 'chip red', x: X0, y: 1320 })}
