@@ -1,0 +1,4 @@
+# rebuildable: edl_vo.py -> dfn_enhance.py -> master_vo.py
+src/*.wav
+src/vo/
+work/*.npy
