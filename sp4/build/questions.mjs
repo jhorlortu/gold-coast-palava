@@ -261,10 +261,10 @@ export function q3() {
     ${bigCount(p, won34, 34, { x: LX + 10, y: 640, size: 120, color: 'var(--red)', suffix: ' / 38 · CPP', dur: 1.3 })}
     ${chip(p, '3 · the old Convention, one of them Danquah’s', won3 + 0.2, LX + 10, 800, 'chip gold sub-sm')}`, { enter: 'wipeL' });
   // H — about midday, 12 February 1951: he walks out of prison to lead the government
-  dark(p, midday - 0.25, pm - 0.25, `${archive(p, midday - 0.25, pm, 'nkrumah-car', { seed: 51, focus: '45% 50%' })}
+  p.broll(midday - 0.25, pm - 0.25, path.join(ART, '..', 'broll', 'release-1951.mp4'), { dim: 0.2, opts: { enter: 'iris' }, overlay: `
     ${dateline(p, 'JAMES FORT · MONDAY, 12 FEBRUARY 1951 · ABOUT MIDDAY', midday, { y: 120, size: 32 })}
     ${chip(p, 'walks out of prison…', walked, LX, 760, 'chip light')}
-    ${chip(p, '…to lead the government', lead, LX, 856, 'chip gold')}`, { enter: 'iris' });
+    ${chip(p, '…to lead the government', lead, LX, 856, 'chip gold')}` });
   // I — Prime Minister 1952; won 1954, 1956; Danquah lost his seat both times
   sceneP(p, pm - 0.25, mar6 - 0.25, `${prt(p, 'nkrumah-time', pm - 0.1, { x: LX, y: 140, w: 330, rot: -3, caption: 'TIME, 1953' })}
     ${stack(p, [['1952 · Prime Minister', pm + 0.2, 'chip red'], ['1954 · won again', again, 'chip light'], ['1956 · won again', y56, 'chip light']], { x: 500, y: 170, pitch: 96 })}
@@ -456,9 +456,9 @@ export function verdict() {
   sceneP(p, built - 0.25, turned - 0.25, `${face(p, 'danquah-portrait', built - 0.1, { x: LX, y: 150, w: 380, rot: -3, cap: 'Danquah and the Convention' })}
     ${stack(p, [['built the platform', built + 0.2, 'chip gold'], ['paid the fare', fare, 'chip light'], ['…that brought Nkrumah home', fare + 0.8, 'chip red']], { x: 560, y: 220, pitch: 100 })}
     ${face(p, 'paagrant', fare + 0.2, { x: 1300, y: 260, w: 330, rot: 3, cap: 'Paa Grant' })}`, { enter: 'wipeL' });
-  sceneP(p, turned - 0.25, then - 0.25, `${face(p, 'nkrumah-archive', turned - 0.1, { x: LX, y: 150, w: 380, rot: -3, cap: 'Nkrumah' })}
-    ${stack(p, [['a mass movement', mass, 'chip red'], ['the votes the British could not ignore', votes, 'chip light'], ['the nation, free', free, 'chip gold']], { x: 560, y: 220, pitch: 100 })}
-    ${prt(p, 'nkrumah-stamp57', free + 0.2, { x: 1250, y: 300, w: 480, rot: 3 })}`, { enter: 'wipeU' });
+  sceneP(p, turned - 0.25, then - 0.25, `${face(p, 'nkrumah-shoulders', turned - 0.1, { x: 840, y: 130, w: 860, rot: 2, cap: 'Nkrumah, carried shoulder-high' })}
+    ${stack(p, [['a mass movement', mass, 'chip red'], ['the votes the British could not ignore', votes, 'chip light'], ['the nation, free', free, 'chip gold']], { x: LX, y: 260, pitch: 100 })}
+    ${prt(p, 'nkrumah-stamp57', free + 0.2, { x: LX + 60, y: 600, w: 420, rot: -3 })}`, { enter: 'wipeU' });
   dark(p, then - 0.25, want - 0.25, `<div class="room"></div>
     ${pcard(p, detained, { x: LX, y: 200, w: 640, key: 'danquah-portrait', name: 'Danquah', meta: 'DETAINED UNTIL HE DIED · 1965', red: true })}
     ${topple(p, 'origstatue', coup, del, { x: 960, y: 140, w: 340 })}

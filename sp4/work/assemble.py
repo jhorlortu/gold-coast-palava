@@ -5,7 +5,7 @@ B = "/home/user/gcp/sp4/build"; W = "/home/user/gcp/sp4/work"; OUT = "/home/user
 plan = json.load(open(f"{W}/timeline.json")); P = {p["id"]: p for p in plan["parts"]}
 ORDER = [("cold", "cold-open"), ("combo1", "combo1"), ("welcome", "welcome"), ("pinq1", "pin-q1"), ("q1", "q1"), ("pinq2", "pin-q2"), ("q2", "q2"),
          ("pinq3", "pin-q3"), ("q3", "q3"), ("pinq4", "pin-q4"), ("q4", "q4"), ("pinq5", "pin-q5"), ("q5", "q5"),
-         ("askverdict", "askverdict"), ("verdict", "verdict"), ("signoff", "signoff"), ("close", "close"), ("outro", "outro")]
+         ("askverdict", "askverdict"), ("verdict", "verdict"), ("signoff", "signoff"), ("close", "close"), ("outro", "outro"), ("credits", "credits")]
 starts = [0.0] + [P[pid]["T0"] for _, pid in ORDER][1:] + [plan["total"]]   # cold open begins at frame 0
 run = lambda *a: subprocess.run(["ffmpeg", "-hide_banner", "-y", "-loglevel", "error", *a], check=True)
 os.makedirs(f"{W}/conf", exist_ok=True); os.makedirs(OUT, exist_ok=True)

@@ -42,7 +42,8 @@ for sp in EDL:
     elif g == "signoff":
         T += 0.4; parts.append({"id": "signoff", "kind": "gap", "T0": round(T, 3), "dur": SIGNOFF}); T += SIGNOFF
     elif g == "outro":
-        T += 0.5; parts.append({"id": "outro", "kind": "outro", "T0": round(T, 3), "dur": OUTRO}); T += OUTRO   # script: cut to black, no Colophon
+        T += 0.5; parts.append({"id": "outro", "kind": "outro", "T0": round(T, 3), "dur": OUTRO}); T += OUTRO
+        parts.append({"id": "credits", "kind": "credits", "T0": round(T, 3), "dur": CREDITS}); T += CREDITS   # COMBO3 (client asked for it back)
 TOTAL = round(T, 3)
 P = {p["id"]: p for p in parts}
 

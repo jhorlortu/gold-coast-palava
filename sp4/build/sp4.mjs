@@ -28,7 +28,7 @@ export const SEGMENTS = {
   pinq1: seg('pinq1', 'pin-q1', ''), q1: seg('q1', 'q1', ''), pinq2: seg('pinq2', 'pin-q2', ''), q2: seg('q2', 'q2', ''),
   pinq3: seg('pinq3', 'pin-q3', ''), q3: seg('q3', 'q3', ''), pinq4: seg('pinq4', 'pin-q4', ''), q4: seg('q4', 'q4', ''),
   pinq5: seg('pinq5', 'pin-q5', ''), q5: seg('q5', 'q5', ''), askverdict: seg('askverdict', 'askverdict', ''),
-  verdict: seg('verdict', 'verdict', ''), signoff: seg('signoff', 'signoff', ''), close: seg('close', 'close', ''), outro: seg('outro', 'outro', ''),
+  verdict: seg('verdict', 'verdict', ''), signoff: seg('signoff', 'signoff', ''), close: seg('close', 'close', ''), outro: seg('outro', 'outro', ''), credits: seg('credits', 'credits', ''),
 };
 { const c0 = SEGMENTS.cold; const d = c0.T0; c0.T0 = 0; c0.dur = +(c0.dur + d).toFixed(3); c0.pieces = c0.pieces.map((q) => ({ ...q, local0: +(q.local0 + d).toFixed(3) })); }
 
@@ -441,7 +441,7 @@ const amo = (t) => `${t} <span style="font-size:15px;color:#8696A0">🎙️ dict
 // ---------------------------------------------------------------------------
 // COLD OPEN — 10:14 PM, Monday 16 November 2026. Black; the phone lights up; Kwame drops the new note.
 export const CHAT0 = [{ kind: 'day', text: 'Today' },
-  { who: 'Kwame', img: path.join(ART, 'heritage-note.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm' },
+  { who: 'Kwame', img: path.join(ART, 'note200.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm' },
   { who: 'Kwame', text: '“You can remove Big Six from currency, not history” – Afenyo-Markin', time: '10:15 pm' },
   { who: 'Kwame', text: 'So who founded Ghana? ONE man or SIX?? 🤨', time: '10:16 pm' }];
 export function cold() {
@@ -456,7 +456,7 @@ export function cold() {
   p.scene(0, s.dur, `<div class="room"></div>`, { bg: 'none', enter: 'cut', drift: 0 });
   const ph = new Phone(p, { pinned: null, start: 0, enter: null, clock0: '10:14', x: 710, y: 25, rot: 0 });
   ph.divider('Today', lit + 0.05);
-  ph.msg({ who: 'Kwame', img: path.join(ART, 'heritage-note.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm', at: lit + 0.1 });
+  ph.msg({ who: 'Kwame', img: path.join(ART, 'note200.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm', at: lit + 0.1 });
   ph.typing('Kwame', under - 0.6, remove);
   ph.msg({ who: 'Kwame', text: '“You can remove Big Six from currency, not history” – Afenyo-Markin', time: '10:15 pm', at: remove });
   ph.typing('Kwame', typed, sowho);
@@ -488,7 +488,7 @@ export function cold() {
   // four days after: the Bank of Ghana's new notes
   p.scene(four - 0.25, kwame - 0.25, `
     ${chip(p, 'BANK OF GHANA · 12 NOVEMBER 2026', bog, LX, 160, 'chip light')}
-    ${prt(p, 'heritage-note', heritage, { x: LX, y: 280, w: 1000, rot: -2, caption: 'the new <b>Heritage Series</b> notes' })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
+    ${prt(p, 'note200', heritage, { x: LX, y: 280, w: 1000, rot: -2, caption: 'the new <b>Heritage Series</b> notes' })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
   // Kwame drops a photo: Nkrumah on the new money
   p.scene(kwame - 0.25, oldp - 0.25, `
     ${nameCard(p, kwame, { y: 140, role: 'IN THE TEAM CHAT · GCP TEAM 🗞️', name: 'Kwame, The Combative' })}
@@ -677,14 +677,48 @@ export function outro() {
   const fold = s.dur - 3.0;
   p.tl.push(`tl.to("#ob-sym", ${JSON.stringify({ x: 494, y: -95, scale: 3.0, duration: SP.heavy, ease: 'sp-heavy', immediateRender: false })}, ${fold});`);
   p.tl.push(`tl.to("#ob > :not(#ob-sym)", {opacity:0, scale:0.6, duration:0.5, ease:"power2.in", immediateRender:false}, ${fold});`);
-  const blk = p.id_('bk'); p.tl.push(`tl.fromTo("#${blk}", {opacity:0}, {opacity:1, duration:0.6, ease:"power1.inOut"}, ${n3(s.dur - 0.8)});`);
   p.ev(fold); p.ev(7); p.ev(10);
   p.sound('whoosh-2.mp3', fold, -12);
-  p.scene(0, s.dur, `${bn}<div style="position:absolute;left:0;right:0;top:690px;text-align:center">${sub}</div><div id="${blk}" style="position:absolute;inset:0;background:#000;opacity:0;z-index:90"></div>`, { drift: 0.03, bg: 'plain', enter: 'iris' });
+  p.scene(0, s.dur, `${bn}<div style="position:absolute;left:0;right:0;top:690px;text-align:center">${sub}</div>`, { drift: 0.03, bg: 'plain', enter: 'iris' });
   return p;
 }
 
-export const BUILDERS = { cold, combo1: combo, welcome, pinq1: pinned('pinq1'), pinq2: pinned('pinq2'), pinq3: pinned('pinq3'), pinq4: pinned('pinq4'), pinq5: pinned('pinq5'), askverdict, signoff, close, outro };
+// COMBO3 — THE COLOPHON, one block at a time, in silence, then black.
+const COLOPHON = [
+  ['THE COLOPHON', ['SPECIAL No. 4', 'THE MEN WHO FOUNDED GHANA: NKRUMAH AND DANQUAH']],
+  ['CORRECTIONS &amp; CLARIFICATIONS', ['NONE THIS SPECIAL.']],
+  ['SOURCES &amp; FURTHER READING', ['J. B. DANQUAH. “NEW GHANA”. 1934.', 'MINISTRY OF INFORMATION. THE REBIRTH OF GHANA: THE END OF TYRANNY. 1966.', 'PREVENTIVE DETENTION ACT, 1958 · PUBLIC HOLIDAYS ACTS, 2019 AND 2025.', 'YAW ANOKYE FRIMPONG, GHANAWEB, 2024 · NII MOI THOMPSON, CITINEWSROOM, 2023.', 'CITINEWSROOM · GRAPHIC ONLINE · ASAASE RADIO · THE SPEARHEAD.']],
+  ['THE MASTHEAD', ['<span class="dl"><b>EDITOR</b><i></i><b>KOFI</b></span>', '<span class="dl"><b>THE RESTLESS</b><i></i><b>ABA</b></span>', '<span class="dl"><b>THE ASCENDANT</b><i></i><b>BAABA</b></span>', '<span class="dl"><b>THE COMBATIVE</b><i></i><b>KWAME</b></span>', '<span class="dl"><b>THE DISCERNING</b><i></i><b>AMO</b></span>']],
+  ['PRODUCTION', ['WRITTEN, EDITED AND NARRATED BY JOSHUA HORLORTU', 'THEME MUSIC BY GONJE GROUP, LEGON']],
+  ['FINE PRINT', ['THE NEST NEWSROOM AND THE GCP TEAM CHAT ARE FICTIONAL DEVICES.', 'PRINTED AT THE NEST, 266 SANDPIPER LOOP, ONIPA ENCLAVE.', '© 2026 GOLD COAST PALAVA.']],
+];
+export function credits() {
+  const s = SEGMENTS.credits; const p = new Part({ ...s }); p.mast = false;
+  p.css.push(`.colo { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; }
+    .colo .slot { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); display:flex; justify-content:center; overflow:hidden; padding:6px 0; }
+    .colo .blk { width:1000px; }
+    .colo h4 { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:19px; letter-spacing:.26em; color:var(--red); margin-bottom:10px; }
+    .colo p { font-family:'Playfair Display',serif; font-size:21px; line-height:1.45; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; }
+    .colo .dl { display:flex; align-items:baseline; gap:8px; width:480px; margin:0 auto; position:static; border:0; padding:0; background:none; color:var(--ink); font-family:'Playfair Display',serif; letter-spacing:.06em; }
+    .colo .dl b { font-weight:400; } .colo .dl i { flex:1; border-bottom:2px dotted rgba(26,22,18,.55); position:relative; top:-5px; }
+    .colo .blur { position:absolute; inset:-30px; background:url(assets/papers-bg.jpg) center/cover; filter:blur(11px); opacity:.6; }`);
+  const nb = COLOPHON.length, span = (s.dur - 0.8) / nb;
+  const blocks = COLOPHON.map(([h, lines], i) => {
+    const id = `colo${i}`, t0 = 0.05 + i * span, t1 = t0 + span - 0.12;
+    p.tl.push(`tl.fromTo("#${id}", {yPercent:140}, {yPercent:0, duration:0.32, ease:"sp-snappy"}, ${t0.toFixed(3)});`);
+    if (i < nb - 1) p.tl.push(`tl.to("#${id}", {yPercent:-140, duration:0.18, ease:"power2.in", immediateRender:false}, ${t1.toFixed(3)});`);
+    p.ev(t0);
+    return `<div class="slot"><div id="${id}" class="blk"><h4>${h}</h4>${lines.map((l) => `<p>${l}</p>`).join('')}</div></div>`;
+  }).join('');
+  const fadeAt = s.dur - 0.8;
+  p.tl.push(`tl.fromTo("#colo-black", {opacity:0}, {opacity:1, duration:0.6, ease:"power1.inOut"}, ${fadeAt.toFixed(2)});`);
+  p.ev(fadeAt);
+  p.scene(0, s.dur, `<div class="blur"></div><div class="colo">${blocks}</div><div id="colo-black" style="position:absolute;inset:0;background:#000;opacity:0"></div>`, { enter: 'cut', drift: 0.02, bg: 'paper' });
+  p.sfx = [];
+  return p;
+}
+
+export const BUILDERS = { cold, combo1: combo, welcome, pinq1: pinned('pinq1'), pinq2: pinned('pinq2'), pinq3: pinned('pinq3'), pinq4: pinned('pinq4'), pinq5: pinned('pinq5'), askverdict, signoff, close, outro, credits };
 const svgw = (inner) => `<svg style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">${inner}</svg>`;
 export const HELPERS = { svgw, make, cs, fx, efx, e5, H, chip, stack, stk, prt, nameCard, card, quote, dateline, counter, bigCount, away, strikeWord, sceneP, kick, LX, LW, SP3_CSS, Phone, PHONE, n3, spr, MEDIA, SFX, ED1SFX, ED2SFX, ED4SFX, PSFX, NEST, ART, rclip,
   ghanaFlag, manila, people, clipping, docTyped, nameBox, mapCard, at_, tw, bubble, time, PLACE, CHAT0,
