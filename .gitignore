@@ -81,3 +81,10 @@ ed5/work/*.err
 ed5/work/*.log
 ed5/build/sfx/
 ed5/build/busy/
+
+# Ed6 voiceover intermediates (rebuild: ed6/work/edl_vo.py + master_vo.py)
+ed6/src/vo/
+ed6/src/vo_cut_pre.wav
+ed6/src/vo_raw_dfn.wav
+ed6/src/vo_final.wav
+ed6/work/rms_db.npy
