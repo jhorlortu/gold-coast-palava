@@ -2227,18 +2227,6 @@
   "db": -18
  },
  {
-  "file": "/home/user/gcp/ed5/media/sfx/projector.wav",
-  "T": 318.97,
-  "db": -27,
-  "len": 6
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/projector.wav",
-  "T": 324.47,
-  "db": -27,
-  "len": 1.6699999999999988
- },
- {
   "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
   "T": 319.35,
   "db": -20
