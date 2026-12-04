@@ -24,7 +24,7 @@ run("-f", "concat", "-safe", "0", "-i", f"{W}/conf/list.txt", "-c", "copy", f"{W
 cues = []
 for f in sorted(glob.glob(f"{B}/sfx/*.json")): cues += json.load(open(f))
 json.dump(cues, open(f"{W}/sfx_cues.json", "w"), indent=1)
-subprocess.run([sys.executable, "-I", f"{W}/build_audio.py"], check=True)
+if not os.environ.get("SKIP_MIX"): subprocess.run([sys.executable, "-I", f"{W}/build_audio.py"], check=True)
 subprocess.run([sys.executable, "-I", f"{W}/subs.py"], check=True, stdout=subprocess.DEVNULL)
 name = sys.argv[1] if len(sys.argv) > 1 else "GoldCoastPalava_Edition6_draft"
 run("-i", f"{W}/picture.mp4", "-i", f"{W}/mix.wav", "-vf", f"ass={W}/subs.ass:fontsdir=/home/user/gcp/src/INTRO/Font",
