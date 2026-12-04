@@ -129,5 +129,14 @@
   "Artist": "J.D. Noske / Anefo",
   "LicenseShortName": "CC BY-SA 3.0 nl",
   "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+ },
+ "pickett": {
+  "file": "Wilson Pickett 1970s press photo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wilson_Pickett_1970s_press_photo.jpg",
+  "ImageDescription": "Wilson Pickett in a 1975 press photo. Photo itself was probably taken around this time",
+  "DateTimeOriginal": "circa 1975date QS:P,+1975-00-00T00:00:00Z/9,P1480,Q5727902",
+  "Credit": "Ebay  Archived",
+  "Artist": "Unknown authorUnknown author",
+  "LicenseShortName": "Public domain"
  }
 }
