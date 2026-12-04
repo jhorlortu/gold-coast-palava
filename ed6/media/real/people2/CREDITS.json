@@ -8,5 +8,14 @@
   "Artist": "Joost Evers / Anefo",
   "LicenseShortName": "CC0",
   "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "etm_invite": {
+  "file": "Armstrong-Mensahinvitation.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Armstrong-Mensahinvitation.jpg",
+  "ImageDescription": "An invitation to E. T. Mensah's performance with Louis Armstrong in May 1956",
+  "DateTimeOriginal": "1956",
+  "Credit": "http://www.library.georgetown.edu/exhibition/jazz-ambassador-louis-armstrong-ghana-1956",
+  "Artist": "E.T. Mensah's Paramount / David Hagen (Georgetown University Library)",
+  "LicenseShortName": "Public domain"
  }
 }
