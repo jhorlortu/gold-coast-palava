@@ -102,3 +102,4 @@ ed7/work/*.log
 **/raw16k.raw
 ed8/src/vo_raw_dfn.wav
 ed8/src/vo_cut_pre.wav
+ed8/work/chunks_part.jsonl
