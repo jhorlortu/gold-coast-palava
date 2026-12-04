@@ -32,7 +32,10 @@
   "file": "Idi Amin at UN (United Nations, New York) gtfy.00132 (cropped) (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Idi_Amin_at_UN_%28United_Nations%2C_New_York%29_gtfy.00132_%28cropped%29_%28cropped%29.jpg",
   "LicenseShortName": null,
-  "Artist": "Scot2223"
+  "Artist": "Scot2223",
+  "license_templates": [
+   "PD-Gotfryd"
+  ]
  },
  "bean": {
   "file": "Alan Bean NASA portrait (S69-38859).jpg",
