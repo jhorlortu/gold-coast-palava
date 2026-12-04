@@ -83,7 +83,7 @@ for i, c in enumerate(sfx):
     # ease in quickly, ease out slowly on an S-curve so every effect melts into the mix; whole bus 3 dB lower
     fi = c.get("fadein", min(0.04, L / 6)); fo = c.get("fade", max(min(0.45 * L, 1.8), min(0.4, L * 0.6)))
     f.append(f"[sx{i}]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fi:.3f}:curve=qsin,afade=t=out:st={max(0, L - fo):.3f}:d={fo:.3f}:curve=hsin,volume={c.get('db',-12) - 1}dB,adelay={d}|{d},apad=whole_dur={TOTAL}[fx{i}]")
-# Ed6 music bus: each cue trims its style from src, eases in/out (cosine), sits at its own level
+# Ed6 music bus (break swells +9 dB so each style is heard near voice level, beds +4 dB under the voice): each cue trims its style from src, eases in/out (cosine), sits at its own level
 MUS = "/home/user/gcp/ed6/media/music"
 mcues = plan.get("music", [])
 mlabels = []
@@ -94,7 +94,7 @@ for style, ids in byst.items():
     f.append(f"[{k}:a]{fmt},asplit={len(ids)}" + "".join(f"[ms{i}]" for i in ids))
 for i, c in enumerate(mcues):
     d = int(round(c["T"] * 1000)); L = c["len"]; fi = max(0.01, c["fadein"]); fo = max(0.01, min(c["fade"], L - fi))
-    f.append(f"[ms{i}]atrim={c['src']}:{c['src'] + L:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fi:.3f}:curve=hsin,afade=t=out:st={max(0, L - fo):.3f}:d={fo:.3f}:curve=hsin,volume={c['db']}dB,adelay={d}|{d},apad=whole_dur={TOTAL}[mu{i}]")
+    f.append(f"[ms{i}]atrim={c['src']}:{c['src'] + L:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fi:.3f}:curve=hsin,afade=t=out:st={max(0, L - fo):.3f}:d={fo:.3f}:curve=hsin,volume={c['db'] + (9 if c['db'] >= -10 else 4)}dB,adelay={d}|{d},apad=whole_dur={TOTAL}[mu{i}]")
     mlabels.append(f"mu{i}")
 labels = [anchor('z2'), "voice", "music"] + mlabels + [f"sg{i}" for i in range(len(sp))] + [f"fx{i}" for i in range(len(sfx))]
 f.append("".join(f"[{l}]" for l in labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{TOTAL},apad=whole_dur={TOTAL}[mix]")
