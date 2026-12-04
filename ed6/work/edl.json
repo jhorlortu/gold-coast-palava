@@ -1,0 +1,68 @@
+[
+ {
+  "id": "cold-open",
+  "vo_in": 0.38,
+  "vo_out": 33.73,
+  "gap_after": "combo1"
+ },
+ {
+  "id": "welcome",
+  "vo_in": 34.66,
+  "vo_out": 62.35,
+  "gap_after": "sting:Front Page"
+ },
+ {
+  "id": "front-page",
+  "vo_in": 63.28,
+  "vo_out": 98.54,
+  "gap_after": "head:LEAD STORY"
+ },
+ {
+  "id": "lead-story",
+  "vo_in": 99.47,
+  "vo_out": 215.06,
+  "gap_after": "sting:The Wire"
+ },
+ {
+  "id": "wire",
+  "vo_in": 215.99,
+  "vo_out": 340.69,
+  "gap_after": "sting:The Palava Desk"
+ },
+ {
+  "id": "palava-desk",
+  "vo_in": 341.62,
+  "vo_out": 472.28,
+  "gap_after": "sting:Then v Now"
+ },
+ {
+  "id": "then-v-now",
+  "vo_in": 473.21,
+  "vo_out": 593.83,
+  "gap_after": "head:THE TEAM ASIDE"
+ },
+ {
+  "id": "team-aside",
+  "vo_in": 594.76,
+  "vo_out": 651.0,
+  "gap_after": "sting:Editor's Note"
+ },
+ {
+  "id": "editors-note",
+  "vo_in": 651.93,
+  "vo_out": 670.99,
+  "gap_after": "head:LETTERS PAGE"
+ },
+ {
+  "id": "letters",
+  "vo_in": 671.92,
+  "vo_out": 690.37,
+  "gap_after": "sting:Dispatch"
+ },
+ {
+  "id": "dispatch",
+  "vo_in": 691.3,
+  "vo_out": 712.52,
+  "gap_after": "outro"
+ }
+]

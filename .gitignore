@@ -88,3 +88,9 @@ ed6/src/vo_cut_pre.wav
 ed6/src/vo_raw_dfn.wav
 ed6/src/vo_final.wav
 ed6/work/rms_db.npy
+# ed6: synthesized media (rebuild with ed6/work/scripts/make_music6.py, make_sfx6.py) and build outputs
+ed6/build/node_modules
+ed6/build/sfx/
+ed6/media/music/
+ed6/media/sfx/
+ed6/work/mix.filter

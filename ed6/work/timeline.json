@@ -1,0 +1,677 @@
+{
+ "total": 823.48,
+ "parts": [
+  {
+   "id": "cold-open",
+   "kind": "vo",
+   "T0": 0.4,
+   "dur": 33.35,
+   "vo_in": 0.38,
+   "vo_out": 33.73
+  },
+  {
+   "id": "combo1",
+   "kind": "intro",
+   "T0": 34.25,
+   "dur": 14.0
+  },
+  {
+   "id": "welcome",
+   "kind": "vo",
+   "T0": 48.25,
+   "dur": 27.69,
+   "vo_in": 34.66,
+   "vo_out": 62.35
+  },
+  {
+   "id": "sting-front-page",
+   "kind": "sting",
+   "title": "Front Page",
+   "T0": 75.94,
+   "dur": 6.74,
+   "sting_at": 76.74,
+   "sting_dur": 5.04
+  },
+  {
+   "id": "front-page",
+   "kind": "vo",
+   "T0": 82.68,
+   "dur": 35.26,
+   "vo_in": 63.28,
+   "vo_out": 98.54
+  },
+  {
+   "id": "head-lead-story",
+   "kind": "head",
+   "title": "LEAD STORY",
+   "T0": 117.94,
+   "dur": 1.6
+  },
+  {
+   "id": "lead-story",
+   "kind": "vo",
+   "T0": 119.54,
+   "dur": 30.08,
+   "vo_in": 99.47,
+   "vo_out": 129.55
+  },
+  {
+   "id": "break-highlife",
+   "kind": "break",
+   "T0": 149.62,
+   "dur": 2.8,
+   "style": "highlife"
+  },
+  {
+   "id": "lead-story~highlife",
+   "kind": "vo",
+   "T0": 152.42,
+   "dur": 70.15,
+   "vo_in": 129.55,
+   "vo_out": 199.7
+  },
+  {
+   "id": "break-padlock",
+   "kind": "break",
+   "T0": 222.57,
+   "dur": 1.3,
+   "style": null
+  },
+  {
+   "id": "lead-story~padlock",
+   "kind": "vo",
+   "T0": 223.87,
+   "dur": 15.36,
+   "vo_in": 199.7,
+   "vo_out": 215.06
+  },
+  {
+   "id": "sting-wire",
+   "kind": "sting",
+   "title": "The Wire",
+   "T0": 239.23,
+   "dur": 8.251999999999999,
+   "sting_at": 240.03,
+   "sting_dur": 6.552
+  },
+  {
+   "id": "wire",
+   "kind": "vo",
+   "T0": 247.482,
+   "dur": 46.27,
+   "vo_in": 215.99,
+   "vo_out": 262.26
+  },
+  {
+   "id": "break-tarmac",
+   "kind": "break",
+   "T0": 293.752,
+   "dur": 2.8,
+   "style": "brass"
+  },
+  {
+   "id": "wire~tarmac",
+   "kind": "vo",
+   "T0": 296.552,
+   "dur": 51.42,
+   "vo_in": 262.26,
+   "vo_out": 313.68
+  },
+  {
+   "id": "break-blackandblue",
+   "kind": "break",
+   "T0": 347.972,
+   "dur": 2.4,
+   "style": "blues"
+  },
+  {
+   "id": "wire~blackandblue",
+   "kind": "vo",
+   "T0": 350.372,
+   "dur": 19.12,
+   "vo_in": 313.68,
+   "vo_out": 332.8
+  },
+  {
+   "id": "break-lugano",
+   "kind": "break",
+   "T0": 369.492,
+   "dur": 2.2,
+   "style": "chanson"
+  },
+  {
+   "id": "wire~lugano",
+   "kind": "vo",
+   "T0": 371.692,
+   "dur": 7.89,
+   "vo_in": 332.8,
+   "vo_out": 340.69
+  },
+  {
+   "id": "sting-palava-desk",
+   "kind": "sting",
+   "title": "The Palava Desk",
+   "T0": 379.582,
+   "dur": 7.724,
+   "sting_at": 380.382,
+   "sting_dur": 6.024
+  },
+  {
+   "id": "palava-desk",
+   "kind": "vo",
+   "T0": 387.306,
+   "dur": 72.74,
+   "vo_in": 341.62,
+   "vo_out": 414.36
+  },
+  {
+   "id": "break-woodstock",
+   "kind": "break",
+   "T0": 460.046,
+   "dur": 2.8,
+   "style": "soul"
+  },
+  {
+   "id": "palava-desk~woodstock",
+   "kind": "vo",
+   "T0": 462.846,
+   "dur": 23.98,
+   "vo_in": 414.36,
+   "vo_out": 438.34
+  },
+  {
+   "id": "break-azonto",
+   "kind": "break",
+   "T0": 486.826,
+   "dur": 2.4,
+   "style": "azonto"
+  },
+  {
+   "id": "palava-desk~azonto",
+   "kind": "vo",
+   "T0": 489.226,
+   "dur": 33.94,
+   "vo_in": 438.34,
+   "vo_out": 472.28
+  },
+  {
+   "id": "sting-then-v-now",
+   "kind": "sting",
+   "title": "Then v Now",
+   "T0": 523.166,
+   "dur": 8.251999999999999,
+   "sting_at": 523.966,
+   "sting_dur": 6.552
+  },
+  {
+   "id": "then-v-now",
+   "kind": "vo",
+   "T0": 531.418,
+   "dur": 71.47,
+   "vo_in": 473.21,
+   "vo_out": 544.68
+  },
+  {
+   "id": "break-hallyu",
+   "kind": "break",
+   "T0": 602.888,
+   "dur": 2.0,
+   "style": "kpop"
+  },
+  {
+   "id": "then-v-now~hallyu",
+   "kind": "vo",
+   "T0": 604.888,
+   "dur": 34.66,
+   "vo_in": 544.68,
+   "vo_out": 579.34
+  },
+  {
+   "id": "break-afrobeat",
+   "kind": "break",
+   "T0": 639.548,
+   "dur": 3.0,
+   "style": "afrobeat"
+  },
+  {
+   "id": "then-v-now~afrobeat",
+   "kind": "vo",
+   "T0": 642.548,
+   "dur": 8.87,
+   "vo_in": 579.34,
+   "vo_out": 588.21
+  },
+  {
+   "id": "break-afrobeats",
+   "kind": "break",
+   "T0": 651.418,
+   "dur": 2.4,
+   "style": "afrobeats"
+  },
+  {
+   "id": "then-v-now~afrobeats",
+   "kind": "vo",
+   "T0": 653.818,
+   "dur": 5.62,
+   "vo_in": 588.21,
+   "vo_out": 593.83
+  },
+  {
+   "id": "head-team-aside",
+   "kind": "head",
+   "title": "THE TEAM ASIDE",
+   "T0": 659.438,
+   "dur": 1.6
+  },
+  {
+   "id": "team-aside",
+   "kind": "vo",
+   "T0": 661.038,
+   "dur": 40.74,
+   "vo_in": 594.76,
+   "vo_out": 635.5
+  },
+  {
+   "id": "break-listen",
+   "kind": "break",
+   "T0": 701.778,
+   "dur": 6.4,
+   "style": "three"
+  },
+  {
+   "id": "team-aside~listen",
+   "kind": "vo",
+   "T0": 708.178,
+   "dur": 15.5,
+   "vo_in": 635.5,
+   "vo_out": 651.0
+  },
+  {
+   "id": "sting-editors-note",
+   "kind": "sting",
+   "title": "Editor's Note",
+   "T0": 723.678,
+   "dur": 6.74,
+   "sting_at": 724.478,
+   "sting_dur": 5.04
+  },
+  {
+   "id": "editors-note",
+   "kind": "vo",
+   "T0": 730.418,
+   "dur": 19.06,
+   "vo_in": 651.93,
+   "vo_out": 670.99
+  },
+  {
+   "id": "head-letters",
+   "kind": "head",
+   "title": "LETTERS PAGE",
+   "T0": 749.478,
+   "dur": 1.6
+  },
+  {
+   "id": "letters",
+   "kind": "vo",
+   "T0": 751.078,
+   "dur": 18.45,
+   "vo_in": 671.92,
+   "vo_out": 690.37
+  },
+  {
+   "id": "sting-dispatch",
+   "kind": "sting",
+   "title": "Dispatch",
+   "T0": 769.528,
+   "dur": 8.732,
+   "sting_at": 770.328,
+   "sting_dur": 7.032
+  },
+  {
+   "id": "dispatch",
+   "kind": "vo",
+   "T0": 778.26,
+   "dur": 21.22,
+   "vo_in": 691.3,
+   "vo_out": 712.52
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "T0": 799.88,
+   "dur": 17.0
+  },
+  {
+   "id": "credits",
+   "kind": "credits",
+   "T0": 816.88,
+   "dur": 6.6
+  }
+ ],
+ "music": [
+  {
+   "style": "highlife",
+   "T": 121.43,
+   "len": 36.1,
+   "db": -23.0,
+   "fadein": 1.0,
+   "fade": 0.5,
+   "src": 0.0
+  },
+  {
+   "style": "swing",
+   "T": 157.13,
+   "len": 5.4,
+   "db": -22.0,
+   "fadein": 0.4,
+   "fade": 0.6,
+   "src": 0.0
+  },
+  {
+   "style": "highlife",
+   "T": 162.23,
+   "len": 60.4,
+   "db": -23.0,
+   "fadein": 0.6,
+   "fade": 0.05,
+   "src": 9.0
+  },
+  {
+   "style": "highlife",
+   "T": 149.37,
+   "len": 3.75,
+   "db": -9,
+   "fadein": 0.25,
+   "fade": 0.7,
+   "src": 4.0
+  },
+  {
+   "style": "brass",
+   "T": 282.192,
+   "len": 11.56,
+   "db": -21.0,
+   "fadein": 1.0,
+   "fade": 0.3,
+   "src": 0.0
+  },
+  {
+   "style": "brass",
+   "T": 293.702,
+   "len": 3.65,
+   "db": -9,
+   "fadein": 0.1,
+   "fade": 0.8,
+   "src": 6.0
+  },
+  {
+   "style": "brass",
+   "T": 296.572,
+   "len": 17.5,
+   "db": -27.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 12.0
+  },
+  {
+   "style": "drums",
+   "T": 314.642,
+   "len": 17.55,
+   "db": -22.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 0.0
+  },
+  {
+   "style": "blues",
+   "T": 333.612,
+   "len": 14.36,
+   "db": -23.0,
+   "fadein": 1.0,
+   "fade": 0.3,
+   "src": 0.0
+  },
+  {
+   "style": "blues",
+   "T": 347.922,
+   "len": 3.35,
+   "db": -10,
+   "fadein": 0.1,
+   "fade": 0.9,
+   "src": 8.0
+  },
+  {
+   "style": "chanson",
+   "T": 354.192,
+   "len": 15.3,
+   "db": -23.0,
+   "fadein": 1.0,
+   "fade": 0.3,
+   "src": 0.0
+  },
+  {
+   "style": "chanson",
+   "T": 369.442,
+   "len": 3.05,
+   "db": -10,
+   "fadein": 0.1,
+   "fade": 0.8,
+   "src": 8.0
+  },
+  {
+   "style": "soul",
+   "T": 431.086,
+   "len": 13.08,
+   "db": -22.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 0.0
+  },
+  {
+   "style": "gospel",
+   "T": 449.706,
+   "len": 7.46,
+   "db": -22.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 0.0
+  },
+  {
+   "style": "soul",
+   "T": 459.946,
+   "len": 3.7,
+   "db": -9,
+   "fadein": 0.15,
+   "fade": 0.8,
+   "src": 10.0
+  },
+  {
+   "style": "hiplife",
+   "T": 477.166,
+   "len": 5.8,
+   "db": -22.0,
+   "fadein": 1.0,
+   "fade": 0.4,
+   "src": 0.0
+  },
+  {
+   "style": "azonto",
+   "T": 482.666,
+   "len": 4.16,
+   "db": -22.0,
+   "fadein": 0.3,
+   "fade": 0.2,
+   "src": 0.0
+  },
+  {
+   "style": "azonto",
+   "T": 486.776,
+   "len": 3.25,
+   "db": -9,
+   "fadein": 0.1,
+   "fade": 0.8,
+   "src": 6.0
+  },
+  {
+   "style": "afrobeats",
+   "T": 490.406,
+   "len": 31.22,
+   "db": -27.0,
+   "fadein": 1.0,
+   "fade": 0.2,
+   "src": 0.0
+  },
+  {
+   "style": "highlife",
+   "T": 540.648,
+   "len": 7.88,
+   "db": -27.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 20.0
+  },
+  {
+   "style": "kpop",
+   "T": 599.328,
+   "len": 3.56,
+   "db": -23.0,
+   "fadein": 0.4,
+   "fade": 0.2,
+   "src": 0.0
+  },
+  {
+   "style": "kpop",
+   "T": 602.838,
+   "len": 2.75,
+   "db": -10,
+   "fadein": 0.1,
+   "fade": 0.7,
+   "src": 4.0
+  },
+  {
+   "style": "trumpet",
+   "T": 614.658,
+   "len": 12.57,
+   "db": -22.0,
+   "fadein": 1.0,
+   "fade": 0.6,
+   "src": 0.0
+  },
+  {
+   "style": "afrobeat",
+   "T": 627.128,
+   "len": 12.42,
+   "db": -23.0,
+   "fadein": 1.0,
+   "fade": 0.2,
+   "src": 0.0
+  },
+  {
+   "style": "afrobeat",
+   "T": 639.498,
+   "len": 3.85,
+   "db": -9,
+   "fadein": 0.1,
+   "fade": 0.8,
+   "src": 10.0
+  },
+  {
+   "style": "afrobeats",
+   "T": 651.368,
+   "len": 3.25,
+   "db": -9,
+   "fadein": 0.1,
+   "fade": 0.8,
+   "src": 8.0
+  },
+  {
+   "style": "afrobeats",
+   "T": 654.108,
+   "len": 5.62,
+   "db": -27.0,
+   "fadein": 1.0,
+   "fade": 1.2,
+   "src": 14.0
+  },
+  {
+   "style": "three",
+   "T": 701.728,
+   "len": 6.85,
+   "db": -9,
+   "fadein": 0.05,
+   "fade": 0.4,
+   "src": 0.0
+  }
+ ],
+ "soundtrack": {
+  "segments": [
+   {
+    "T0": 34.25,
+    "src_in": 0,
+    "src_out": 42.19
+   },
+   {
+    "T0": 726.478,
+    "src_in": 296.898,
+    "src_out": 387.3
+   }
+  ],
+  "envelope_db": [
+   [
+    0,
+    -60
+   ],
+   [
+    34.2,
+    -60
+   ],
+   [
+    34.25,
+    0
+   ],
+   [
+    47.25,
+    0
+   ],
+   [
+    48.85,
+    -21.0
+   ],
+   [
+    73.44,
+    -21.0
+   ],
+   [
+    76.24,
+    -60
+   ],
+   [
+    726.478,
+    -60
+   ],
+   [
+    728.978,
+    -24.0
+   ],
+   [
+    799.38,
+    -24.0
+   ],
+   [
+    802.38,
+    0
+   ],
+   [
+    809.88,
+    0
+   ],
+   [
+    816.68,
+    -60
+   ],
+   [
+    823.48,
+    -60
+   ]
+  ]
+ }
+}
