@@ -46,5 +46,13 @@
    "NASA-image|center=jsc|id=S69-38859",
    "PD-USGov-NASA"
   ]
+ },
+ "apollo12crew": {
+  "file": "(Left to right) Pete Conrad, Dick Gordon, and Al Bean pose with the Apollo 12 Saturn V.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%28Left_to_right%29_Pete_Conrad%2C_Dick_Gordon%2C_and_Al_Bean_pose_with_the_Apollo_12_Saturn_V.jpg",
+  "license_templates": [
+   "NASA-image|id=KSC-69PC-586|center=KSC",
+   "PD-USGov-NASA"
+  ]
  }
 }
