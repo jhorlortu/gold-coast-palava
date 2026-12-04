@@ -1,4 +1,4 @@
-# Edition 6 "The Soul of a Nation" — voiceover edit from the client's raw recording (18:51, many retakes).
+# Edition 7 "Ghana Must Go" — voiceover edit from the client's raw recording (21:50, many retakes).
 # Spans are source ranges (seconds in src/vo_raw.m4a) of the best take per script line, chosen against vo_script.txt
 # from the phrase-by-phrase transcript (phrases.log). Audio is taken from the DeepFilterNet3-enhanced copy of the raw
 # (src/vo_raw_dfn.wav, same timing); cut points are found on the raw's energy. Cuts snap to the quietest 10 ms near
@@ -6,7 +6,7 @@
 # Tight pacing as Special No. 4: see pace().
 import json, subprocess, numpy as np
 
-ROOT = "/home/user/gold-coast-palava/ed6"
+ROOT = "/home/user/gold-coast-palava/ed7"
 RAW, SRC, OUT = f"{ROOT}/src/vo_raw.m4a", f"{ROOT}/src/vo_raw_dfn.wav", f"{ROOT}/src"
 SR = 48000
 MAXP, SECTION_GAP, FADE = 0.55, 1.2, 0.012
@@ -20,90 +20,81 @@ def pace(g):
     return min(g, C)
 
 SECTIONS = [
- ("cold-open", [
-  (2.12, 36.21, None, "This evening the first harmattan haze ... I will tell you before we close."),
+ ("the-nest", [
+  (101.18, 103.80, None, "The harmattan has started its slow walk south.  [2nd pass]"),
+  (104.73, 108.83, 0.50, "And this evening the light inside the Nest is the colour of dry sand."),
+  (110.03, 127.08, 0.50, "In the corner by one desk ... almost nobody asks about."),
+  (128.12, 134.54, 0.50, "On the shared table ... a nurse's white cap"),
+  ("w141.95", 143.71, 0.22, "and a phone open on a flight booking.  [retake: 1st said 'the phone open']"),
+  (149.32, 151.57, 0.50, "Whose bag is it? And where is it going?  [2nd read]"),
+  (152.44, 153.84, 0.30, "I will tell you before we close."),
  ]),
  ("welcome", [
-  (38.82, "w51.79", None, "Chale, how the thing dey go? ... instead of your brightness,"),
-  (55.86, 57.71, 0.50, "because tonight's story is one you hear.  [retake: 1st said 'one you should hear']"),
-  (59.43, 70.52, 0.75, "And if you missed ... both of them are at the table."),
+  (173.50, 201.81, None, "My people, what dey go on? ... meet on one dusty road."),
  ]),
  ("front-page", [
-  (72.90, 75.83, None, "Page one, and every headline is a question."),
-  (76.91, 86.51, 0.55, "Our lead: what did a trumpeter ... where he came from?"),
-  (90.59, 97.22, 0.75, "Why did the young government ... Black Star Line?  [retake after false start]"),
-  (98.68, 113.40, 0.75, "What kept a hundred thousand ... in Ghanaian company?"),
+  (204.76, 246.33, None, "Page one ... crossed in anger from both sides?"),
  ]),
  ("lead-story", [
-  (117.39, 148.14, None, "Start with the sound before the state ... gave highlife its jazz touch."),
-  (165.82, 174.89, 0.70, "From 1950 the Tempos toured Nigeria ... swing and ballroom,  [2nd take, 1st had a long stall]"),
-  (176.98, 183.46, 0.35, "and by the mid-fifties ... to keep their dancers.  [after two false starts]"),
-  (185.52, 225.96, 1.10, "Then politics found the music ... Ghana Dance Ensemble at Legon."),
-  (231.60, 238.67, 0.60, "In 1961 it even poured the concrete ... the Queen's visit.  [retake: 1st said 'toured']"),
-  (239.67, 244.39, 0.60, "But the thing be say ... locked by the next."),
-  (281.42, 295.95, 0.60, "After the coup of February 1966 ... Nkrumah's court jester.  [4th take, the only complete one]"),
+  (322.82, "w328.79", None, "On Monday the seventeenth ... Alhaji Ali Baba,  [3rd take: 'Nigeria's']"),
+  ("w346.39", 350.47, 0.30, "went on air in Lagos ... Shehu Shagari's government:  [4th take]"),
+  (364.79, 371.78, 0.50, "every foreigner ... or face arrest.  [retake]"),
+  (378.22, 400.37, 0.50, "Nigeria had grown rich on oil ... threat to security and to jobs;  [retake]"),
+  (406.26, 411.22, 0.40, "its critics, then and now ... could not fix.  [retake]"),
+  (415.16, 442.51, 1.10, "Of the estimated two million ... took a new name."),
+  (444.39, 451.37, 0.50, "On the twenty-fifth of January ... four more weeks,"),
+  (456.45, 459.25, 0.30, "but by then the roads west were already full.  [retake: 1st said 'roots']"),
+  (509.04, 512.56, 1.10, "The thing be say, as more of them go catch the border, then dem close am.  [ad-lib in Pidgin, final pass]"),
+  (513.90, 547.68, 0.50, "Ghana's own borders ... rebuild their lives at home.  [final pass]"),
  ]),
  ("wire", [
-  (299.05, 339.36, None, "On Wednesday the twenty-third of May 1956 ... a tune renamed for the day,"),
-  (340.18, 341.31, 0.25, "All for You, Louie,"),
-  (347.01, 351.80, 0.30, "and Armstrong pulled out his trumpet ... to the cars.  [retake]"),
-  (352.92, "w363.33", 0.60, "Within hours ... before a crowd"),
-  (364.22, 366.40, 0.20, "counted at about a hundred thousand,  [1st take: 'at'; retake said 'as']"),
-  (370.31, 374.62, 0.30, "and the next day he jammed with E.T. at Mensah's own Paramount club."),
-  (376.85, 383.63, 1.10, "At Achimota the dancers came out ... while Louis played."),
-  (407.79, 417.03, 0.65, "Among the dancers he saw a woman ... from here, way back.  [4th take, the only complete one]"),
-  (418.34, 429.77, 0.65, "On Thursday the twenty-fourth ... so black and blue,"),
-  (432.89, 438.89, 0.45, "and Murrow's cameras caught Nkrumah visibly moved. Armstrong flew out on the twenty-fifth."),
-  (440.39, 441.31, 1.10, "The world that week:"),
-  (460.15, 472.14, 0.45, "on that same Thursday ... the host country's Lys Assia  [3rd take]"),
-  (473.68, 475.57, 0.12, "won with a song called Refrain."),
-  (481.35, 488.43, 0.65, "Europe was using music ... a nation that did not exist yet.  [retake]"),
+  (552.45, 569.29, None, "Now turn the calendar back ... Aliens Compliance Order."),
+  (583.73, "w589.05", 0.50, "Every foreigner in Ghana ... to get one or leave.  [3rd take; 'by Tuesday the 2nd of November' dropped: script says December]"),
+  (592.50, 605.19, 0.50, "The government's case was economic ... outside the law."),
+  (635.35, 671.15, 0.50, "Estimates of the number who left ... under Nkrumah.  [4th take]"),
+  (672.93, 691.02, 1.10, "The world that week ... rainstorm over Florida."),
+  (705.65, 713.07, 0.50, "The same week two men walked freely ... its own streets.  [4th take]"),
  ]),
  ("palava-desk", [
-  (491.71, 494.52, None, "Now the palava, and it comes in two rounds."),
-  (494.98, 497.84, 0.75, "Round one: can a government make a culture?"),
-  (499.01, 543.48, 0.65, "Fifteen years after Armstrong ... had fans charging the stage;"),
-  (544.44, 550.20, 0.45, "Ike and Tina Turner ... after two in the morning;"),
-  (551.92, 556.25, 0.45, "Ghana sent up Kwaa Mensah, Charlotte Dada and the Aliens;  [1st take]"),
-  ("w565.80", 573.10, 0.30, "and the Voices of East Harlem closed with gospel ... after the start.  [2nd take]"),
-  (573.98, 576.73, 0.55, "The Daily Graphic called it Ghana's answer to Woodstock."),
-  (581.16, 605.18, 0.80, "The case for the state ... phones and YouTube."),
-  (607.07, 640.85, 1.10, "Round two: who owns the story of Afrobeats? ... No verdict from this desk."),
+  (715.82, 718.91, None, "Now the palava, and it comes in two rounds."),
+  (719.72, 763.62, 0.75, "Round one ... at home in the next."),
+  (768.30, 773.33, 0.50, "The pattern is older than any one grudge ...  [retake]"),
+  (779.08, 782.90, 1.10, "Round two: should Ghana send its nurses abroad on purpose?  [retake]"),
+  (832.57, 851.67, 0.50, "The government's case ... sixty-one to Grenada in October,  [5th take, the only complete one]"),
+  (857.04, 860.02, 0.30, "and the deal with Jamaica covers about four hundred more.  [retake]"),
+  (861.26, 880.92, 0.50, "Ministers say ... leaving on their own,"),
+  (889.20, 902.54, 0.30, "and a 2026 survey ... No verdict from this desk.  [3rd take]"),
  ]),
  ("then-v-now", [
-  (643.52, 649.60, None, "Then, the state built the stage ... trying something else."),
-  (653.11, 662.44, 0.60, "On the tenth of December 2025 ... heritage of humanity.  [retake]"),
-  (669.94, 673.87, 0.65, "On the eighth of June this year, Vice President Jane Naana Opoku-Agyemang  [retake]"),
-  (678.67, 688.78, 0.20, "launched a revised national Cultural Policy ... more as infrastructure.  [retake]"),
-  (690.05, "w696.22", 0.65, "On the second of August ... to carry the music abroad  [ends before 'ahead of Ghana's 70']"),
-  (699.09, 700.37, 0.22, "ahead of Ghana at Seventy,  [retake]"),
-  (701.17, "w705.37", 0.40, "and in July voices in the arts were urging that Adinkra symbols"),
-  ("w710.24", 714.10, 0.10, "and our indigenous crafts be built into the anniversary's very brand.  [retake]"),
-  (715.93, 717.52, 1.10, "Look east for the other model."),
-  (718.36, 729.40, 0.55, "In 1994, a report ... one and a half million Hyundai cars."),
-  (743.46, 758.00, 0.65, "That same year Korea ... what kind of stage it builds this time."),
-  (868.13, 870.09, 1.20, "And here is the item in the corner of page one.  [3rd pass]"),
-  (870.99, 876.09, 0.55, "Follow one trumpet line. E.T. Mensah's Tempos toured Nigeria from 1950,"),
-  (879.56, 883.78, 0.30, "and a Lagos trumpeter named Victor Olaiya built his Cool Cats in the Tempos' style,"),
-  (886.91, 888.28, 0.20, "with a Ghanaian on saxophone.  [retake]"),
-  (889.16, 898.34, 0.60, "A young Fela Kuti ... filed under James Brown's soul,"),
-  (840.72, 843.14, 0.30, "Fela gave it a name: Afrobeat.  [1st pass: the 3rd pass said 'Afrobeats']"),
-  (901.55, 909.58, 0.65, "Then in April 2011 ... for his new radio show."),
-  (910.49, 915.37, 0.60, "Both names ... in Ghanaian company. E no be small thing."),
+  (905.65, 961.43, None, "Then, Ghanaians left Nigeria ... has not gone away:"),
+  (972.95, 985.66, 0.40, "in June the Ghana Union of Traders Associations ... are legal.  [3rd take]"),
+  (987.16, 1014.08, 1.10, "Look east ... returning their property."),
+  (1020.59, 1030.61, 0.50, "The lesson is cheap to say ... losing them too.  [retake]"),
+  (1032.89, 1035.13, 1.10, "And here is the item in the corner of page one."),
+  (1042.37, 1050.99, 0.50, "Before Nigeria ever told Ghanaians to go ... again in 1969,  [retake]"),
+  (1059.70, 1064.50, 0.30, "so the border at the heart of this story ... both sides.  [retake]"),
+  (1065.52, 1084.93, 0.50, "And the bag itself has names ... named it after us."),
  ]),
  ("team-aside", [
-  (936.26, 947.50, None, "Back at the Nest ... tonight it was his ears.  [3rd take]"),
-  (948.19, 995.40, 0.65, "Aba, The Restless ... I will tell you more about Amo in good time."),
+  (1101.14, 1112.38, None, "Back at the Nest ... as long as she has worked here.  [4th take]"),
+  (1118.69, 1123.06, 0.50, "She packed that bag in October ... her email,  [retake]"),
+  (1128.25, 1134.15, 0.30, "and she has been carrying it ... always ready.  [retake: 1st missed 'and']"),
+  (1145.01, 1155.47, 0.50, "This week she read ... she stopped reading.  [retake]"),
+  (1164.71, 1190.37, 0.50, "Amo asked her one question ... more about Aba in good time.  [retake: 1st said 'asks']"),
  ]),
  ("editors-note", [
-  (1014.82, 1033.72, None, "Before I edited a paper ... strike with its culture.  [retake]"),
+  (1209.33, 1213.13, None, "Before I edited a paper, I spent a year as a medic in a clinic,  [2nd take]"),
+  (1200.20, 1204.28, 0.30, "and the nurses who trained me ... could have gone.  [1st take: the 2nd added 'and doctors']"),
+  (1219.20, 1230.99, 0.50, "Nobody wrote their names ... board the plane."),
  ]),
  ("letters", [
-  (1047.96, 1066.45, None, "Letters Page ... pin the strongest argument.  [retake]"),
+  (1239.07, 1264.91, None, "Letters Page ... our own people who leave?  [retake]"),
+  (1271.71, 1274.30, 0.50, "Write it in the comments, and I will pin the clearest lesson.  [last read]"),
  ]),
  ("dispatch", [
-  (1107.26, 1124.58, None, "That is the sixth edition ... and to the world.  [3rd pass]"),
-  (1125.14, 1127.64, 0.55, "Menners, vim dey. Make we chat later."),
+  (1277.75, 1282.53, None, "That is the seventh edition ... complete, checked, stamped,  [1st take: the 2nd said 'completes']"),
+  (1291.40, 1303.82, 0.22, "priced at about fifty megabytes ... and to the world.  [2nd take]"),
+  (1304.34, 1305.77, 0.50, "Chale, we go crosh."),
  ]),
 ]
 
@@ -148,7 +139,7 @@ def piece(a, b):
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
 
 # room tone: the enhanced recording's own quietest stretch (after DeepFilterNet it is close to silence)
-_w = int(2.0 * 100); _sm = np.convolve(db, np.ones(_w) / _w, "valid"); _i = int(np.argmin(_sm[:int(1100 * 100)]))
+_w = int(2.0 * 100); _sm = np.convolve(db, np.ones(_w) / _w, "valid"); _i = int(np.argmin(_sm[:int(1300 * 100)]))
 ROOM = pcm[_i * hop:_i * hop + 2 * SR].copy()
 def sil(t):
     k = int(t * SR); x = np.resize(ROOM, k).copy()

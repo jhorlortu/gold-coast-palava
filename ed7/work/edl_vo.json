@@ -1,0 +1,435 @@
+[
+ {
+  "section": "the-nest",
+  "src_in": 101.01,
+  "src_out": 104.07,
+  "out_at": 0.5,
+  "note": "The harmattan has started its slow walk south.  [2nd pass]"
+ },
+ {
+  "section": "the-nest",
+  "src_in": 104.61,
+  "src_out": 108.96,
+  "out_at": 3.98,
+  "note": "And this evening the light inside the Nest is the colour of dry sand."
+ },
+ {
+  "section": "the-nest",
+  "src_in": 109.97,
+  "src_out": 127.35,
+  "out_at": 8.75,
+  "note": "In the corner by one desk ... almost nobody asks about."
+ },
+ {
+  "section": "the-nest",
+  "src_in": 127.91,
+  "src_out": 134.67,
+  "out_at": 25.74,
+  "note": "On the shared table ... a nurse's white cap"
+ },
+ {
+  "section": "the-nest",
+  "src_in": 141.95,
+  "src_out": 143.97,
+  "out_at": 32.27,
+  "note": "and a phone open on a flight booking.  [retake: 1st said 'the phone open']"
+ },
+ {
+  "section": "the-nest",
+  "src_in": 149.28,
+  "src_out": 151.8,
+  "out_at": 34.71,
+  "note": "Whose bag is it? And where is it going?  [2nd read]"
+ },
+ {
+  "section": "the-nest",
+  "src_in": 152.32,
+  "src_out": 154.11,
+  "out_at": 37.45,
+  "note": "I will tell you before we close."
+ },
+ {
+  "section": "the-nest",
+  "out_start": 0.0,
+  "out_dur": 38.74
+ },
+ {
+  "section": "welcome",
+  "src_in": 173.38,
+  "src_out": 202.04,
+  "out_at": 40.44,
+  "note": "My people, what dey go on? ... meet on one dusty road."
+ },
+ {
+  "section": "welcome",
+  "out_start": 39.94,
+  "out_dur": 28.05
+ },
+ {
+  "section": "front-page",
+  "src_in": 204.55,
+  "src_out": 246.55,
+  "out_at": 69.69,
+  "note": "Page one ... crossed in anger from both sides?"
+ },
+ {
+  "section": "front-page",
+  "out_start": 69.19,
+  "out_dur": 38.21
+ },
+ {
+  "section": "lead-story",
+  "src_in": 322.77,
+  "src_out": 328.96999999999997,
+  "out_at": 109.1,
+  "note": "On Monday the seventeenth ... Alhaji Ali Baba,  [3rd take: 'Nigeria's']"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 346.4,
+  "src_out": 350.74,
+  "out_at": 115.52,
+  "note": "went on air in Lagos ... Shehu Shagari's government:  [4th take]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 364.74,
+  "src_out": 371.97,
+  "out_at": 120.28,
+  "note": "every foreigner ... or face arrest.  [retake]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 378.18,
+  "src_out": 400.56,
+  "out_at": 127.93,
+  "note": "Nigeria had grown rich on oil ... threat to security and to jobs;  [retake]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 406.17,
+  "src_out": 411.48,
+  "out_at": 150.06,
+  "note": "its critics, then and now ... could not fix.  [retake]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 415.02,
+  "src_out": 442.69,
+  "out_at": 156.02,
+  "note": "Of the estimated two million ... took a new name."
+ },
+ {
+  "section": "lead-story",
+  "src_in": 444.3,
+  "src_out": 451.58,
+  "out_at": 181.61,
+  "note": "On the twenty-fifth of January ... four more weeks,"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 456.31,
+  "src_out": 459.37,
+  "out_at": 189.0,
+  "note": "but by then the roads west were already full.  [retake: 1st said 'roots']"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 508.91,
+  "src_out": 512.82,
+  "out_at": 192.71,
+  "note": "The thing be say, as more of them go catch the border, then dem close am.  [ad-lib in Pidgin, final pass]"
+ },
+ {
+  "section": "lead-story",
+  "src_in": 513.71,
+  "src_out": 547.94,
+  "out_at": 197.04,
+  "note": "Ghana's own borders ... rebuild their lives at home.  [final pass]"
+ },
+ {
+  "section": "lead-story",
+  "out_start": 108.6,
+  "out_dur": 120.08
+ },
+ {
+  "section": "wire",
+  "src_in": 552.4,
+  "src_out": 569.55,
+  "out_at": 230.38,
+  "note": "Now turn the calendar back ... Aliens Compliance Order."
+ },
+ {
+  "section": "wire",
+  "src_in": 583.7,
+  "src_out": 589.29,
+  "out_at": 247.73,
+  "note": "Every foreigner in Ghana ... to get one or leave.  [3rd take; 'by Tuesday the 2nd of November' dropped: script says December]"
+ },
+ {
+  "section": "wire",
+  "src_in": 592.44,
+  "src_out": 605.38,
+  "out_at": 253.74,
+  "note": "The government's case was economic ... outside the law."
+ },
+ {
+  "section": "wire",
+  "src_in": 635.3,
+  "src_out": 671.3,
+  "out_at": 266.99,
+  "note": "Estimates of the number who left ... under Nkrumah.  [4th take]"
+ },
+ {
+  "section": "wire",
+  "src_in": 672.76,
+  "src_out": 691.28,
+  "out_at": 301.44,
+  "note": "The world that week ... rainstorm over Florida."
+ },
+ {
+  "section": "wire",
+  "src_in": 705.47,
+  "src_out": 713.26,
+  "out_at": 320.13,
+  "note": "The same week two men walked freely ... its own streets.  [4th take]"
+ },
+ {
+  "section": "wire",
+  "out_start": 229.88,
+  "out_dur": 97.54
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 715.69,
+  "src_out": 719.11,
+  "out_at": 329.12,
+  "note": "Now the palava, and it comes in two rounds."
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 719.59,
+  "src_out": 763.87,
+  "out_at": 332.96,
+  "note": "Round one ... at home in the next."
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 768.19,
+  "src_out": 773.46,
+  "out_at": 374.46,
+  "note": "The pattern is older than any one grudge ...  [retake]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 778.9,
+  "src_out": 783.15,
+  "out_at": 380.38,
+  "note": "Round two: should Ghana send its nurses abroad on purpose?  [retake]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 832.45,
+  "src_out": 851.88,
+  "out_at": 384.89,
+  "note": "The government's case ... sixty-one to Grenada in October,  [5th take, the only complete one]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 856.84,
+  "src_out": 860.26,
+  "out_at": 403.51,
+  "note": "and the deal with Jamaica covers about four hundred more.  [retake]"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 861.23,
+  "src_out": 881.08,
+  "out_at": 407.35,
+  "note": "Ministers say ... leaving on their own,"
+ },
+ {
+  "section": "palava-desk",
+  "src_in": 889.17,
+  "src_out": 902.74,
+  "out_at": 426.29,
+  "note": "and a 2026 survey ... No verdict from this desk.  [3rd take]"
+ },
+ {
+  "section": "palava-desk",
+  "out_start": 328.62,
+  "out_dur": 110.32
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 905.44,
+  "src_out": 961.63,
+  "out_at": 440.64,
+  "note": "Then, Ghanaians left Nigeria ... has not gone away:"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 972.78,
+  "src_out": 985.83,
+  "out_at": 494.14,
+  "note": "in June the Ghana Union of Traders Associations ... are legal.  [3rd take]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 987.1,
+  "src_out": 1014.33,
+  "out_at": 507.62,
+  "note": "Look east ... returning their property."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 1020.56,
+  "src_out": 1030.75,
+  "out_at": 532.59,
+  "note": "The lesson is cheap to say ... losing them too.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 1032.73,
+  "src_out": 1035.34,
+  "out_at": 543.27,
+  "note": "And here is the item in the corner of page one."
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 1042.15,
+  "src_out": 1051.26,
+  "out_at": 546.3,
+  "note": "Before Nigeria ever told Ghanaians to go ... again in 1969,  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 1059.56,
+  "src_out": 1064.76,
+  "out_at": 555.63,
+  "note": "so the border at the heart of this story ... both sides.  [retake]"
+ },
+ {
+  "section": "then-v-now",
+  "src_in": 1065.3,
+  "src_out": 1085.08,
+  "out_at": 561.25,
+  "note": "And the bag itself has names ... named it after us."
+ },
+ {
+  "section": "then-v-now",
+  "out_start": 440.14,
+  "out_dur": 138.76
+ },
+ {
+  "section": "team-aside",
+  "src_in": 1101.1,
+  "src_out": 1112.6,
+  "out_at": 580.6,
+  "note": "Back at the Nest ... as long as she has worked here.  [4th take]"
+ },
+ {
+  "section": "team-aside",
+  "src_in": 1118.47,
+  "src_out": 1123.16,
+  "out_at": 592.32,
+  "note": "She packed that bag in October ... her email,  [retake]"
+ },
+ {
+  "section": "team-aside",
+  "src_in": 1128.16,
+  "src_out": 1134.3,
+  "out_at": 597.23,
+  "note": "and she has been carrying it ... always ready.  [retake: 1st missed 'and']"
+ },
+ {
+  "section": "team-aside",
+  "src_in": 1144.83,
+  "src_out": 1155.69,
+  "out_at": 603.43,
+  "note": "This week she read ... she stopped reading.  [retake]"
+ },
+ {
+  "section": "team-aside",
+  "src_in": 1164.5,
+  "src_out": 1190.63,
+  "out_at": 614.71,
+  "note": "Amo asked her one question ... more about Aba in good time.  [retake: 1st said 'asks']"
+ },
+ {
+  "section": "team-aside",
+  "out_start": 580.1,
+  "out_dur": 57.59
+ },
+ {
+  "section": "editors-note",
+  "src_in": 1209.12,
+  "src_out": 1213.26,
+  "out_at": 639.39,
+  "note": "Before I edited a paper, I spent a year as a medic in a clinic,  [2nd take]"
+ },
+ {
+  "section": "editors-note",
+  "src_in": 1200.04,
+  "src_out": 1204.55,
+  "out_at": 643.75,
+  "note": "and the nurses who trained me ... could have gone.  [1st take: the 2nd added 'and doctors']"
+ },
+ {
+  "section": "editors-note",
+  "src_in": 1219.01,
+  "src_out": 1231.23,
+  "out_at": 648.68,
+  "note": "Nobody wrote their names ... board the plane."
+ },
+ {
+  "section": "editors-note",
+  "out_start": 638.89,
+  "out_dur": 21.0
+ },
+ {
+  "section": "letters",
+  "src_in": 1238.89,
+  "src_out": 1265.18,
+  "out_at": 661.59,
+  "note": "Letters Page ... our own people who leave?  [retake]"
+ },
+ {
+  "section": "letters",
+  "src_in": 1271.57,
+  "src_out": 1274.47,
+  "out_at": 686.31,
+  "note": "Write it in the comments, and I will pin the clearest lesson.  [last read]"
+ },
+ {
+  "section": "letters",
+  "out_start": 661.09,
+  "out_dur": 27.62
+ },
+ {
+  "section": "dispatch",
+  "src_in": 1277.63,
+  "src_out": 1282.71,
+  "out_at": 690.41,
+  "note": "That is the seventh edition ... complete, checked, stamped,  [1st take: the 2nd said 'completes']"
+ },
+ {
+  "section": "dispatch",
+  "src_in": 1291.36,
+  "src_out": 1304.06,
+  "out_at": 695.71,
+  "note": "priced at about fifty megabytes ... and to the world.  [2nd take]"
+ },
+ {
+  "section": "dispatch",
+  "src_in": 1304.31,
+  "src_out": 1306.03,
+  "out_at": 708.83,
+  "note": "Chale, we go crosh."
+ },
+ {
+  "section": "dispatch",
+  "out_start": 689.91,
+  "out_dur": 20.14
+ }
+]
