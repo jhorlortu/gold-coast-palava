@@ -96,3 +96,6 @@ ed6/media/sfx/
 ed6/work/mix.filter
 ed6/media/real/clips/
 ed6/media/real/**/*.webm
+ed7/src/vo_raw_dfn.wav
+ed7/work/rms_db.npy
+ed7/work/*.log
