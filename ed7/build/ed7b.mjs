@@ -199,7 +199,7 @@ export function wire() {
   fx7(p, 'quindar.wav', k8 + 0.1, -14); fx7(p, 'quindar.wav', moon, -16);
   p.scene(k8, bolt - 0.8, `${K.moonScene(p, k8, bolt - 0.8, { footAt: moon + 0.6, flagAt: moon + 1.4 })}
     ${card(p, `${mono('THE WORLD THAT WEEK')}${H(p, 'Wednesday, 19 November 1969: *the Moon.*', k8 + 0.2, 50)}`, k8 + 0.1, { x: 110, y: 90, w: 980 })}
-    ${face(p, 'apollo12crew', b('two american astronauts') - 0.1, { x: 1300, y: 90, w: 480, h: 360, name: 'Conrad · Gordon · Bean', role: 'APOLLO 12 CREW', flag: 'usa', rot: 2, pos: '50% 40%' })}
+    ${face(p, 'apollo12crew', b('two american astronauts') - 0.1, { x: 1300, y: 90, w: 480, h: 360, name: 'Conrad · Gordon · Bean', role: 'APOLLO 12 CREW', flag: 'usa', rot: 2, pos: '50% 66%' })}
     ${p.chip('the very next day', b('the very next day'), { kind: 'chip red', x: 110, y: 330 })}${p.chip('the Ocean of Storms', moon + 0.2, { kind: 'chip gold', x: 110, y: 420 })}
     ${p.chip('PETE CONRAD', b('pete conrad'), { kind: 'chip light', x: 1300, y: 600 })}${p.chip('ALAN BEAN', b('alan bean'), { kind: 'chip light', x: 1300, y: 690 })}`, { bg: 'none', enter: 'cut', drift: 0 });
   p.scene(bolt - 0.8, k9, `${K.stormSky(6)}${K.rocket(p, bolt - 0.8, { x: 1240, y: 160, boltsAt: [bolt + 0.2, b('twice as it') ] })}
