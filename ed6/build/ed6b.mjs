@@ -202,7 +202,7 @@ export function wire() {
   p.scene(k3, k3b, `${card(p, H(p, 'Not a government’s *idea at all.*', k3 + 0.1, 66), k3, { x: 110, y: 130, w: 980 })}
     ${nameCard(p, b('edward r', 'edward'), { x: 110, y: 560, role: 'AMERICAN BROADCASTER · CBS', name: 'Edward R. Murrow', note: 'talked Armstrong into the trip' })}
     ${pop(p, cam, b('edward r') + 0.9, { x: 1440, y: 360, snd: S5 + 'shutter.wav', db: -14 })}
-    ${face(p, 'murrow', b('edward r', 'edward') - 0.1, { x: 1020, y: 250, w: 320, name: 'Edward R. Murrow', role: 'CBS · BROADCASTER', flag: 'usa', rot: 2 })}`, { enter: 'wipeU' });
+    ${face(p, 'murrow', b('edward r', 'edward') - 0.1, { x: 1020, y: 250, w: 320, role: 'CBS · BROADCASTER', flag: 'usa', rot: 2 })}`, { enter: 'wipeU' });
   const eu = coastMap(p, { bbox: [-14, 2, 16, 61], countries: ['United Kingdom', 'Ireland', 'France', 'Spain', 'Portugal', 'Morocco', 'Algeria', 'Mali', 'Mauritania', 'Niger', 'Ghana', "Côte d'Ivoire", 'Burkina Faso', 'Nigeria', 'Libya', 'Italy', 'Germany'], hi: ['Ghana', 'United Kingdom'],
     pins: [{ place: 'London', ll: [-0.12, 51.5], label: 'BRITAIN · ON TOUR', at: k3b + 0.1 }, { place: 'Accra', at: k3b + 1.5, label: 'ACCRA · 2 DAYS' }], routes: [{ pts: [[-0.12, 51.5], 'Accra'], at: k3b + 0.4, dur: 1.4 }] });
   p.scene(k3b, k4, `${eu.html}
@@ -260,7 +260,7 @@ export function wire() {
     ${sign(p, b('in lugano'), 'LUGANO', 'SWITZERLAND', { x: 110, y: 330, w: 380 })}
     ${flag(p, 'switzerland', b('switzerland') - 0.1, { x: 540, y: 330, w: 120, rot: 4 })}
     ${['netherlands', 'switzerland', 'belgium', 'germany', 'france', 'luxembourg', 'italy'].map((k, i) => flag(p, k, b('seven european') + i * 0.16, { x: 110 + i * 132, y: 800, w: 92, rot: (i % 2 ? 3 : -3), db: -22 })).join('')}
-    ${face(p, 'assia', b('lys assia', 'assia') - 0.1, { x: 700, y: 300, w: 250, name: 'Lys Assia', role: 'SWITZERLAND · 1957', flag: 'switzerland', rot: 3 })}
+    ${face(p, 'assia', b('lys assia', 'assia') - 0.1, { x: 690, y: 262, w: 200, name: 'Lys Assia', role: 'SWITZERLAND · 1957', flag: 'switzerland', rot: 3 })}
     <div style="position:absolute;left:1100px;top:150px;width:700px;height:620px">${tv56(p, k11, k12 + 0.6, { x: 0, y: 0, w: 680, liveAt: tvAt })}</div>
     ${p.chip('7 countries · 1 live broadcast · the first Eurovision Song Contest', b('seven european') , { kind: 'chip gold', x: 110, y: 960 })}
     ${card(p, `${mono('WINNER · THE HOST COUNTRY')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:46px;line-height:1.05">Lys Assia · <i>“Refrain”</i></div>`, b('lys assia', 'assia won', 'won with a song'), { x: 560, y: 660, w: 500, pad: '16px 26px' })}
@@ -377,7 +377,8 @@ export function palava() {
   p.scene(k15, k16, `${cas('GHANA’S CASE', [[disc('HIGHLIFE', '#A4241B'), 'Highlife is <b>the root</b>', b('highlife is the root')], [fig('dancer', 110), 'Azonto was <b>born in Accra</b>', b('azonto was born')], [mic, 'London DJ <b>Abrantee</b>, of Ghanaian heritage, credited with the name (2011)', b('the london dj', 'london dj most')]], k15 + 0.05, 110, '#2E7D32')}
     ${meters(p, k15, k16 + 0.6, { x: 1080, y: 300, w: 700, h: 600, n: 18, bpm: 104, seed: 12, col: '#2E7D32' })}
     ${flag(p, 'ghana', k15 + 0.3, { x: 990, y: 110, w: 150, rot: 4 })}
-    ${clip(p, 'accra', b('azonto was born') - 0.1, b('the london dj', 'london dj most') - 0.2, { x: 1080, y: 290, w: 720, rot: 2, caption: 'ACCRA · TODAY' })}
+    ${clip(p, 'dancers', b('azonto was born') - 0.1, b('the london dj', 'london dj most') - 0.2, { x: 1080, y: 290, w: 720, rot: 2, caption: 'STREET DANCE · GHANA' })}
+    ${flag(p, 'uk', b('the london dj', 'london dj most') + 0.1, { x: 1000, y: 280, w: 150, rot: -3 })}
     ${face(p, 'abrantee', b('the london dj', 'london dj most') + 0.1, { x: 1300, y: 320, w: 300, name: 'DJ Abrantee', role: 'LONDON DJ · GHANAIAN HERITAGE', flag: 'uk', rot: 3 , card: false})}`, { enter: 'wipeL' });
   // 16 — Nigeria's case
   const stadium = svgF(`<path d="M1000 900 Q 1440 640 1880 900 Z" fill="#1A1612"/>${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${1060 + i * 150} ${560 - Math.sin(i / 5 * Math.PI) * 120})"><rect x="-4" y="0" width="8" height="${300 + Math.sin(i / 5 * Math.PI) * 120}" fill="#1A1612"/><rect x="-40" y="-30" width="80" height="34" fill="#FCF5E8" stroke="#1A1612" stroke-width="4"/></g>`).join('')}`);
@@ -435,7 +436,7 @@ export function thennow() {
   const bc = coastMap(p, { bbox: [-14, 2, 12, 46], countries: ['Spain', 'Portugal', 'France', 'Morocco', 'Algeria', 'Mali', 'Mauritania', 'Niger', 'Ghana', "Côte d'Ivoire", 'Burkina Faso', 'Togo', 'Benin', 'Nigeria', 'Italy', 'Libya', 'Tunisia'], hi: ['Ghana', 'Spain'],
     pins: [{ place: 'Accra', at: k4 + 0.3 }, { place: 'Barcelona', ll: [2.17, 41.39], label: 'BARCELONA · 2 AUG 2026', at: b('in barcelona') }], routes: [{ pts: ['Accra', [2.17, 41.39]], at: b('in barcelona') + 0.1, dur: 1.4 }] });
   p.scene(k4, k5, `${bc.html}
-    ${flag(p, 'ghana', k4 + 0.4, { x: 1180, y: 420, w: 140, rot: -4 })}${flag(p, 'spain', b('in barcelona') + 0.2, { x: 1380, y: 420, w: 140, rot: 3 })}
+    ${flag(p, 'ghana', k4 + 0.4, { x: 800, y: 870, w: 140, rot: -4 })}${flag(p, 'spain', b('in barcelona') + 0.2, { x: 840, y: 40, w: 140, rot: 3 })}
     ${card(p, `${mono('A CAMPAIGN')}${H(p, 'Highlife *to the World.*', b('highlife to the world') - 0.1, 60)}`, b('a campaign called') - 0.1, { x: 1060, y: 600, w: 760 })}
     ${pop(p, `<div style="width:220px;height:220px;border-radius:50%;background:var(--red);border:6px solid #1A1612;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FCF5E8;box-shadow:10px 12px 0 #1A1612"><div class="mono" style="font-size:20px;letter-spacing:.2em">GHANA</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:90px;line-height:1">@70</div></div>`, b('ghana at seventy', 'at seventy'), { x: 1580, y: 180, snd: SFX1 + '/bell.wav', db: -18 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   // 6 — Adinkra symbols and indigenous crafts built into the anniversary's brand
@@ -462,6 +463,7 @@ export function thennow() {
   p.scene(k7, bh, `<div style="position:absolute;inset:0;background:#E9E0C8"></div>
     <div style="position:absolute;left:660px;top:180px;width:600px;height:640px;background:#7A5A3A;border:8px solid #1A1612"><div style="position:absolute;left:60px;top:80px;width:480px;padding:20px;background:#F4EEDF;border:4px solid #1A1612;text-align:center"><div class="mono" style="font-size:22px;letter-spacing:.2em">1994</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:42px;line-height:1.1">Cultural Industry Bureau</div></div><div style="position:absolute;left:470px;top:330px;width:40px;height:40px;border-radius:50%;background:#C8962F;border:4px solid #1A1612"></div></div>
     <svg id="${wave}" style="position:absolute;left:0;top:620px" width="1920" height="460" viewBox="0 0 1920 460"><path d="M0 120 Q 240 0 480 120 T 960 120 T 1440 120 T 1920 120 L1920 460 L0 460 Z" fill="#2350A0"/><path d="M0 200 Q 240 90 480 200 T 960 200 T 1440 200 T 1920 200 L1920 460 L0 460 Z" fill="#3A6AC0"/></svg>
+    ${flag(p, 'korea', k7 + 0.4, { x: 1340, y: 220, w: 170, rot: 4 })}
     ${card(p, H(p, 'The wave the world calls *Hallyu.*', b('the wave the world') + 0.1, 54), b('the wave the world'), { x: 110, y: 110, w: 820 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   p.scene(bh, k8, `${bandstand(p, bh, k8 + 0.6, { players: [['dancerF', 560, 400], ['dancer', 760, 420], ['singer', 960, 440], ['dancer', 1160, 420, true], ['dancerF', 1360, 400, true]], bpm: 126, theme: 'kpop', seed: 32 })}
     ${playing(p, bh + 0.05, 'K-pop', 'SEOUL · NOW', { x: 110, y: 880 })}
