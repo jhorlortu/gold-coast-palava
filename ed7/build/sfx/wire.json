@@ -443,6 +443,11 @@
   "db": -17
  },
  {
+  "file": "/home/user/gcp/ed6/media/sfx/flash.wav",
+  "T": 334.062,
+  "db": -14
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 330.652,
   "db": -21
