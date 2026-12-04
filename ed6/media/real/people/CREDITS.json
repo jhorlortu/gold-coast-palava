@@ -61,5 +61,14 @@
   "Artist": "OLAMIPOSI DANIEL",
   "LicenseShortName": "CC BY-SA 4.0",
   "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "fela": {
+  "file": "Fela Kuti circa 1986.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fela_Kuti_circa_1986.jpg",
+  "ImageDescription": "Fela Kuti photographed on stage. Distributed as a promotional photo in 1986.",
+  "DateTimeOriginal": "1986-07-19",
+  "Credit": "Billboard Jul 19, 1986 p. N-3",
+  "Artist": "Distributed by Celluloid Records",
+  "LicenseShortName": "Public domain"
  }
 }
