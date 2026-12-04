@@ -72,5 +72,15 @@
   "Artist": "The National Archives UK - Flickr account",
   "LicenseShortName": "OGL v1.0",
   "LicenseUrl": "http://NationalArchives.gov.uk/doc/open-government-licence/version/1/"
+ },
+ "takoradi_1950s": {
+  "file": "The National Archives UK - CO 1069-43-5-1-001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_National_Archives_UK_-_CO_1069-43-5-1-001.jpg",
+  "ImageDescription": "Description: A general view of Takoradi harbour showing the land reclaimed for new extensions.\n\nLocation: Sekondi-Takoradi",
+  "DateTimeOriginal": "1950sdate QS:P,+1950-00-00T00:00:00Z/8 (?)",
+  "Credit": "This file is from the collections of The National Archives (United Kingdom), catalogued under document record CO1069/43.  For high quality reproductions of any item from The National Archives collection please contact the image library.",
+  "Artist": "The National Archives UK - Flickr account",
+  "LicenseShortName": "OGL v1.0",
+  "LicenseUrl": "http://NationalArchives.gov.uk/doc/open-government-licence/version/1/"
  }
 }
