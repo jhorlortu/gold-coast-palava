@@ -26,7 +26,7 @@ for f in sorted(glob.glob(f"{B}/sfx/*.json")): cues += json.load(open(f))
 json.dump(cues, open(f"{W}/sfx_cues.json", "w"), indent=1)
 if not os.environ.get("SKIP_MIX"): subprocess.run([sys.executable, "-I", f"{W}/build_audio.py"], check=True)
 subprocess.run([sys.executable, "-I", f"{W}/subs.py"], check=True, stdout=subprocess.DEVNULL)
-name = sys.argv[1] if len(sys.argv) > 1 else "GoldCoastPalava_Edition6_draft"
+name = sys.argv[1] if len(sys.argv) > 1 else "GoldCoastPalava_Edition7_draft"
 run("-i", f"{W}/picture.mp4", "-i", f"{W}/mix.wav", "-vf", f"ass={W}/subs.ass:fontsdir=/home/user/gcp/src/INTRO/Font",
     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "3500k", "-bufsize", "7000k", "-pix_fmt", "yuv420p", "-profile:v", "high",
     "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-t", str(plan["total"]), f"{OUT}/{name}.mp4")
