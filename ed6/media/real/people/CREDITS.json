@@ -1,0 +1,55 @@
+{
+ "nkrumah": {
+  "person": "Kwame_Nkrumah",
+  "file": "Kwame_Nkrumah_Portrait,_The_National_Archives_UK.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_Portrait%2C_The_National_Archives_UK.jpg",
+  "desc": "Ghanaian politician (1909–1972)",
+  "ImageDescription": "Portrait photograph of Kwame Nkrumah",
+  "Credit": "This file is from the collections of The National Archives (United Kingdom), catalogued under document record CO1069/50.  For high quality reproductions of any item from The National Archives collection please contact the image library.",
+  "Artist": "The National Archives UK - Flickr account",
+  "LicenseShortName": "OGL v1.0"
+ },
+ "queen": {
+  "person": "Elizabeth_II",
+  "file": "Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg",
+  "desc": "Queen of the United Kingdom from 1952 to 2022",
+  "Artist": "Donald McKague",
+  "ImageDescription": "Official portrait of Queen Elizabeth II before the start of her 1959 tour, wearing the Vladimir Tiara, the Queen Victoria Jubilee Necklace, the blue Garter Riband, Badge and Garter Star and the Royal Family Orders of King George V and King George VI",
+  "DateTimeOriginal": "December 1958date QS:P571,+1958-12-00T00:00:00Z/10",
+  "Credit": "Flickr: Queen Elizabeth II wearing crown, blue sash and pink gown\n\n\n\n\n\n\nThis  is a retouched picture, which means that it has been digitally altered from its original version.   Modifications made by nagualdesign.",
+  "LicenseShortName": "Public domain"
+ },
+ "armstrong": {
+  "person": "Louis_Armstrong",
+  "file": "Louis_Armstrong_in_Color_(restored).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_in_Color_%28restored%29.jpg",
+  "desc": "American jazz trumpeter and singer (1901–1971)",
+  "ImageDescription": "Photograph of Louis Armstrong playing Trumpet by Harry Warnecke and Gus Schoenbaechler, 1947",
+  "DateTimeOriginal": "Taken in 1947",
+  "Credit": "National Portrait Gallery",
+  "Artist": "Harry Warnecke / Gus Schoenbaechler",
+  "LicenseShortName": "Public domain"
+ },
+ "murrow": {
+  "person": "Edward_R._Murrow",
+  "file": "Edward_R._Murrow.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Edward_R._Murrow.jpg",
+  "desc": "American broadcast journalist (1908–1965)",
+  "ImageDescription": "at the US Information Agency 1961",
+  "DateTimeOriginal": "1961-01-02",
+  "Credit": "https://www.britannica.com/biography/Edward-R-Murrow",
+  "Artist": "US Information Agency",
+  "LicenseShortName": "Public domain"
+ },
+ "burna": {
+  "file": "Untold 2024 -Burna Boy (53926047977) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg",
+  "ImageDescription": "Burna Boy performing at Untold 2024",
+  "DateTimeOriginal": "2024-08-11 23:10",
+  "Credit": "This image has been extracted from another file",
+  "Artist": "Nuță Lucian from Cluj-Napoca, Romania",
+  "LicenseShortName": "CC BY-SA 2.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
+}

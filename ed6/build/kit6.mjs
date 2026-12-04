@@ -136,9 +136,9 @@ export const PLACES6 = { ...M.PLACE, Sekondi: [-1.71, 4.93], Lagos: [3.38, 6.52]
 /**
  * coastMap(p, { bbox, countries, pins: [{place, label, at}], routes: [{pts:[places], at, dur, color}], x,y,w,h })
  */
-export function coastMap(p, { x = 0, y = 0, w = 1920, h = 1080, bbox = [-3.6, 3.6, 4.2, 9.6], countries = ['Ghana', 'Togo', 'Benin', 'Nigeria', "Côte d'Ivoire", 'Burkina Faso'], hi = ['Ghana'], pins = [], routes = [], sea = '#D7DCD2', land = '#EFE4C8' } = {}) {
+export function coastMap(p, { x = 0, y = 0, w = 1920, h = 1080, bbox = [-3.6, 3.6, 4.2, 9.6], countries = ['Ghana', 'Togo', 'Benin', 'Nigeria', "Côte d'Ivoire", 'Burkina Faso'], hi = ['Ghana'], pins = [], routes = [], sea = '#D7DCD2', land = '#EFE4C8', hiFill = '#F6EBCF' } = {}) {
   const P = M.projection(bbox, w, h), id = p.id_('cm');
-  const lands = countries.map((c) => `<path d="${M.countryPath(P, c)}" fill="${hi.includes(c) ? '#F6EBCF' : land}" stroke="#1A1612" stroke-width="${hi.includes(c) ? 4 : 2}" opacity="${hi.includes(c) ? 1 : 0.85}"/>`).join('');
+  const lands = countries.map((c) => `<path d="${M.countryPath(P, c)}" fill="${hi.includes(c) ? hiFill : land}" stroke="#1A1612" stroke-width="${hi.includes(c) ? 4 : 2}" opacity="${hi.includes(c) ? 1 : 0.85}"/>`).join('');
   const rt = routes.map((r) => { const rid = p.id_('rt'), pts = r.pts.map((q) => P(PLACES6[q] || q));
     const d = 'M' + pts.map((q, i) => { if (!i) return q.join(' '); const a = pts[i - 1], mx = (a[0] + q[0]) / 2, my = Math.min(a[1], q[1]) - Math.abs(q[0] - a[0]) * 0.22; return `Q ${r3(mx)} ${r3(my)} ${r3(q[0])} ${r3(q[1])}`; }).join(' ');
     if (r.at != null) { p.tl.push(`tl.fromTo("#${rid}", {strokeDashoffset:1000}, {strokeDashoffset:0, duration:${r.dur ?? 1.6}, ease:"power1.inOut"}, ${r3(r.at)});`); p.ev(r.at); fx(p, 'peel.wav', r.at, -20, r.dur ?? 1.6); }

@@ -94,3 +94,5 @@ ed6/build/sfx/
 ed6/media/music/
 ed6/media/sfx/
 ed6/work/mix.filter
+ed6/media/real/clips/
+ed6/media/real/**/*.webm

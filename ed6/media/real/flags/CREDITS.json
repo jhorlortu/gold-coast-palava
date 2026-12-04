@@ -1,0 +1,20 @@
+{
+ "ghana": {
+  "file": "Flag_of_Ghana.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg",
+  "ImageDescription": "Flag of Ghana",
+  "DateTimeOriginal": "1957-03-06",
+  "Credit": "Republic of Ghana",
+  "Artist": "Theodosia Okoh",
+  "LicenseShortName": "Public domain"
+ },
+ "nigeria": {
+  "file": "Flag_of_Nigeria.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg",
+  "ImageDescription": "Flag of Nigeria",
+  "DateTimeOriginal": "1960-10-01",
+  "Credit": "see below",
+  "Artist": "Jon Harald Søby.",
+  "LicenseShortName": "Public domain"
+ }
+}

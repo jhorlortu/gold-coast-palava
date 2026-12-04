@@ -11,6 +11,7 @@ import { art, head, nameCard as nameCard0, counter, card, mono, H, nestBed, pin,
 const nameCard = (p, at, o) => { const h = nameCard0(p, at, o); const id = h.match(/id="([^"]+)"/)[1]; p.tl.push(`tl.set("#${id}", {visibility:"hidden"}, 0); tl.set("#${id}", {visibility:"visible"}, ${r3(at)});`); return h; };
 import { make, brk, playing, suspense, note, qcard, SEGMENTS, P as PARTS } from './ed6.mjs';
 import { banner, BANNER_CSS } from '/home/user/gcp/build/banner.mjs';
+import { face, flag, place, clip } from './real6.mjs';
 import { fx6, SFX6, mul, loop, bandstand, turntable, meters, coastMap, traveller, trumpetIcon, airfield, square, tv56, clockFace, console_, ADINKRA, carGrid, hand, shellac, phoneBack, cassette, reelDeck, cinema, musician, PLACES6 } from './kit6.mjs';
 
 const S5 = '/home/user/gcp/ed5/media/sfx/';
@@ -71,7 +72,8 @@ export function lead() {
   // 1 — the sound: a 1950s club bandstand, highlife bed comes up under the voice
   p.scene(0, k2, `${bandstand(p, 0, k2, { players: [['guitar', 620, 400], ['trumpet', 960, 440], ['conga', 1300, 400, true]], bpm: 118, theme: 'club50', seed: 11 })}
     ${card(p, `${mono('LEAD STORY')}${H(p, 'The sound *before the state.*', 0.25, 76)}`, 0.1, { x: 110, y: 120, w: 980 })}
-    ${p.chip('early twentieth century · along our coast', b('highlife grew up'), { kind: 'chip gold', x: 110, y: 420 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${p.chip('early twentieth century · along our coast', b('highlife grew up'), { kind: 'chip gold', x: 110, y: 420 })}
+    ${flag(p, 'ghana', b('along our coast', 'our coast'), { x: 110, y: 520, w: 170 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 2 — the coast: Cape Coast, Sekondi, Accra
   const cm = coastMap(p, { bbox: [-3.3, 4.0, 1.4, 7.0], countries: ['Ghana', 'Togo', "Côte d'Ivoire"], pins: [
     { place: 'Cape Coast', at: b('of cape coast', 'cape coast') }, { place: 'Sekondi', at: b('sekondi'), dy: 20 }, { place: 'Accra', at: b('and accra') }] });
@@ -79,7 +81,8 @@ export function lead() {
     ${card(p, `${mono('DANCE BANDS · GUITAR BANDS')}<div style="display:flex;gap:20px;align-items:flex-end;margin-top:8px">${fig('trumpet', 150)}${fig('guitar', 170)}${fig('conga', 150)}</div>${H(p, 'Brass and guitars learned *to swing.*', b('where brass and'), 40)}`, b('where brass and') - 0.2, { x: 1180, y: 560, w: 620 })}`, { bg: 'none', enter: 'wipeL', drift: 0.03 });
   // 3 — E.T. Mensah of Ussher Town (no photograph: a trumpeter in the spot)
   p.scene(k3, k4, `${bandstand(p, k3, k4 + 0.6, { players: [['trumpet', 1000, 520]], bpm: 118, theme: 'club50', seed: 12, crowd: false })}
-    ${sign(p, b('from ussher town', 'ussher town'), 'USSHER TOWN', 'ACCRA', { x: 1340, y: 300, w: 460 })}
+    ${sign(p, b('from ussher town', 'ussher town'), 'USSHER TOWN', 'ACCRA', { x: 1340, y: 130, w: 460 })}
+    ${place(p, 'jamestown_1950s', b('from ussher town', 'ussher town') + 0.5, k4, { x: 1250, y: 330, w: 560, caption: 'OLD ACCRA · 1950s', rot: 2 })}
     ${nameCard(p, b('named emmanuel', 'emmanuel tettey'), { x: 110, y: 560, role: 'THE GREAT CARRIER · TRUMPETER', name: 'Emmanuel Tettey Mensah', note: 'E.T. to everybody' })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   // 4 — the Tempos, 1948: full band, jazz touch → the music swells (break)
   const poster = p.id_('po'); p.grow(poster, k4 + 0.15, { rot: -3, preset: 'heavy', from: 0.6 }); fx(p, S5 + 'thump.wav', k4 + 0.3, -12);
@@ -96,11 +99,13 @@ export function lead() {
     routes: [{ pts: ['Accra', 'Lagos'], at: k5 + 0.4, dur: 1.4 }, { pts: [[-0.2, 5.5], [3.3, 6.45]], at: b('again and again') - 0.1, dur: 0.9, w: 5 }, { pts: [[-0.15, 5.6], [3.4, 6.6]], at: b('again and again') + 0.4, dur: 0.9, w: 5 }] });
   const [ax, ay] = rp.P(PLACES6.Accra), [lx, ly] = rp.P(PLACES6.Lagos);
   p.scene(k5, k6, `${rp.html}${traveller(p, trumpetIcon(110), [[ax, ay - 40], [(ax + lx) / 2, Math.min(ay, ly) - 140], [lx, ly - 40]], k5 + 0.4, k5 + 1.9, { w: 110 })}
-    ${card(p, `${mono('FROM 1950')}${H(p, 'The Tempos tour *Nigeria.*', k5 + 0.2, 56)}`, k5 + 0.1, { x: 110, y: 110, w: 760 })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
+    ${card(p, `${mono('FROM 1950')}${H(p, 'The Tempos tour *Nigeria.*', k5 + 0.2, 56)}`, k5 + 0.1, { x: 110, y: 110, w: 760 })}
+    ${flag(p, 'ghana', k5 + 0.2, { x: 110, y: 300, w: 150 })}${flag(p, 'nigeria', b('toured nigeria', 'nigeria again') , { x: 320, y: 300, w: 150, rot: 3 })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
   // 6 — Lagos still played swing and ballroom → by the mid-fifties highlife joins the setlist
   p.scene(k6, k8, `${bandstand(p, k6, k8, { players: [['dancer', 520, 380], ['dancerF', 640, 360, true], ['dancer', 1240, 380], ['dancerF', 1360, 360, true]], bpm: 138, theme: 'club50', seed: 14, sign: 'Lagos · Ballroom', crowd: false })}
     ${ledger(p, 'A LAGOS BAND’S SETLIST', [['Swing', b('swing and ballroom')], ['Ballroom · foxtrot', b('and ballroom') + 0.3], ['+ Highlife', b('adding highlife'), true]], { x: 110, y: 330, w: 560, mark: null, at: k7, hand6: true })}
-    ${p.chip('just to keep their dancers', b('just to keep'), { kind: 'chip gold', x: 110, y: 800 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
+    ${p.chip('just to keep their dancers', b('just to keep'), { kind: 'chip gold', x: 110, y: 800 })}
+    ${flag(p, 'nigeria', b('nigerian bands'), { x: 1620, y: 150, w: 170, rot: 4 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   fx(p, SFX1 + '/pop-3.wav', b('adding highlife') + 0.1, -14);
   // 7 — politics finds the music: a CPP rally, then the record
   p.scene(k8, k9, `${bandstand(p, k8, k9 + 0.6, { players: [['singer', 1240, 420], ['trumpet', 1500, 400, true], ['guitar', 1720, 380, true]], bpm: 118, theme: 'day50', seed: 21, crowdY: 960 })}
@@ -109,7 +114,9 @@ export function lead() {
     ${p.chip('Convention People’s Party rallies', b('convention peoples', 'convention'), { kind: 'chip red', x: 110, y: 470 })}`, { bg: 'none', enter: 'wipeU', drift: 0.03 });
   fx6(p, 'crowd.wav', k8 + 0.5, -24, 5);
   p.scene(k9, k10, `${TABLE([960, 520])}${turntable(p, k9, k10 + 0.6, { x: 560, y: 160, w: 800, label: ['Ghana Freedom Highlife', 'E.T. MENSAH · TEMPOS'], armAt: k9 + 0.5 })}
-    ${card(p, H(p, 'A whole *cultural machine.*', b('cultural machine', 'whole cultural') - 0.1, 52), b('nkrumah repaid') - 0.1, { x: 110, y: 820, w: 820, pad: '18px 28px' })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${card(p, H(p, 'A whole *cultural machine.*', b('cultural machine', 'whole cultural') - 0.1, 52), b('nkrumah repaid') - 0.1, { x: 110, y: 820, w: 820, pad: '18px 28px' })}
+    ${face(p, 'nkrumah', b('nkrumah repaid') - 0.1, { x: 110, y: 120, w: 300, name: 'Kwame Nkrumah', role: 'PRIME MINISTER', flag: 'ghana', rot: -2 })}
+    ${clip(p, 'nn_cheer', b('after independence') - 0.2, k10, { x: 1340, y: 170, w: 500, rot: 3, caption: 'GHANA · 6 MARCH 1957' })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 8 — on the books: a ledger of state employers, each stamped
   const inst = [['Cocoa Marketing Board', 'cocoa marketing'], ['Black Star Line', 'the black star line'], ['State Hotels', 'the state hotels'], ['Armed Forces', 'the armed forces'], ['Workers Brigade', 'the workers brigade'], ['Farmers Council', 'the farmers council']];
   p.scene(k10, k11, `${ledger(p, 'ON THE BOOKS · BANDS AND CONCERT PARTIES', inst.map(([t, q]) => [t, b(q)]), { x: 110, y: 130, w: 1000, size: 50, mark: 'BAND', at: k10 + 0.1 })}
@@ -123,13 +130,15 @@ export function lead() {
     ${card(p, `${mono('RADIO · TELEVISION')}<div style="display:flex;align-items:flex-end;gap:10px;margin-top:20px">${art(p, 'radio', b('put local music'), { abs: false, w: 190, life: 'bob', until: k12 })}<div style="position:relative;width:240px;height:220px">${tv56(p, b('and television'), k12 + 0.6, { x: 0, y: 0, w: 240 })}</div></div>`, b('put local music') - 0.1, { x: 1330, y: 220, w: 520 })}`, { enter: 'push' });
   // 10 — Ghana Dance Ensemble, Legon, 1962
   p.scene(k12, k13, `${bandstand(p, k12, k13 + 0.6, { players: [['conga', 360, 360], ['dancerF', 700, 380], ['dancer', 940, 400], ['dancerF', 1180, 380, true], ['conga', 1540, 360, true]], bpm: 126, theme: 'day50', seed: 15, crowd: false })}
-    ${sign(p, b('at legon', 'legon'), 'LEGON', 'GHANA DANCE ENSEMBLE', { x: 1360, y: 160, w: 440 })}
+    ${place(p, 'balme', b('at legon', 'legon') - 0.1, k13, { x: 1180, y: 120, w: 620, caption: 'UNIVERSITY OF GHANA · LEGON', rot: 2 })}
     ${card(p, `${mono('1962')}${H(p, 'The Ghana *Dance Ensemble.*', b('founded the ghana') - 0.1, 54)}`, k12 + 0.1, { x: 110, y: 130, w: 780 })}`, { bg: 'none', enter: 'wipeU', drift: 0.03 });
   // 11 — 1961: it poured the concrete — Black Star Square rises
   p.scene(k13, k14, `${square(p, k13, k14, { buildAt: b('poured the concrete') - 0.2, seed: 22 })}
     ${card(p, `${mono('1961')}${H(p, 'It even poured *the concrete.*', k13 + 0.1, 56)}`, k13, { x: 110, y: 110, w: 820 })}
     ${p.chip('Black Star Square', b('black star square'), { kind: 'chip red', x: 110, y: 830 })}
-    ${p.chip('finished in time for the Queen’s visit', b('finished in time'), { kind: 'chip gold', x: 110, y: 930 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${p.chip('finished in time for the Queen’s visit', b('finished in time'), { kind: 'chip gold', x: 110, y: 930 })}
+    ${place(p, 'bss_arch', b('black star square') - 0.1, k14, { x: 1060, y: 110, w: 560, caption: 'BLACK STAR SQUARE · ACCRA', rot: -2 })}
+    ${face(p, 'queen', b('the queens visit', 'queens visit') - 0.1, { x: 1560, y: 430, w: 250, name: 'Queen Elizabeth II', role: 'VISIT · NOV 1961', flag: 'uk', rot: 3 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   fx(p, S5 + 'grind.wav', b('poured the concrete'), -18); fx(p, S5 + 'thump.wav', b('poured the concrete') + 1.8, -12);
   // 12 — a stage built by one government can be locked by the next: the padlock snaps shut, the music dies
   const lk = b('can be locked', 'locked by the next');
@@ -177,20 +186,27 @@ export function wire() {
   suspense(p, 0, k2 + 0.5, -20); fx6(p, 'suspense.wav', 0.2, -14);
   p.scene(0, k2, `${film82(p, 0, k2, airfield(p, 0, k2, { crowdN: false, seed: 31, plane: false }), { seed: 61 })}
     ${card(p, `<div class="elite" style="font-size:50px;line-height:1.2">${p.typed('WEDNESDAY, 23 MAY 1956 · ACCRA, GOLD COAST', 0.4, { cps: 18, cls: 'elite' })}</div>`, 0.2, { x: 110, y: 130, w: 1300 })}
-    ${p.chip('ten months before there was a Ghana', b('ten months before'), { kind: 'chip red', x: 110, y: 420 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
+    ${p.chip('ten months before there was a Ghana', b('ten months before'), { kind: 'chip red', x: 110, y: 420 })}
+    ${flag(p, 'goldcoast', 2.2, { x: 1500, y: 290, w: 230, rot: -4 })}
+    ${flag(p, 'ghana', b('there was a ghana', 'was a ghana'), { x: 110, y: 540, w: 230, rot: 3 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   // 2 — the plane touches down; tens of thousands waiting
   p.scene(k2, k3, `${film82(p, k2, k3, airfield(p, k2, k3, { landAt: k2, stopAt: k2 + 5.5, seed: 32 }), { seed: 62 })}
     ${ledger(p, 'PASSENGER LIST', [['Louis Armstrong', b('louis armstrong')], ['his wife, Lucille', b('his wife')], ['his All Stars', b('his all stars', 'all stars')]], { x: 110, y: 110, w: 600, size: 34, at: k2 + 0.1 })}
-    ${p.chip('tens of thousands were waiting', b('and tens of thousands', 'tens of thousands'), { kind: 'chip gold', x: 1100, y: 140 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
+    ${p.chip('tens of thousands were waiting', b('and tens of thousands', 'tens of thousands'), { kind: 'chip gold', x: 110, y: 420 })}
+    ${face(p, 'armstrong', b('louis armstrong') - 0.1, { x: 800, y: 110, w: 300, name: 'Louis Armstrong', role: '“SATCHMO” · NEW ORLEANS', flag: 'usa', rot: -2, pos: '74% 28%' })}
+    ${face(p, 'lucille', b('his wife') - 0.1, { x: 1200, y: 170, w: 560, h: 370, name: 'Louis and Lucille Armstrong', role: 'TOGETHER ON TOUR (1965)', rot: 2, pos: '50% 35%' })}
+    ${place(p, 'accra_station_rd_1957', b('touched down in accra', 'down in accra') - 0.1, k3, { x: 110, y: 560, w: 560, caption: 'ACCRA, GOLD COAST · 1957', rot: -2 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   fx6(p, 'crowd.wav', b('tens of thousands') - 0.2, -18, 4);
   // 3 — not a government's idea: Murrow and the CBS cameras
   const cam = `<svg viewBox="0 0 300 380" width="300"><rect x="60" y="40" width="170" height="120" rx="10" fill="#1A1612"/><circle cx="100" cy="30" r="40" fill="none" stroke="#1A1612" stroke-width="14"/><circle cx="190" cy="30" r="40" fill="none" stroke="#1A1612" stroke-width="14"/><rect x="230" y="80" width="60" height="44" fill="#1A1612"/><circle cx="292" cy="102" r="20" fill="#3A3A40" stroke="#1A1612" stroke-width="6"/><path d="M145 160 L 60 370 M145 160 L 150 370 M145 160 L 240 370" stroke="#1A1612" stroke-width="12" stroke-linecap="round"/></svg>`;
   p.scene(k3, k3b, `${card(p, H(p, 'Not a government’s *idea at all.*', k3 + 0.1, 66), k3, { x: 110, y: 130, w: 980 })}
     ${nameCard(p, b('edward r', 'edward'), { x: 110, y: 560, role: 'AMERICAN BROADCASTER · CBS', name: 'Edward R. Murrow', note: 'talked Armstrong into the trip' })}
-    ${pop(p, cam, b('edward r') + 0.9, { x: 1340, y: 300, snd: S5 + 'shutter.wav', db: -14 })}`, { enter: 'wipeU' });
+    ${pop(p, cam, b('edward r') + 0.9, { x: 1440, y: 360, snd: S5 + 'shutter.wav', db: -14 })}
+    ${face(p, 'murrow', b('edward r', 'edward') - 0.1, { x: 1020, y: 250, w: 320, name: 'Edward R. Murrow', role: 'CBS · BROADCASTER', flag: 'usa', rot: 2 })}`, { enter: 'wipeU' });
   const eu = coastMap(p, { bbox: [-14, 2, 16, 61], countries: ['United Kingdom', 'Ireland', 'France', 'Spain', 'Portugal', 'Morocco', 'Algeria', 'Mali', 'Mauritania', 'Niger', 'Ghana', "Côte d'Ivoire", 'Burkina Faso', 'Nigeria', 'Libya', 'Italy', 'Germany'], hi: ['Ghana', 'United Kingdom'],
     pins: [{ place: 'London', ll: [-0.12, 51.5], label: 'BRITAIN · ON TOUR', at: k3b + 0.1 }, { place: 'Accra', at: k3b + 1.5, label: 'ACCRA · 2 DAYS' }], routes: [{ pts: [[-0.12, 51.5], 'Accra'], at: k3b + 0.4, dur: 1.4 }] });
   p.scene(k3b, k4, `${eu.html}
+    ${flag(p, 'uk', b('a tour of britain', 'of britain') - 0.1, { x: 110, y: 200, w: 170, rot: -3 })}
     ${card(p, `${mono('MURROW’S IDEA')}${H(p, 'A two-day detour *from a tour of Britain.*', k3b + 0.2, 46)}`, k3b + 0.1, { x: 110, y: 380, w: 560 })}
     ${p.chip('so his CBS cameras could film it', b('his cbs cameras', 'cbs cameras'), { kind: 'chip gold', x: 110, y: 700 })}
     ${card(p, `${mono('A DOCUMENTARY, 1957')}<div style="display:flex;gap:24px;align-items:center;margin-top:10px"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="#3A3A40" stroke="#1A1612" stroke-width="6"/>${[0, 60, 120, 180, 240, 300].map((d) => `<circle cx="75" cy="30" r="14" fill="#C9CCD1" transform="rotate(${d} 75 75)"/>`).join('')}<circle cx="75" cy="75" r="12" fill="#C9CCD1"/></svg><div style="font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:54px;line-height:1">Satchmo<br>the Great</div></div>`, b('satchmo the great', 'satchmo') - 0.2, { x: 1100, y: 640, w: 680 })}`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
@@ -204,11 +220,13 @@ export function wire() {
       <div style="position:absolute;left:0;top:-300px;width:1920px;height:1080px">${crowdShift(5)}</div><div style="position:absolute;left:0;top:-150px;width:1920px;height:1080px">${crowdShift(6)}</div>${crowdShift(7)}`, { seed: 64 })}
     ${sign(p, b('the old polo', 'old polo ground'), 'OLD POLO GROUND', 'ACCRA · FREE CONCERT', { x: 1320, y: 120, w: 500 })}
     ${card(p, `${mono('6 MARCH 1957')}${H(p, 'Here, Nkrumah would *declare independence.*', b('the same ground') + 0.1, 44)}`, b('the same ground') - 0.1, { x: 110, y: 110, w: 860 })}
+    ${clip(p, 'nn_crowd', b('the same ground') + 0.2, b('the same ground') + 4.3, { x: 1060, y: 330, w: 740, rot: 2, caption: 'THE OLD POLO GROUND · 6 MARCH 1957' })}
     ${card(p, `${mono('A CROWD COUNTED AT ABOUT')}${counter(p, b('about a hundred thousand', 'a hundred thousand'), 100000, { size: 120, sfx: 'tick.wav' })}`, b('before a crowd', 'a crowd counted') - 0.1, { x: 110, y: 560, w: 760 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   fx6(p, 'crowd.wav', b('before a crowd', 'a crowd counted'), -16, 4);
   // 6 — jammed with E.T. at the Paramount club (two trumpets facing)
   p.scene(k6, k7, `${bandstand(p, k6, k7 + 0.6, { players: [['trumpet', 780, 480], ['trumpet', 1180, 480, true], ['bass', 1500, 400], ['drums', 400, 380]], bpm: 126, theme: 'club50', seed: 17, sign: 'Paramount' })}
-    ${card(p, `${mono('THE NEXT DAY')}${H(p, 'He jammed *with E.T.*', k6 + 0.2, 60)}`, k6 + 0.1, { x: 110, y: 280, w: 620 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${card(p, `${mono('THE NEXT DAY')}${H(p, 'He jammed *with E.T.*', k6 + 0.2, 60)}`, k6 + 0.1, { x: 110, y: 280, w: 620 })}
+    ${place(p, 'people2/etm_invite', b('own paramount', 'paramount club') - 0.3, k7, { x: 1220, y: 150, w: 580, h: 437, caption: 'THE REAL INVITATION · PARAMOUNT, MAY 1956', rot: 3, zoom: 1.05 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 7 — Achimota: the dancers came out; Lucille danced beside an old man from the north (drums 12/8 under)
   p.scene(k7, k8, `${bandstand(p, k7, k8 + 0.6, { players: [['conga', 300, 360], ['dancer', 640, 400], ['dancerF', 820, 380, true], ['dancer', 1120, 400, true], ['dancerF', 1300, 380], ['conga', 1640, 360, true]], bpm: 126, theme: 'day50', seed: 18, crowd: false })}
     ${sign(p, k7 + 0.1, 'ACHIMOTA', 'ACCRA', { x: 110, y: 120, w: 420 })}
@@ -229,6 +247,7 @@ export function wire() {
     <div id="${warm}" style="position:absolute;left:740px;top:700px;width:440px;height:300px;background:radial-gradient(ellipse at 50% 50%, rgba(255,210,140,.45), transparent 70%);opacity:0"></div>
     ${card(p, `<div class="elite" style="font-size:40px">${p.typed('THURSDAY, 24 MAY · THE OPERA CINEMA', k9 + 0.2, { cps: 22, cls: 'elite' })}</div>`, k9 + 0.05, { x: 110, y: 110, w: 1000 })}
     ${pin(p, 'Prime Minister Kwame Nkrumah, in the audience', 940, 820, b('with prime minister') + 0.2, -200, 60)}
+    ${face(p, 'nkrumah', b('with prime minister') - 0.1, { x: 110, y: 290, w: 280, name: 'Kwame Nkrumah', role: 'PRIME MINISTER, 1956', flag: 'goldcoast', rot: -3, out: b('sang black and blue', 'black and blue') + 2.5 })}
     ${card(p, `${mono('HE SANG')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:64px;line-height:1">“Black and Blue”</div>`, b('sang black and blue', 'black and blue'), { x: 1220, y: 280, w: 580 })}
     ${playing(p, bb + 0.05, 'Blues', 'OPERA CINEMA · 1956', { x: 1290, y: 600 })}`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
   fx6(p, 'murmur2.wav', k9 + 0.3, -26, 3);
@@ -239,6 +258,9 @@ export function wire() {
   const tvAt = b('sang into one', 'one live television') - 0.2;
   p.scene(k11, k12, `${card(p, `${mono('THE WORLD THAT WEEK · THURSDAY, 24 MAY 1956')}${H(p, 'Lugano, *Switzerland.*', b('in lugano') - 0.1, 60)}`, k11 + 0.05, { x: 110, y: 110, w: 900 })}
     ${sign(p, b('in lugano'), 'LUGANO', 'SWITZERLAND', { x: 110, y: 330, w: 380 })}
+    ${flag(p, 'switzerland', b('switzerland') - 0.1, { x: 540, y: 330, w: 120, rot: 4 })}
+    ${['netherlands', 'switzerland', 'belgium', 'germany', 'france', 'luxembourg', 'italy'].map((k, i) => flag(p, k, b('seven european') + i * 0.16, { x: 110 + i * 132, y: 800, w: 92, rot: (i % 2 ? 3 : -3), db: -22 })).join('')}
+    ${face(p, 'assia', b('lys assia', 'assia') - 0.1, { x: 700, y: 300, w: 250, name: 'Lys Assia', role: 'SWITZERLAND · 1957', flag: 'switzerland', rot: 3 })}
     <div style="position:absolute;left:1100px;top:150px;width:700px;height:620px">${tv56(p, k11, k12 + 0.6, { x: 0, y: 0, w: 680, liveAt: tvAt })}</div>
     ${p.chip('7 countries · 1 live broadcast · the first Eurovision Song Contest', b('seven european') , { kind: 'chip gold', x: 110, y: 960 })}
     ${card(p, `${mono('WINNER · THE HOST COUNTRY')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:46px;line-height:1.05">Lys Assia · <i>“Refrain”</i></div>`, b('lys assia', 'assia won', 'won with a song'), { x: 560, y: 660, w: 500, pad: '16px 26px' })}
@@ -276,7 +298,8 @@ export function palava() {
   // 3 — Saturday 6 March 1971, Black Star Square
   p.scene(k3, k4, `${square(p, k3, k4, { seed: 23 })}
     ${card(p, `<div class="elite" style="font-size:46px;line-height:1.2">${p.typed('SATURDAY, 6 MARCH 1971 · BLACK STAR SQUARE', k3 + 0.6, { cps: 20, cls: 'elite' })}</div>`, k3 + 0.3, { x: 110, y: 110, w: 1250 })}
-    ${p.chip('another government borrowed Nkrumah’s concrete', b('borrowed nkrumahs', 'another government'), { kind: 'chip red', x: 110, y: 900 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${p.chip('another government borrowed Nkrumah’s concrete', b('borrowed nkrumahs', 'another government'), { kind: 'chip red', x: 110, y: 900 })}
+    ${place(p, 'bss_wide', k3 + 1.2, k4 + 0.5, { x: 1160, y: 330, w: 650, caption: 'BLACK STAR SQUARE, ACCRA', rot: 2 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 4 — eight days; Soul to Soul; the Mosks; the Arts Council printed the programme
   const days = Array.from({ length: 8 }, (_, i) => { const id = p.id_('dy'), at = b('an eight-day', 'eight-day celebration') + i * 0.12; p.tl.push(`tl.fromTo("#${id}", {scale:0, opacity:0}, {scale:1, opacity:1, duration:${SP.snappy}, ease:"sp-snappy"}, ${r3(at)});`); fx(p, SFX1 + '/pop-1.wav', at, -26);
     return `<div id="${id}" style="width:96px;height:110px;background:${i === 0 ? 'var(--red)' : '#FCF5E8'};border:4px solid #1A1612;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0"><div class="mono" style="font-size:16px;color:${i === 0 ? '#FCF5E8' : 'var(--red)'}">DAY</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:50px;color:${i === 0 ? '#FCF5E8' : '#1A1612'}">${i + 1}</div></div>`; }).join('');
@@ -287,6 +310,8 @@ export function palava() {
       <div style="font-family:'Playfair Display',serif;font-size:32px;margin-top:22px;line-height:1.2">An all-night concert<br>Black Star Square<br>6 March 1971</div>
       <svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;right:30px;bottom:30px"><circle cx="100" cy="100" r="90" fill="#1A1612"/><circle cx="100" cy="100" r="30" fill="#F2D643"/></svg></div>
     ${p.chip('put together by the Mosks, an American family of producers', b('the mosks', 'american family'), { kind: 'chip gold', x: 110, y: 520 })}
+    ${face(p, 'busia', k4 + 0.25, { x: 1350, y: 140, w: 250, name: 'Kofi Abrefa Busia', role: 'PRIME MINISTER, 1969–72', flag: 'ghana', rot: 3, out: b('soul to soul') - 0.35 })}
+    ${flag(p, 'usa', b('american family', 'the mosks') + 0.1, { x: 110, y: 620, w: 140, rot: -4 })}
     ${p.stamp('PRINTED BY THE ARTS COUNCIL OF GHANA', b('printing the programme', 'arts council'), { x: 1100, y: 860, rot: -6, size: 26 })}`, { enter: 'wipeL' });
   // 5 — advertised for three; began about half past five; the night turned cold and windy
   p.scene(k5, k5b, `${card(p, `${mono('ADVERTISED · BEGAN')}<div style="position:relative;height:420px">${clockFace(p, { x: 80, y: 20, w: 400, start: [3, 0], moves: [[b('began at about', 'half past five'), 5, 30, 1.6]] })}</div>`, k5, { x: 640, y: 160, w: 640 })}
@@ -299,12 +324,19 @@ export function palava() {
   const surge = p.id_('sg'); p.tl.push(`tl.to("#${surge}", {y:-90, scale:1.08, duration:${SP.default}, ease:"sp-default", immediateRender:false}, ${r3(b('charging the stage', 'had fans charging'))});`); fx6(p, 'crowd.wav', b('had fans charging'), -12, 3);
   p.scene(k6, k7, `<div id="${surge}" class="wrap" style="transform-origin:50% 100%">${bandstand(p, k6, k7 + 0.6, { players: [['singer', 960, 470], ['guitar', 620, 400], ['bass', 1320, 400], ['drums', 1600, 360], ['keys', 340, 380]], bpm: 104, theme: 'soul71', seed: 25, crowdY: 960 })}</div>
     ${card(p, `${mono('WILSON PICKETT · BILLED IN GHANA AS')}${H(p, '“Soul Brother *Number Two”*', b('soul brother'), 52)}`, k6 + 0.05, { x: 110, y: 110, w: 840 })}
+    ${face(p, 'pickett', b('wilson pickett') + 0.2, { x: 140, y: 420, w: 250, name: 'Wilson Pickett', role: 'SOUL · USA', flag: 'usa', rot: -3, out: b('ike and tina') + 2.2 })}
+    ${face(p, 'iketina', b('ike and tina') + 0.4, { x: 1420, y: 470, w: 380, h: 300, pos: '50% 30%', name: 'Ike &amp; Tina Turner', role: 'SOUL · USA', flag: 'usa', rot: 2 })}
     ${card(p, `${mono('IKE AND TINA TURNER')}<div style="display:flex;align-items:center;gap:26px;margin-top:6px"><div style="position:relative;width:200px;height:200px">${clockFace(p, { x: 0, y: 0, w: 200, start: [11, 0], moves: [[b('after two in', 'woke up after'), 2, 0, 1.4]] })}</div><div style="font-family:'Playfair Display',serif;font-size:34px;line-height:1.2">a quiet crowd<br><b>wakes after two</b></div></div>`, b('ike and tina'), { x: 1100, y: 110, w: 700 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   // 7 — Ghana sent up Kwaa Mensah, Charlotte Dada and the Aliens
   p.scene(k7, k8, `${bandstand(p, k7, k8 + 0.6, { players: [['guitar', 700, 420], ['singer', 1000, 440], ['conga', 1300, 380, true], ['bass', 420, 400]], bpm: 112, theme: 'soul71', seed: 26 })}
+    ${flag(p, 'ghana', k7 + 0.2, { x: 780, y: 120, w: 150, rot: 3 })}
+    ${face(p, 'kwaamensah', b('kwaa mensah') - 0.05, { x: 1500, y: 110, w: 230, name: 'Kwaa Mensah', role: 'PALM-WINE GUITAR', flag: 'ghana', rot: 3 , card: false})}
+    ${face(p, 'dada', b('charlotte dada') - 0.05, { x: 1180, y: 150, w: 230, name: 'Charlotte Dada', role: 'SINGER', flag: 'ghana', rot: -2 , card: false})}
     ${card(p, `${mono('GHANA SENT UP')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:46px;line-height:1.15">${p.words(p.id_('gs'), 'Kwaa Mensah', b('kwaa mensah'), { stagger: 0.08 })}<br>${p.words(p.id_('gs'), 'Charlotte Dada', b('charlotte dada'), { stagger: 0.08 })}<br>${p.words(p.id_('gs'), 'the Aliens', b('and the aliens', 'the aliens'), { stagger: 0.08 })}</div>`, k7 + 0.05, { x: 110, y: 110, w: 620 })}`, { bg: 'none', enter: 'wipeU', drift: 0.02 });
   // 8 — the Voices of East Harlem close with gospel at a quarter to seven; about fourteen hours
   p.scene(k8, k9, `${bandstand(p, k8, k9 + 0.6, { players: [['choir', 560, 380], ['choir', 760, 400], ['choir', 960, 410], ['choir', 1160, 400], ['choir', 1360, 380]], bpm: 64, theme: 'dawn71', seed: 27 })}
+    ${flag(p, 'usa', k8 + 0.25, { x: 1000, y: 120, w: 140, rot: 4 })}
+    ${face(p, 'voices', b('east harlem', 'the voices') + 0.3, { x: 1260, y: 130, w: 520, h: 330, pos: '50% 40%', name: 'The Voices of East Harlem', role: 'GOSPEL · NEW YORK', rot: 2 , card: false})}
     ${card(p, `${mono('THE VOICES OF EAST HARLEM · GOSPEL')}<div style="display:flex;align-items:center;gap:26px;margin-top:6px"><div style="position:relative;width:220px;height:220px">${clockFace(p, { x: 0, y: 0, w: 220, start: [2, 0], moves: [[b('a quarter to seven', 'quarter to seven') - 0.2, 6, 45, 1.6]] })}</div><div style="position:relative;width:420px;height:150px">${pop(p, `${counter(p, b('about fourteen hours', 'fourteen hours'), 14, { size: 110, suffix: ' hours', sfx: 'tick.wav' })}<div class="mono" style="font-size:20px">AFTER THE START</div>`, b('about fourteen hours', 'fourteen hours') - 0.1, { x: 0, y: 0, snd: null, preset: 'snappy' })}</div></div>`, k8 + 0.05, { x: 110, y: 110, w: 860 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   // 9 — "Ghana's answer to Woodstock" (break: soul)
   p.scene(k9, k10, `${bandstand(p, k9, k10 + 0.6, { players: [['singer', 960, 480], ['sax', 640, 400], ['guitar', 1280, 400], ['drums', 1580, 360], ['keys', 340, 380]], bpm: 104, theme: 'soul71', seed: 28, crowdY: 940 })}
@@ -325,11 +357,13 @@ export function palava() {
   p.scene(k12, k13, `${bandstand(p, k12, k13 + 0.6, { players: [['dj', 700, 400], ['singer', 1100, 440], ['dancer', 1420, 400]], bpm: 92, theme: 'hiplife', seed: 30 })}
     ${card(p, `${mono('THE NINETIES · HIPLIFE')}${H(p, 'Reggie Rockstone *and his peers.*', b('reggie rockstone') - 0.1, 50)}`, k12 + 0.05, { x: 110, y: 110, w: 900 })}
     ${p.chip('no ministry behind them', b('no ministry'), { kind: 'chip red', x: 110, y: 380 })}
+    ${face(p, 'rockstone', b('reggie rockstone') + 0.1, { x: 1040, y: 150, w: 300, name: 'Reggie Rockstone', role: 'HIPLIFE · ACCRA', flag: 'ghana', rot: -3 , card: false})}
     ${pop(p, cassette(320, 'hiplife ’97'), b('rose in the nineties', 'the nineties'), { x: 1460, y: 130, rot: 6, snd: SFX6 + '/cassette.wav' })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   // 13 — Azonto 2011: school compounds, phones, YouTube (break: azonto)
   const phoneScreen = (t0, t1) => `<div style="position:relative;width:360px;height:700px;border-radius:50px;background:#111;border:8px solid #2A2A2E;overflow:hidden"><div style="position:absolute;inset:14px;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,#3A0E5A,#0E1A3A)">${svgF(`<g transform="translate(166 560) scale(1.1)"><g id="${p.id_('az')}">${musician('dancer', '#0A0A0A')}</g></g>`).replace('width="1920" height="1080" viewBox="0 0 1920 1080"', 'width="332" height="672" viewBox="0 0 332 672"')}<div style="position:absolute;left:20px;right:20px;bottom:30px;height:8px;background:rgba(255,255,255,.3)"><i style="display:block;width:40%;height:100%;background:#FF3B3B"></i></div></div></div>`;
   p.scene(k13, k14, `${bandstand(p, k13, k14 + 0.6, { players: [['dancer', 520, 420], ['dancerF', 760, 400, true], ['dancer', 1000, 420], ['dancerF', 1240, 400]], bpm: 124, theme: 'neon', seed: 31 })}
     ${card(p, `${mono('2011 · ACCRA')}${H(p, 'Azonto spreads *by itself.*', k13 + 0.1, 54)}`, k13 + 0.05, { x: 110, y: 110, w: 760 })}
+    ${flag(p, 'ghana', k13 + 0.3, { x: 900, y: 120, w: 140, rot: 4 })}
     ${p.chip('school compounds · phones · YouTube', b('through school compounds', 'school compounds'), { kind: 'chip gold', x: 110, y: 330 })}
     ${pop(p, phoneScreen(), b('phones and youtube', 'phones and'), { x: 1440, y: 200, rot: 4, snd: SFX6 + '/phone-tap.wav' })}
     ${playing(p, ba + 0.05, 'Azonto', 'ACCRA · 2011', { x: 110, y: 880 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
@@ -341,11 +375,19 @@ export function palava() {
   const disc = (lbl, col) => `<svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="62" fill="#1A1612"/><circle cx="65" cy="65" r="40" fill="none" stroke="#333" stroke-width="2"/><circle cx="65" cy="65" r="24" fill="${col}"/><text x="65" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="700" fill="#FCF5E8">${lbl}</text></svg>`;
   const mic = `<svg width="120" height="140" viewBox="0 0 120 140"><rect x="38" y="6" width="44" height="74" rx="22" fill="#1A1612"/><path d="M24 54 Q 24 100 60 100 Q 96 100 96 54" fill="none" stroke="#1A1612" stroke-width="8"/><path d="M60 100 L60 132 M36 132 L84 132" stroke="#1A1612" stroke-width="8"/></svg>`;
   p.scene(k15, k16, `${cas('GHANA’S CASE', [[disc('HIGHLIFE', '#A4241B'), 'Highlife is <b>the root</b>', b('highlife is the root')], [fig('dancer', 110), 'Azonto was <b>born in Accra</b>', b('azonto was born')], [mic, 'London DJ <b>Abrantee</b>, of Ghanaian heritage, credited with the name (2011)', b('the london dj', 'london dj most')]], k15 + 0.05, 110, '#2E7D32')}
-    ${meters(p, k15, k16 + 0.6, { x: 1080, y: 300, w: 700, h: 600, n: 18, bpm: 104, seed: 12, col: '#2E7D32' })}`, { enter: 'wipeL' });
+    ${meters(p, k15, k16 + 0.6, { x: 1080, y: 300, w: 700, h: 600, n: 18, bpm: 104, seed: 12, col: '#2E7D32' })}
+    ${flag(p, 'ghana', k15 + 0.3, { x: 990, y: 110, w: 150, rot: 4 })}
+    ${clip(p, 'accra', b('azonto was born') - 0.1, b('the london dj', 'london dj most') - 0.2, { x: 1080, y: 290, w: 720, rot: 2, caption: 'ACCRA · TODAY' })}
+    ${face(p, 'abrantee', b('the london dj', 'london dj most') + 0.1, { x: 1300, y: 320, w: 300, name: 'DJ Abrantee', role: 'LONDON DJ · GHANAIAN HERITAGE', flag: 'uk', rot: 3 , card: false})}`, { enter: 'wipeL' });
   // 16 — Nigeria's case
   const stadium = svgF(`<path d="M1000 900 Q 1440 640 1880 900 Z" fill="#1A1612"/>${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${1060 + i * 150} ${560 - Math.sin(i / 5 * Math.PI) * 120})"><rect x="-4" y="0" width="8" height="${300 + Math.sin(i / 5 * Math.PI) * 120}" fill="#1A1612"/><rect x="-40" y="-30" width="80" height="34" fill="#FCF5E8" stroke="#1A1612" stroke-width="4"/></g>`).join('')}`);
   p.scene(k16, k17, `${cas('NIGERIA’S CASE', [[fig('singer', 110), 'Wizkid, Davido, Burna Boy: <b>the carrying</b>', b('nigerian stars', 'wizkid')], [disc('#1', '#2E7D32'), 'the world’s <b>charts and stadiums</b>', b('charts and stadiums', 'the worlds charts')], [mic, 'Rapper <b>Ice Prince</b>: the name came <b>from his team</b>', b('ice prince')]], k16 + 0.05, 110, '#2E7D32')}
     ${pop(p, stadium, b('charts and stadiums', 'stadiums'), { x: 0, y: 0, snd: null, preset: 'default' })}
+    ${flag(p, 'nigeria', k16 + 0.3, { x: 990, y: 110, w: 150, rot: 4 })}
+    ${face(p, 'wizkid', b('wizkid') - 0.05, { x: 1080, y: 300, w: 220, name: 'Wizkid', flag: 'nigeria', rot: -3, out: b('ice prince') - 0.3 })}
+    ${face(p, 'davido', b('davido') - 0.05, { x: 1340, y: 290, w: 220, name: 'Davido', flag: 'nigeria', rot: 2, out: b('ice prince') - 0.25 })}
+    ${face(p, 'burna', b('burna boy', 'burna') - 0.05, { x: 1600, y: 310, w: 220, name: 'Burna Boy', flag: 'nigeria', rot: -2, out: b('ice prince') - 0.2 })}
+    ${face(p, 'iceprince', b('ice prince') + 0.15, { x: 1340, y: 300, w: 260, name: 'Ice Prince', role: 'RAPPER', flag: 'nigeria', rot: 2 })}
     ${p.chip('…and Abrantee simply used it on air', b('and that abrantee', 'simply used it'), { kind: 'chip gold', x: 1060, y: 960 })}`, { enter: 'push' });
   fx6(p, 'crowd.wav', b('charts and stadiums', 'stadiums'), -20, 3);
   // 17 — no verdict
@@ -372,13 +414,14 @@ export function thennow() {
   // 2 — UNESCO inscribes highlife (10 Dec 2025)
   p.scene(k2, k3, `${card(p, `${mono('10 DECEMBER 2025 · UNESCO')}${rise(p, `<div style="font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--red);margin-top:18px">Highlife music and dance · Ghana</div>`, b('highlife music and') - 0.1)}${rise(p, `<div style="border-top:3px solid #1A1612;margin-top:20px;padding-top:14px;font-family:'Playfair Display',serif;font-size:34px">Inscribed on the list of the</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:62px;line-height:1.05">Intangible Cultural Heritage of Humanity</div>`, b('intangible cultural') - 0.2)}`, k2 + 0.1, { x: 110, y: 150, w: 1080, pad: '40px 50px' })}
     ${turntable(p, k2, k3 + 0.6, { x: 1260, y: 260, w: 560, label: ['Highlife', 'GHANA'], armAt: k2 + 0.5 })}
-    ${p.stamp('INSCRIBED', b('unesco inscribed', 'inscribed') + 0.1, { x: 820, y: 640, rot: -8, size: 48 })}`, { enter: 'wipeU' });
+    ${p.stamp('INSCRIBED', b('unesco inscribed', 'inscribed') + 0.1, { x: 820, y: 640, rot: -8, size: 48 })}
+    ${flag(p, 'ghana', b('highlife music and') + 0.2, { x: 1280, y: 110, w: 150, rot: -4 })}`, { enter: 'wipeU' });
   fx6(p, 'stamp-ink.wav', b('inscribed') + 0.2, -14);
   // 3 — the revised Cultural Policy at the National Theatre (8 June 2026)
   p.scene(k3, k3b, `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#9CC4DC,#E9E0C8 70%)"></div>
-    ${pop(p, theatre(), k3 + 0.2, { x: 520, y: 520, snd: S5 + 'thump.wav', preset: 'default' })}
+    ${place(p, 'ntheatre2', k3 + 0.2, k3b + 0.5, { x: 300, y: 430, w: 980, h: 520, caption: 'THE NATIONAL THEATRE, ACCRA', rot: -1.5 }) || pop(p, theatre(), k3 + 0.2, { x: 520, y: 520, snd: S5 + 'thump.wav', preset: 'default' })}
     ${card(p, `${mono('8 JUNE 2026 · THE NATIONAL THEATRE, ACCRA')}${H(p, 'A revised national *Cultural Policy.*', b('launched a revised', 'revised national') - 0.1, 50)}`, k3 + 0.1, { x: 110, y: 110, w: 1000 })}
-    ${nameCard(p, b('vice president'), { x: 1180, y: 110, role: 'VICE PRESIDENT', name: 'Jane Naana Opoku-Agyemang' })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${face(p, 'opoku', b('vice president') - 0.05, { x: 1420, y: 120, w: 340, name: 'Jane Naana Opoku-Agyemang', role: 'VICE PRESIDENT OF GHANA', flag: 'ghana', rot: 2 }) || nameCard(p, b('vice president'), { x: 1180, y: 110, role: 'VICE PRESIDENT', name: 'Jane Naana Opoku-Agyemang' })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 4 — less as heritage, more as infrastructure: the balance tips
   const beam = p.id_('bm'); p.tl.push(`tl.fromTo("#${beam}", {rotation:0}, {rotation:10, duration:${SP.heavy}, ease:"sp-heavy"}, ${r3(b('more as infrastructure', 'infrastructure'))});`); p.ev(b('infrastructure')); fx(p, S5 + 'kachunk.wav', b('infrastructure') + 0.2, -14);
   const pan = (lbl, pic, x) => `<div style="position:absolute;left:${x}px;top:30px;width:340px;text-align:center"><div style="height:200px;display:flex;align-items:flex-end;justify-content:center">${pic}</div><div style="height:16px;background:#1A1612;border-radius:8px"></div>${mono(lbl, { size: 22, color: 'var(--ink)' })}</div>`;
@@ -392,6 +435,7 @@ export function thennow() {
   const bc = coastMap(p, { bbox: [-14, 2, 12, 46], countries: ['Spain', 'Portugal', 'France', 'Morocco', 'Algeria', 'Mali', 'Mauritania', 'Niger', 'Ghana', "Côte d'Ivoire", 'Burkina Faso', 'Togo', 'Benin', 'Nigeria', 'Italy', 'Libya', 'Tunisia'], hi: ['Ghana', 'Spain'],
     pins: [{ place: 'Accra', at: k4 + 0.3 }, { place: 'Barcelona', ll: [2.17, 41.39], label: 'BARCELONA · 2 AUG 2026', at: b('in barcelona') }], routes: [{ pts: ['Accra', [2.17, 41.39]], at: b('in barcelona') + 0.1, dur: 1.4 }] });
   p.scene(k4, k5, `${bc.html}
+    ${flag(p, 'ghana', k4 + 0.4, { x: 1180, y: 420, w: 140, rot: -4 })}${flag(p, 'spain', b('in barcelona') + 0.2, { x: 1380, y: 420, w: 140, rot: 3 })}
     ${card(p, `${mono('A CAMPAIGN')}${H(p, 'Highlife *to the World.*', b('highlife to the world') - 0.1, 60)}`, b('a campaign called') - 0.1, { x: 1060, y: 600, w: 760 })}
     ${pop(p, `<div style="width:220px;height:220px;border-radius:50%;background:var(--red);border:6px solid #1A1612;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FCF5E8;box-shadow:10px 12px 0 #1A1612"><div class="mono" style="font-size:20px;letter-spacing:.2em">GHANA</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:90px;line-height:1">@70</div></div>`, b('ghana at seventy', 'at seventy'), { x: 1580, y: 180, snd: SFX1 + '/bell.wav', db: -18 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   // 6 — Adinkra symbols and indigenous crafts built into the anniversary's brand
@@ -407,6 +451,7 @@ export function thennow() {
   // 7 — look east: Seoul, 1994 — one film earned about as much as 1.5 million cars
   const reel = `<svg viewBox="0 0 220 220" width="220"><circle cx="110" cy="110" r="104" fill="#3A3A40" stroke="#1A1612" stroke-width="6"/>${[0, 60, 120, 180, 240, 300].map((d) => `<circle cx="110" cy="46" r="22" fill="#C9CCD1" transform="rotate(${d} 110 110)"/>`).join('')}<circle cx="110" cy="110" r="18" fill="#C9CCD1"/></svg>`;
   p.scene(k6, k7, `${card(p, `${mono('SEOUL · 1994 · A REPORT TO THE PRESIDENT')}${H(p, 'Look east for *the other model.*', k6 + 0.1, 50)}`, k6 + 0.05, { x: 110, y: 110, w: 900 })}
+    ${flag(p, 'korea', k6 + 0.3, { x: 1040, y: 120, w: 150, rot: 4 })}
     ${card(p, `${mono('ONE FILM')}<div style="display:flex;justify-content:center;margin:20px 0">${reel}</div><div style="font-family:'Playfair Display',serif;font-style:italic;font-size:36px;text-align:center">Jurassic Park</div>`, b('one film'), { x: 110, y: 420, w: 420 })}
     ${pop(p, `<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:90px">≈</div>`, b('exporting one and', 'one and a half') - 0.3, { x: 580, y: 590, snd: null, preset: 'snappy' })}
     ${pop(p, `<div style="width:400px;padding:26px 28px;background:#FCF5E8;border:5px solid #1A1612;box-shadow:10px 12px 0 #1A1612"><div class="mono" style="font-size:18px;letter-spacing:.18em;color:var(--red)">CONFIDENTIAL · 1994</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:34px;line-height:1.1;margin:10px 0 14px">Report to the President</div>${[1, 0.8, 0.92, 0.6].map((f) => `<div style="height:10px;width:${f * 100}%;background:#CFC6B2;margin:9px 0"></div>`).join('')}</div>`, b('a report to', 'report to south') - 0.1, { x: 1380, y: 690, rot: -4, snd: SFX1 + '/paper-slap.wav', preset: 'default' })}
@@ -419,7 +464,8 @@ export function thennow() {
     <svg id="${wave}" style="position:absolute;left:0;top:620px" width="1920" height="460" viewBox="0 0 1920 460"><path d="M0 120 Q 240 0 480 120 T 960 120 T 1440 120 T 1920 120 L1920 460 L0 460 Z" fill="#2350A0"/><path d="M0 200 Q 240 90 480 200 T 960 200 T 1440 200 T 1920 200 L1920 460 L0 460 Z" fill="#3A6AC0"/></svg>
     ${card(p, H(p, 'The wave the world calls *Hallyu.*', b('the wave the world') + 0.1, 54), b('the wave the world'), { x: 110, y: 110, w: 820 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   p.scene(bh, k8, `${bandstand(p, bh, k8 + 0.6, { players: [['dancerF', 560, 400], ['dancer', 760, 420], ['singer', 960, 440], ['dancer', 1160, 420, true], ['dancerF', 1360, 400, true]], bpm: 126, theme: 'kpop', seed: 32 })}
-    ${playing(p, bh + 0.05, 'K-pop', 'SEOUL · NOW', { x: 110, y: 880 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
+    ${playing(p, bh + 0.05, 'K-pop', 'SEOUL · NOW', { x: 110, y: 880 })}
+    ${clip(p, 'seoul', bh + 0.5, k8 - 0.1, { x: 1290, y: 120, w: 520, rot: 2, caption: 'SEOUL · TODAY' })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
   // 9 — what kind of stage this time? (a stage drawn as a blueprint)
   const bp = p.id_('bp'); p.tl.push(`tl.fromTo("#${bp}", {strokeDashoffset:1000}, {strokeDashoffset:0, duration:3.2, ease:"power1.inOut"}, ${r3(k8 + 0.3)});`); fx(p, S5 + 'pencil.wav', k8 + 0.3, -18, 3);
   p.scene(k8, k9, `<div style="position:absolute;inset:0;background:#1F4A7A"></div><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 2px, transparent 2px),linear-gradient(90deg, rgba(255,255,255,.08) 2px, transparent 2px);background-size:60px 60px"></div>
@@ -437,6 +483,9 @@ export function thennow() {
   p.scene(k9b, ba, `${tm.html}${traveller(p, trumpetIcon(110), [[ax, ay - 40], [(ax + lx) / 2, Math.min(ay, ly) - 140], [lx, ly - 40]], b('mensahs tempos toured') + 0.2, b('mensahs tempos toured') + 1.7, { w: 110 })}
     ${card(p, `${mono('FOLLOW ONE TRUMPET LINE')}${H(p, 'From the Tempos *to a name.*', k9b + 0.1, 50)}`, k9b + 0.05, { x: 110, y: 110, w: 760 })}
     ${pop(p, `<div style="display:flex;align-items:center;gap:14px;background:#FCF5E8;border:4px solid #1A1612;padding:10px 18px;box-shadow:8px 10px 0 #1A1612">${fig('sax', 90)}<div style="font-family:'Playfair Display',serif;font-size:32px">a Ghanaian<br>on saxophone</div></div>`, b('with a ghanaian', 'on saxophone'), { x: 1320, y: 140 })}
+    ${face(p, 'olaiya', b('victor olaiya') + 0.1, { x: 110, y: 430, w: 240, name: 'Victor Olaiya', role: 'BANDLEADER · LAGOS', flag: 'nigeria', rot: -3, out: b('a young fela') - 0.3 , card: false})}
+    ${face(p, 'fela', b('a young fela') + 0.1, { x: 110, y: 430, w: 250, name: 'Fela Kuti', role: 'LAGOS', flag: 'nigeria', rot: 3, out: b('afrobeat') - 0.4 })}
+    ${face(p, 'jamesbrown', b('james browns', 'would not be filed', 'not be filed') - 0.1, { x: 1500, y: 430, w: 240, name: 'James Brown', role: 'SOUL · USA', flag: 'usa', rot: -3, out: b('afrobeat') - 0.35 })}
     ${p.chip('not to be filed under James Brown’s soul', b('would not be filed', 'not be filed'), { kind: 'chip light', x: 110, y: 330 })}
     <div id="${word}" style="position:absolute;left:300px;top:760px;opacity:0;font-family:'Playfair Display',serif;font-weight:900;font-size:150px;color:var(--red);letter-spacing:.02em;line-height:1;background:#FCF5E8;border:6px solid #1A1612;padding:6px 30px;box-shadow:14px 16px 0 #1A1612">AFROBEAT</div>`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
   p.scene(ba, k10, `${bandstand(p, ba, k10 + 0.6, { players: [['sax', 400, 400], ['keys', 680, 400], ['singer', 960, 450], ['guitar', 1240, 410], ['conga', 1540, 380, true]], bpm: 112, theme: 'afro70', seed: 33 })}
@@ -446,6 +495,8 @@ export function thennow() {
     pins: [{ place: 'Accra', at: k10 + 0.2 }, { place: 'London', ll: [-0.12, 51.5], label: 'LONDON · APRIL 2011', at: b('a london dj') }], routes: [{ pts: ['Accra', [-0.12, 51.5]], at: b('a london dj') - 0.6, dur: 1.4 }] });
   const sDrop = p.id_('sd'); p.tl.push(`tl.fromTo("#${sDrop}", {y:-700, rotation:-30}, {y:0, rotation:0, duration:${SP.playful}, ease:"sp-playful"}, ${r3(b('added an s') + 0.3)});`); p.ev(b('added an s')); fx(p, S5 + 'thump.wav', b('added an s') + 0.55, -6); fx(p, SFX1 + '/pop-3.wav', b('added an s') + 0.6, -12);
   p.scene(k10, bs, `${lm.html}
+    ${flag(p, 'uk', b('a london dj') + 0.1, { x: 120, y: 760, w: 160, rot: -4 })}${flag(p, 'ghana', b('ghanaian heritage', 'of ghanaian') + 0.1, { x: 340, y: 760, w: 160, rot: 3 })}
+    ${face(p, 'abrantee', b('a london dj') + 0.3, { x: 1480, y: 120, w: 280, name: 'DJ Abrantee', role: 'LONDON · 2011', flag: 'uk', rot: 3 })}
     ${card(p, `${mono('A LONDON DJ OF GHANAIAN HERITAGE · A NEW RADIO SHOW')}<div style="display:flex;align-items:baseline;font-family:'Playfair Display',serif;font-weight:900;font-size:130px;line-height:1.1;margin-top:8px"><span>AFROBEAT</span><span id="${sDrop}" style="display:inline-block;color:var(--red)">S</span></div>`, b('by most accounts', 'then in april') + 0.2, { x: 860, y: 640, w: 940 })}`, { bg: 'none', enter: 'push', drift: 0.02 });
   p.scene(bs, k11, `${bandstand(p, bs, k11 + 0.6, { players: [['dj', 960, 400], ['singer', 640, 440], ['dancerF', 1280, 400, true], ['dancer', 1500, 420]], bpm: 104, theme: 'neon', seed: 34 })}
     ${playing(p, bs + 0.05, 'Afrobeats', 'LONDON · LAGOS · ACCRA · NOW', { x: 110, y: 880 })}`, { bg: 'none', enter: 'cut', drift: 0.03 });
@@ -576,10 +627,28 @@ export function dispatch() {
     ${p.chip('priced at about 50 MB', b('priced at'), { kind: 'chip red', x: 110, y: 640 })}`, { bg: 'none', enter: 'cut', drift: 0 });
   nestBed(p, 0, k2 + 0.4, -23);
   p.scene(k2, k3, `${card(p, `${mono('FILED AND SIGNED AT')}<div class="elite" style="font-size:54px;line-height:1.25;margin-top:10px">${p.typed('The Nest', k2 + 0.3, { cps: 16, cls: 'elite' })}<br>${p.typed('266 Sandpiper Loop', b('266'), { cps: 18, cls: 'elite' })}<br>${p.typed('Onipa Enclave', b('onipa enclave', 'onipa'), { cps: 18, cls: 'elite' })}</div><div class="hand" style="font-size:64px;color:#2350A0;margin-top:14px">— Kofi</div>`, k2, { x: 460, y: 160, w: 1000, pad: '40px 50px' })}`, { enter: 'wipeU' });
-  const gm = coastMap(p, { bbox: [-4.6, 4.3, 2.6, 11.4], countries: ['Ghana', 'Togo', "Côte d'Ivoire", 'Burkina Faso'], pins: [
-    { place: 'Accra', at: b('to accra') }, { place: 'Kumasi', at: b('to kumasi') }, { place: 'Bunkpurugu', at: b('to bunkpurugu'), left: true, dy: 60 }, { place: 'Half Assini', at: b('to half assini'), dy: -40 }] });
+  // DISPATCH ENDING 2 — the map close, with colour: Ghana in gold, a coloured route out of Accra to each town as it is
+  // named (red, gold, green, the flag's colours), a Ghana flag on the Accra pin, a kente band, then paper planes leave
+  // Accra for the world and the DISPATCHED card lands under the flag's stripes and a globe.
+  const tA = b('to accra'), tK = b('to kumasi'), tB = b('to bunkpurugu'), tH = b('to half assini'), tW = b('and to the world', 'to the world');
+  const gm = coastMap(p, { bbox: [-4.6, 4.3, 2.6, 11.4], countries: ['Ghana', 'Togo', "Côte d'Ivoire", 'Burkina Faso'], hiFill: '#F3D58A', sea: '#BFD6DA', pins: [
+    { place: 'Accra', at: tA, color: '#1A1612' }, { place: 'Kumasi', at: tK, color: '#C8962F' }, { place: 'Bunkpurugu', at: tB, left: true, dy: 60, color: '#2E7D32' }, { place: 'Half Assini', at: tH, dy: -40, color: '#A4241B' }],
+    routes: [{ pts: ['Accra', 'Kumasi'], at: tK - 0.35, dur: 0.6, color: '#C8962F', w: 9 }, { pts: ['Accra', 'Bunkpurugu'], at: tB - 0.4, dur: 0.7, color: '#2E7D32', w: 9 }, { pts: ['Accra', 'Half Assini'], at: tH - 0.4, dur: 0.6, color: '#A4241B', w: 9 }] });
+  const [gax, gay] = gm.P(PLACES6.Accra), ax2 = gax - 410;
+  const plane = (col) => `<svg viewBox="0 0 120 80" width="120"><path d="M4 40 L116 6 L72 76 L56 50 Z" fill="${col}" stroke="#1A1612" stroke-width="4" stroke-linejoin="round"/><path d="M56 50 L116 6" stroke="#1A1612" stroke-width="3"/></svg>`;
+  const planes = [['#A4241B', -80, 0], ['#C8962F', 60, 0.18], ['#2E7D32', 200, 0.36]].map(([col, dy, d]) => { const t0 = tW - 0.2 + d; p.sound('whoosh-2.mp3', t0, -20);
+    return traveller(p, plane(col), [[ax2, gay - 20], [ax2 + 420, 260 + dy * 0.4], [1240, 60 + dy * 0.3], [2150, -140 + dy * 0.3]], t0, t0 + 1.6, { w: 120 }); }).join('');
+  const globe = p.id_('gl'); p.grow(globe, tW - 0.1, { rot: -4, from: 0.5, preset: 'heavy' }); fx(p, SFX1 + '/bell.wav', tW + 0.1, -16);
+  const kband = p.id_('kb'); p.tl.push(`tl.fromTo("#${kband}", {scaleX:0}, {scaleX:1, duration:${SP.heavy}, ease:"sp-heavy"}, ${r3(k3 + 0.2)});`); p.ev(k3 + 0.2); p.sound('whoosh-2.mp3', k3 + 0.2, -22);
   p.scene(k3, k4, `<div style="position:absolute;left:0;top:0;width:1100px;height:1080px;overflow:hidden">${gm.html.replace('width="1920" height="1080" viewBox="0 0 1920 1080"', 'width="1100" height="1080" viewBox="410 0 1100 1080"')}</div>
-    ${card(p, `${mono('DISPATCHED')}${H(p, '…and *to the world.*', b('and to the world', 'to the world'), 70)}`, b('and to the world', 'to the world') - 0.3, { x: 1140, y: 380, w: 680 })}`, { enter: 'push' });
+    <div id="${kband}" class="kente top" style="position:absolute;left:0;top:1036px;width:1100px;height:44px;transform-origin:0 50%"></div>
+    ${flag(p, 'ghana', tA + 0.15, { x: Math.round(ax2 + 30), y: Math.round(gay - 190), w: 110, rot: -5 })}
+    <div id="${globe}" style="position:absolute;left:1290px;top:90px;width:400px;height:400px"><svg viewBox="-110 -110 220 220" width="400"><circle r="100" fill="#BFD6DA" stroke="#1A1612" stroke-width="6"/>
+      ${[-60, -20, 20, 60].map((y) => `<path d="M${-Math.sqrt(10000 - y * y)} ${y} L ${Math.sqrt(10000 - y * y)} ${y}" stroke="#1A1612" stroke-width="2" opacity=".35"/>`).join('')}<ellipse rx="45" ry="100" fill="none" stroke="#1A1612" stroke-width="2" opacity=".35"/><ellipse rx="80" ry="100" fill="none" stroke="#1A1612" stroke-width="2" opacity=".35"/><path d="M0 -100 L0 100" stroke="#1A1612" stroke-width="2" opacity=".35"/>
+      <circle cx="-6" cy="22" r="7" fill="#A4241B" stroke="#1A1612" stroke-width="2"/></svg></div>
+    ${card(p, `<div style="display:flex;height:22px;margin:-6px 0 14px"><i style="flex:1;background:#A4241B"></i><i style="flex:1;background:#E8B92E;position:relative"><b style="position:absolute;left:50%;top:-4px;transform:translateX(-50%);color:#1A1612;font-size:24px;line-height:1">★</b></i><i style="flex:1;background:#2E7D32"></i></div>${mono('DISPATCHED')}${H(p, '…and *to the world.*', tW, 70)}`, tW - 0.3, { x: 1140, y: 420, w: 680 })}
+    ${[['ACCRA', tA, '#1A1612'], ['KUMASI', tK, '#C8962F'], ['BUNKPURUGU', tB, '#2E7D32'], ['HALF ASSINI', tH, '#A4241B']].map(([t, at, col], i) => pop(p, `<div style="padding:12px 22px;background:#FCF5E8;border:5px solid ${col};box-shadow:7px 8px 0 #1A1612;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.12em;color:${col}">✓ ${t}</div>`, at + 0.1, { x: 1180 + (i % 2) * 330, y: 720 + Math.floor(i / 2) * 120, rot: i % 2 ? 2 : -2, snd: SFX6 + '/stamp-ink.wav', db: -17, preset: 'snappy' })).join('')}
+    ${planes}`, { enter: 'push' });
   // the Nest, night: the tone arm returns, the lamp goes off, a monitor wakes
   p.css.push(BANNER_CSS);
   const o0 = r3(PARTS.outro.T0 - s.T0);
