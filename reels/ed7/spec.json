@@ -1,0 +1,28 @@
+{
+ "transcript": "/home/user/gcp/ed7/work/transcript.json",
+ "vo": "/home/user/gcp/ed7/src/vo_final.wav",
+ "subs": "/home/user/gcp/ed7/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cut": "silence",
+ "items": [
+  {"id": "hook", "vo": ["how did a shopping", "of our country?"], "near": 73, "gap": 0.45},
+  {"beat": "brand", "id": "brand", "dur": 4.6},
+  {"id": "order", "vo": ["every foreigner living in", "or face arrest."], "near": 119},
+  {"id": "half", "vo": ["Of the estimated two", "Ibadan and Kano."], "near": 155},
+  {"id": "name", "vo": ["They packed whatever", "took a new name."], "near": 169, "gap": 1.3},
+  {"id": "pidgin", "vo": ["The thing be say", "then dem close am."], "near": 192},
+  {"id": "wait", "vo": ["Ghana's own borders", "Lomé followed."], "near": 196},
+  {"id": "tookin", "vo": ["And yet the country", "their lives at home."], "near": 222, "gap": 0.6},
+  {"id": "turn", "vo": ["Now turn the calendar", "the map around."], "near": 230},
+  {"id": "order69", "vo": ["Every foreigner in Ghana", "get one or leave."], "near": 247},
+  {"id": "moon", "vo": ["The same week two", "its own streets."], "near": 320, "gap": 0.5},
+  {"id": "revenge", "vo": ["was 1983 revenge", "for 1969?"], "near": 334},
+  {"id": "pattern", "vo": ["The pattern is older", "a grudge would."], "near": 374, "gap": 0.5},
+  {"id": "then", "vo": ["Then, Ghanaians left", "a borrowed bag."], "near": 440},
+  {"id": "now", "vo": ["Now, Ghanaians leave", "thinking about it:"], "near": 446, "gap": 0.5},
+  {"id": "names", "vo": ["And the bag itself", "named it after us."], "near": 560, "gap": 0.6},
+  {"beat": "endcard", "id": "endcard", "dur": 4.4}
+ ]
+}
