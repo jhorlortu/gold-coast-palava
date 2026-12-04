@@ -1,0 +1,2 @@
+# Edition 8 vocabulary for Whisper (read by scripts/transcribe_chunks.py)
+PROMPT = initial_prompt="Gold Coast Palava. Kofi, the Editor. The Nest, Onipa Enclave, Sandpiper Loop. Chale, how the thing dey go? This gbeker tee. The thing pain me oo. Akosombo, Volta, Kitson, Nkrumah, VALCO, Kaiser, Impregilo, Tema, St Barbara's, Mepe, Battor, Kpong, GRIDCo, Tamale, Kariba, Zambezi, Tonga, Kete Krachi, Notre-Dame, Indira Gandhi, Homi Bhabha, Mont Blanc, Hanoi, Beijing, Côte d'Ivoire, Baaba, Aba, Kwame, Amo, Bunkpurugu, Half Assini."

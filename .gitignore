@@ -99,3 +99,4 @@ ed6/media/real/**/*.webm
 ed7/src/vo_raw_dfn.wav
 ed7/work/rms_db.npy
 ed7/work/*.log
+**/raw16k.raw
