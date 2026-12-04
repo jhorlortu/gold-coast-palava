@@ -3,7 +3,7 @@
 // New in Ed6 (client): you HEAR the music the voice names. Every style mentioned gets a synthesized original in that
 // style (work/scripts/make_music6.py, mixed by build_audio.py from timeline.json "music"), and on screen a stage of
 // silhouettes playing it, a record spinning, meters on the beat. Suspense SFX (drone, pulse, hush) under the dark turns.
-// Script rule: no photographs of Armstrong, Nkrumah, Fela or any public figure: silhouettes, backs and hands.
+// Script rule (v1–v2) was silhouettes only; client revision (v3) asks for real, verified, free-licence photos of every prominent name (real6.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { Part, cuer, SP } from '/home/user/gcp/build/lib.mjs';
@@ -213,7 +213,7 @@ const COLOPHON = [
     'European Broadcasting Union (24 May 2026). Denis Sanders (dir.), Soul to Soul (1971); AFI Catalog. Quartz Africa. Music In Africa; GhanaWeb, E.T. Mensah biography (John Collins). BBC / MyJoyOnline and Global Voices on Victor Olaiya (2020). MyJoyOnline / ModernGhana, Prof. John Collins on Fela naming Afrobeat in Accra. The Guardian via Graphic Online, “The rise of Afrobeats”.',
     'UNESCO ICH Decision 20.COM 7.B.21; GNA (10 and 12 Dec 2025). MyJoyOnline, revised national Cultural Policy (8 June 2026); Highlife to the World, Barcelona (2 Aug 2026). GNA, “Arts, indigenous symbols key to Ghana@70 branding” (15 July 2026). The Hollywood Reporter, “How Korea took over the world”.']],
   ['THE MASTHEAD', ['<span class="dl"><b>Editor</b><i></i><b>Kofi</b></span>', '<span class="dl"><b>The Restless</b><i></i><b>Aba</b></span>', '<span class="dl"><b>The Ascendant</b><i></i><b>Baaba</b></span>', '<span class="dl"><b>The Combative</b><i></i><b>Kwame</b></span>', '<span class="dl"><b>The Discerning</b><i></i><b>Amo</b></span>', 'No desks assigned. Every story belongs to everyone at The Nest.']],
-  ['PRODUCTION', ['Written, Edited and Narrated by Joshua Horlortu', 'Theme Music by Gonje Group, Legon', 'Music examples in this edition are originals made for it, in the styles named.']],
+  ['PRODUCTION', ['Written, Edited and Narrated by Joshua Horlortu', 'Theme Music by Gonje Group, Legon', 'Music examples in this edition are originals made for it, in the styles named.', 'Photographs and film: Wikimedia Commons contributors, under free licences. Full credits in the description.']],
   ['FINE PRINT', ['The Nest newsroom is a fictional device.', 'Set in Playfair Display, Libre Baskerville and Special Elite.', 'Printed at The Nest, 266 Sandpiper Loop, Onipa Enclave. © 2026 Gold Coast Palava']],
 ];
 export function credits() {
