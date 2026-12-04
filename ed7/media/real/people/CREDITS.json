@@ -1,0 +1,43 @@
+{
+ "busia": {
+  "file": "Kofi Busia - John Agyekum Kufuor and photo of Kofi Busia (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kofi_Busia_-_John_Agyekum_Kufuor_and_photo_of_Kofi_Busia_%28cropped%29.jpg",
+  "ImageDescription": "John Agyekum Kufuor poses next to a photo of Kofi Abrefa Busia at Leiden University.",
+  "DateTimeOriginal": "2009-09-25 11:04:26",
+  "Credit": "Own work",
+  "Artist": "MWteL",
+  "LicenseShortName": "CC BY-SA 4.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "nkrumah": {
+  "person": "Kwame_Nkrumah",
+  "file": "Kwame_Nkrumah_Portrait,_The_National_Archives_UK.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_Portrait%2C_The_National_Archives_UK.jpg",
+  "desc": "Ghanaian politician (1909–1972)",
+  "ImageDescription": "Portrait photograph of Kwame Nkrumah",
+  "Credit": "This file is from the collections of The National Archives (United Kingdom), catalogued under document record CO1069/50.  For high quality reproductions of any item from The National Archives collection please contact the image library.",
+  "Artist": "The National Archives UK - Flickr account",
+  "LicenseShortName": "OGL v1.0"
+ },
+ "shagari": {
+  "file": "President Sharari cropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Sharari_cropped.jpg",
+  "LicenseShortName": null,
+  "Artist": "Wow",
+  "license_templates": [
+   "PD-USGov-Military"
+  ]
+ },
+ "amin": {
+  "file": "Idi Amin at UN (United Nations, New York) gtfy.00132 (cropped) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Idi_Amin_at_UN_%28United_Nations%2C_New_York%29_gtfy.00132_%28cropped%29_%28cropped%29.jpg",
+  "LicenseShortName": null,
+  "Artist": "Scot2223"
+ },
+ "bean": {
+  "file": "Alan Bean NASA portrait (S69-38859).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alan_Bean_NASA_portrait_%28S69-38859%29.jpg",
+  "LicenseShortName": null,
+  "Artist": "Wstrwald"
+ }
+}

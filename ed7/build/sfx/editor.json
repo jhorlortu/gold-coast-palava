@@ -1,0 +1,113 @@
+[
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/door-creak.wav",
+  "T": 687.358,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/tap-water.wav",
+  "T": 688.058,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/tap-water.wav",
+  "T": 690.858,
+  "db": -22
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 691.318,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 691.488,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 687.638,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 687.608,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/pop-2.wav",
+  "T": 692.068,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 696.168,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 696.768,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 697.068,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 696.198,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 696.168,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 695.888,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/jet.wav",
+  "T": 705.548,
+  "db": -18,
+  "len": 5
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 701.798,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 701.968,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 703.458,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 703.628,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 699.018,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 698.988,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 698.708,
+  "db": -18
+ }
+]

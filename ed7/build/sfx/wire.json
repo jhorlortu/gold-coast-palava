@@ -1,0 +1,550 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-2.mp3",
+  "T": 258.652,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-2.mp3",
+  "T": 259.202,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-2.mp3",
+  "T": 259.752,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/radio-tune.wav",
+  "T": 257.702,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/jingle60.wav",
+  "T": 258.852,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 257.902,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 258.072,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 257.982,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 257.952,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 258.252,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 258.552,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 271.262,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 271.282,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 262.652,
+  "db": -16,
+  "len": 1.675
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 262.732,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 262.702,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 267.372,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flash.wav",
+  "T": 267.302,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/stamp-1.mp3",
+  "T": 273.672,
+  "db": -9
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 262.472,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 275.322,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 278.072,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 278.422,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 278.772,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 279.122,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 279.472,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 279.822,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 280.172,
+  "db": -24,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pin.wav",
+  "T": 275.392,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pin.wav",
+  "T": 279.852,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 275.112,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 283.372,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 285.332,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 288.712,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 290.812,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 292.412,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 281.352,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 281.322,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/pop-2.wav",
+  "T": 290.262,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 281.042,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
+  "T": 294.622,
+  "db": -26
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
+  "T": 294.855,
+  "db": -26
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
+  "T": 295.089,
+  "db": -26
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
+  "T": 295.322,
+  "db": -26
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
+  "T": 295.555,
+  "db": -26
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/register.wav",
+  "T": 295.922,
+  "db": -22
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 294.602,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 294.572,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 299.422,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 300.492,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 301.332,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 301.832,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 303.942,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
+  "T": 304.392,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 299.422,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 300.492,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 301.332,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 303.942,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/key.wav",
+  "T": 304.392,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 299.402,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 299.372,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 306.022,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 306.192,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 306.152,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 306.122,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 294.292,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 310.192,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 310.362,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 310.322,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 310.292,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/stamp-1.mp3",
+  "T": 314.692,
+  "db": -9
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 310.012,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 316.432,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 316.402,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 321.452,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 321.422,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 327.092,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/flash.wav",
+  "T": 327.022,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 316.122,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/quindar.wav",
+  "T": 329.032,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/quindar.wav",
+  "T": 338.952,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/drum-hit.wav",
+  "T": 339.552,
+  "db": -22
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 329.082,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 329.252,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 329.212,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 329.182,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 334.132,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 330.652,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 339.172,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 335.782,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 336.732,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thunder.wav",
+  "T": 343.132,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thunder.wav",
+  "T": 343.772,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/ed7/media/sfx/jet.wav",
+  "T": 342.132,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 342.882,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 343.052,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 342.412,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 342.382,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 347.782,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 347.952,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 347.912,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 347.882,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 350.482,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 351.462,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 351.632,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 350.732,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 350.702,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 347.552,
+  "db": -18
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "ghana": {
+  "file": "Flag_of_Ghana.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg",
+  "ImageDescription": "Flag of Ghana",
+  "DateTimeOriginal": "1957-03-06",
+  "Credit": "Republic of Ghana",
+  "Artist": "Theodosia Okoh",
+  "LicenseShortName": "Public domain"
+ },
+ "nigeria": {
+  "file": "Flag_of_Nigeria.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg",
+  "ImageDescription": "Flag of Nigeria",
+  "DateTimeOriginal": "1960-10-01",
+  "Credit": "see below",
+  "Artist": "Jon Harald Søby.",
+  "LicenseShortName": "Public domain"
+ },
+ "togo": {
+  "file": "Flag of Togo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Togo.svg",
+  "LicenseShortName": null,
+  "Artist": "Jon Kolbert"
+ },
+ "benin": {
+  "file": "Flag of Benin.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg",
+  "LicenseShortName": null,
+  "Artist": "FDRMRZUSA"
+ },
+ "burkina": {
+  "file": "Flag of Burkina Faso.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg",
+  "LicenseShortName": null,
+  "Artist": "Undertiago"
+ },
+ "mali": {
+  "file": "Flag of Mali.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mali.svg",
+  "LicenseShortName": null,
+  "Artist": "ErrrrrWhat"
+ },
+ "niger": {
+  "file": "Flag of Niger.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Niger.svg",
+  "LicenseShortName": null,
+  "Artist": "Zscout370"
+ },
+ "uganda": {
+  "file": "Flag of Uganda.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Uganda.svg",
+  "LicenseShortName": null,
+  "Artist": "MapGrid"
+ },
+ "antigua": {
+  "file": "Flag of Antigua and Barbuda.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg",
+  "LicenseShortName": null,
+  "Artist": "ErrrrrWhat"
+ },
+ "stkitts": {
+  "file": "Flag of Saint Kitts and Nevis.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg",
+  "LicenseShortName": null,
+  "Artist": "Dylmur"
+ },
+ "grenada": {
+  "file": "Flag of Grenada.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg",
+  "LicenseShortName": null,
+  "Artist": "John emil hernandez"
+ },
+ "jamaica": {
+  "file": "Flag of Jamaica.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg",
+  "LicenseShortName": null,
+  "Artist": "EasterEgg8888"
+ },
+ "uppervolta": {
+  "file": "Flag of Upper Volta.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Upper_Volta.svg",
+  "LicenseShortName": null,
+  "Artist": "Tcfc2349"
+ }
+}
