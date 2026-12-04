@@ -122,5 +122,15 @@
   "Artist": "WikimediaFoundation",
   "LicenseShortName": "CC BY-SA 3.0",
   "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "lighthouse": {
+  "file": "Jamestown Lighthouse (21946949352).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jamestown_Lighthouse_%2821946949352%29.jpg",
+  "ImageDescription": "The Jamestown Lighthouse at Accra, Ghana, was erected in the 1930s to replace a former lighthouse dating from 1871.",
+  "DateTimeOriginal": "2015-04-16 13:04",
+  "Credit": "Jamestown Lighthouse",
+  "Artist": "David Stanley from Nanaimo, Canada",
+  "LicenseShortName": "CC BY 2.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by/2.0"
  }
 }
