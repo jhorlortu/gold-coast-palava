@@ -82,5 +82,15 @@
   "Artist": "The National Archives UK - Flickr account",
   "LicenseShortName": "OGL v1.0",
   "LicenseUrl": "http://NationalArchives.gov.uk/doc/open-government-licence/version/1/"
+ },
+ "v_dancers": {
+  "file": "Dancers.ogv",
+  "page": "https://commons.wikimedia.org/wiki/File:Dancers.ogv",
+  "ImageDescription": "A group of dancers dancing to Ghanaian high life songs.",
+  "DateTimeOriginal": "2016-12-06",
+  "Credit": "Own work",
+  "Artist": "Bayelharriet",
+  "LicenseShortName": "CC BY-SA 4.0",
+  "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  }
 }
