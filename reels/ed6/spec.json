@@ -1,0 +1,25 @@
+{
+ "transcript": "/home/user/gcp/ed6/work/transcript.json",
+ "vo": "/home/user/gcp/ed6/src/vo_final.wav",
+ "subs": "/home/user/gcp/ed6/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cut": "silence",
+ "items": [
+  {"id": "hook", "vo": ["what did a trumpeter", "where he came from?"], "near": 66, "gap": 0.45},
+  {"beat": "brand", "id": "brand", "dur": 4.6},
+  {"id": "arrival", "vo": ["On Wednesday the", "touched down in Accra,"], "near": 216},
+  {"id": "tarmac", "vo": ["E.T. Mensah's Tempos met", "him to the cars."], "near": 248},
+  {"id": "polo", "vo": ["Within hours he", "about a hundred thousand,"], "near": 261},
+  {"id": "mother", "vo": ["Among the dancers", "here, way back."], "near": 286},
+  {"id": "opera", "vo": ["On Thursday the", "Nkrumah visibly moved."], "near": 296, "gap": 0.6},
+  {"id": "soul", "vo": ["Wilson Pickett, billed", "after two in the morning;"], "near": 384},
+  {"id": "woodstock", "vo": ["The Daily Graphic", "answer to Woodstock."], "near": 408, "gap": 0.6},
+  {"id": "round2", "vo": ["Round two: who", "story of Afrobeats?"], "near": 437, "gap": 0.5},
+  {"id": "fela", "vo": ["A young Fela", "a name: Afrobeat."], "near": 565},
+  {"id": "esss", "vo": ["Then in April", "his new radio show."], "near": 578},
+  {"id": "both", "vo": ["Both names on", "small thing."], "near": 588, "gap": 0.5},
+  {"beat": "endcard", "id": "endcard", "dur": 4.4}
+ ]
+}

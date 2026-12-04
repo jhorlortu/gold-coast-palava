@@ -9,6 +9,8 @@ Pilot final: v8 (2K), "The Headline Edition" (9:29). Edition 1 first delivery: 1
 client; keep them unless the client changes them. New editions should reuse this pipeline and only swap content.
 
 ## Look
+- **DELIVERY = 1080p ONLY, EVERY TIME (client, reaffirmed Ed6 v3: "I do not need the 720p versions. Just go straight to the
+  1080p everytime").** Never make or send a 720p preview, for editions, specials or reels. (Old rule: final 1080p + 720p preview.)
 - **Delivery resolution (client rule from Ed1 onward, to save time): final = 1080p (1920×1080), preview = 720p.**
   No 2K renders unless the client asks again. Sections and stings default to 1920×1080 (`GCP_OUT_W` default 1920 in
   `lib.mjs`/`stings.mjs`, zoom 1); `assemble.py` defaults `GCP_RES=1920:1080`. (2K is still possible: `GCP_OUT_W=2560`,
@@ -16,7 +18,7 @@ client; keep them unless the client changes them. New editions should reuse this
   `#root` is pinned to `1920px × 1080px !important`: HyperFrames resizes the root to data-width at render time, which
   pushes every centred element (left:0;right:0 / flex centring) off-centre. Never remove that pin. Stamps and long text must
   stay inside 1920 layout px.
-  Deliver the 1080p final (H.264, keep under 400 MB) plus a 720p preview.
+  Deliver the 1080p final only (H.264, keep under 400 MB). No 720p preview.
 - **Refined channel banner** (`src/banner2/banner-refined.png`): the 5120-px original recoloured to it with a 3D LUT
   (`work/banner2/recolour.py`), cut into real layers (`work/banner2/layers.py` → `build/assets/banner2`: 10 overlapping sheet
   pieces, 8 cards, kente strips, wordmark glyphs, places, rule, tagline). It assembles in the intro, at the masthead
@@ -91,7 +93,7 @@ events slide in along the line with a travelling pulse (keep drift small enough 
 - `node build/stings.mjs` → Remotion stings
 - `python3 -I work/assemble.py <name>` → conform, concat, SFX mix (`build_audio.py`), subtitles (`subs.py`), final MP4
 - `bash work/review.sh <round> <video>` → contact sheets, phone sheets, blank-frame and loudness checks
-- Deliver: 1080p final (under 400 MB) + 720p preview.
+- Deliver: 1080p final (under 400 MB). No 720p preview.
 
 ## Asset sources and accounts
 - Cartoon stickers and scenes: Masonry `gpt-image-2.5-flare` (~0.75 credit each), prompt prefix
