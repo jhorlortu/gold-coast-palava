@@ -324,7 +324,7 @@ export function palava() {
   const surge = p.id_('sg'); p.tl.push(`tl.to("#${surge}", {y:-90, scale:1.08, duration:${SP.default}, ease:"sp-default", immediateRender:false}, ${r3(b('charging the stage', 'had fans charging'))});`); fx6(p, 'crowd.wav', b('had fans charging'), -12, 3);
   p.scene(k6, k7, `<div id="${surge}" class="wrap" style="transform-origin:50% 100%">${bandstand(p, k6, k7 + 0.6, { players: [['singer', 960, 470], ['guitar', 620, 400], ['bass', 1320, 400], ['drums', 1600, 360], ['keys', 340, 380]], bpm: 104, theme: 'soul71', seed: 25, crowdY: 960 })}</div>
     ${card(p, `${mono('WILSON PICKETT · BILLED IN GHANA AS')}${H(p, '“Soul Brother *Number Two”*', b('soul brother'), 52)}`, k6 + 0.05, { x: 110, y: 110, w: 840 })}
-    ${face(p, 'pickett', b('wilson pickett') + 0.2, { x: 140, y: 420, w: 250, name: 'Wilson Pickett', role: 'SOUL · USA', flag: 'usa', rot: -3, out: b('ike and tina') + 2.2 })}
+    ${face(p, 'pickett', b('wilson pickett') + 0.2, { x: 140, y: 420, w: 250, name: 'Wilson Pickett', role: 'SOUL · USA', flag: 'usa', rot: -3, out: b('ike and tina') + 2.2 , pos: '48% 9%'})}
     ${face(p, 'iketina', b('ike and tina') + 0.4, { x: 1420, y: 470, w: 380, h: 300, pos: '50% 30%', name: 'Ike &amp; Tina Turner', role: 'SOUL · USA', flag: 'usa', rot: 2 })}
     ${card(p, `${mono('IKE AND TINA TURNER')}<div style="display:flex;align-items:center;gap:26px;margin-top:6px"><div style="position:relative;width:200px;height:200px">${clockFace(p, { x: 0, y: 0, w: 200, start: [11, 0], moves: [[b('after two in', 'woke up after'), 2, 0, 1.4]] })}</div><div style="font-family:'Playfair Display',serif;font-size:34px;line-height:1.2">a quiet crowd<br><b>wakes after two</b></div></div>`, b('ike and tina'), { x: 1100, y: 110, w: 700 })}`, { bg: 'none', enter: 'cut', drift: 0.02 });
   // 7 — Ghana sent up Kwaa Mensah, Charlotte Dada and the Aliens
@@ -387,7 +387,7 @@ export function palava() {
     ${face(p, 'wizkid', b('wizkid') - 0.05, { x: 1080, y: 300, w: 220, name: 'Wizkid', flag: 'nigeria', rot: -3, out: b('ice prince') - 0.3 })}
     ${face(p, 'davido', b('davido') - 0.05, { x: 1340, y: 290, w: 220, name: 'Davido', flag: 'nigeria', rot: 2, out: b('ice prince') - 0.25 })}
     ${face(p, 'burna', b('burna boy', 'burna') - 0.05, { x: 1600, y: 310, w: 220, name: 'Burna Boy', flag: 'nigeria', rot: -2, out: b('ice prince') - 0.2 })}
-    ${face(p, 'iceprince', b('ice prince') + 0.15, { x: 1340, y: 300, w: 260, name: 'Ice Prince', role: 'RAPPER', flag: 'nigeria', rot: 2 })}
+    ${face(p, 'iceprince', b('ice prince') + 0.15, { x: 1340, y: 300, w: 260, name: 'Ice Prince', role: 'RAPPER', flag: 'nigeria', rot: 2 , pos: '42% 28%'})}
     ${p.chip('…and Abrantee simply used it on air', b('and that abrantee', 'simply used it'), { kind: 'chip gold', x: 1060, y: 960 })}`, { enter: 'push' });
   fx6(p, 'crowd.wav', b('charts and stadiums', 'stadiums'), -20, 3);
   // 17 — no verdict
@@ -484,7 +484,7 @@ export function thennow() {
     ${card(p, `${mono('FOLLOW ONE TRUMPET LINE')}${H(p, 'From the Tempos *to a name.*', k9b + 0.1, 50)}`, k9b + 0.05, { x: 110, y: 110, w: 760 })}
     ${pop(p, `<div style="display:flex;align-items:center;gap:14px;background:#FCF5E8;border:4px solid #1A1612;padding:10px 18px;box-shadow:8px 10px 0 #1A1612">${fig('sax', 90)}<div style="font-family:'Playfair Display',serif;font-size:32px">a Ghanaian<br>on saxophone</div></div>`, b('with a ghanaian', 'on saxophone'), { x: 1320, y: 140 })}
     ${face(p, 'olaiya', b('victor olaiya') + 0.1, { x: 110, y: 430, w: 240, name: 'Victor Olaiya', role: 'BANDLEADER · LAGOS', flag: 'nigeria', rot: -3, out: b('a young fela') - 0.3 , card: false})}
-    ${face(p, 'fela', b('a young fela') + 0.1, { x: 110, y: 430, w: 250, name: 'Fela Kuti', role: 'LAGOS', flag: 'nigeria', rot: 3, out: b('afrobeat') - 0.4 })}
+    ${face(p, 'fela', b('a young fela') + 0.1, { x: 110, y: 430, w: 250, name: 'Fela Kuti', role: 'LAGOS', flag: 'nigeria', rot: 3, out: b('afrobeat') - 0.4 , pos: '50% 14%'})}
     ${face(p, 'jamesbrown', b('james browns', 'would not be filed', 'not be filed') - 0.1, { x: 1500, y: 430, w: 240, name: 'James Brown', role: 'SOUL · USA', flag: 'usa', rot: -3, out: b('afrobeat') - 0.35 })}
     ${p.chip('not to be filed under James Brown’s soul', b('would not be filed', 'not be filed'), { kind: 'chip light', x: 110, y: 330 })}
     <div id="${word}" style="position:absolute;left:300px;top:760px;opacity:0;font-family:'Playfair Display',serif;font-weight:900;font-size:150px;color:var(--red);letter-spacing:.02em;line-height:1;background:#FCF5E8;border:6px solid #1A1612;padding:6px 30px;box-shadow:14px 16px 0 #1A1612">AFROBEAT</div>`, { bg: 'none', enter: 'wipeL', drift: 0.02 });
