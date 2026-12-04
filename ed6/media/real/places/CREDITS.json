@@ -142,5 +142,15 @@
   "Artist": "Guido Sohne",
   "LicenseShortName": "CC BY-SA 2.0",
   "LicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "armstrong_1955": {
+  "file": "Louis Armstrong (1955).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_%281955%29.jpg",
+  "ImageDescription": "Louis Armstrong bezoekt Amsterdam\n29 oktober 1955",
+  "DateTimeOriginal": "1955-10-29",
+  "Credit": "Nationaal Archief",
+  "Artist": "Herbert Behrens / Anefo",
+  "LicenseShortName": "CC0",
+  "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  }
 }
