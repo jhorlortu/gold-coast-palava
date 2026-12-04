@@ -144,6 +144,13 @@ events slide in along the line with a travelling pulse (keep drift small enough 
   wind, heartbeat (synthesized WAVs in `ed<N>/media/sfx/`, `fx()` helper).
 
 ## People images (client rule)
+- **Ed6 update (client):** every prominent name gets a face, as a **real photograph** (not the drawn treatment), framed on a
+  cream card with a name card, when that person is named. Accuracy is crucial: verify each photo shows the right person
+  (Commons category/caption, date, event) before use; no image is better than a wrong one. Sources **free-licence only**
+  (Wikimedia Commons, public-domain archives), credited in the description.
+- **Flags (client, Ed6):** whenever a country is named, its flag appears on screen near the name or person.
+- **Real places and footage (client, Ed6):** prefer real photos of named places and short silent free-licence video
+  snippets playing inside picture frames at key moments, over static cartoon stand-ins. More SFX throughout.
 - Search comprehensively (Wikimedia Commons first) for every named person; render them **drawn but extremely close to
   the real photo**: `work/scripts/drawn.py` (NLM denoise → mean-shift paint + bilateral → XDoG ink lines,
   sigma 1.2, p 30, eps 0.04, phi 18; sepia wash on B/W archive photos). Engravings and maps stay as prints.
@@ -177,6 +184,12 @@ events slide in along the line with a travelling pulse (keep drift small enough 
   Mono), lines black (Playfair). No typeface line. © year = the year of publication (Ed1: 2026).
 
 ## Clash check (client: no text clashing or hiding under other text/pictures)
+- **DISPATCH ENDING 1** = the classic Dispatch close (Ed3–Ed5, e.g. `ed5/build/ed5b.mjs` dispatch): the stops
+  "to Accra, to Kumasi, to Bunkpurugu, to Half Assini, and to the world" pop as chips in a zigzag row joined by a red
+  dashed route line that draws as they are named, under the big sign-off line, folded-paper sticker beside it.
+- **DISPATCH ENDING 2** = the map close (client named it at Ed6, "add a bit of colour and flair"; `ed6/build/ed6b.mjs`
+  dispatch): a real Ghana map; Accra, Kumasi, Bunkpurugu and Half Assini pins land with labels as named, then
+  "…and to the world" on a DISPATCHED card; then the night Nest with the sign-off note. Either ending may be used per edition.
 - `node ed1/build/clash.cjs <section>` samples the composition every 0.5 s and lists text-vs-text and
   text-vs-picture overlaps (captions of prints count as text) lasting ≥ 2 samples. Fix every hit before rendering;
   prefer motion: swish the older element away (`away()` helper) when a new one takes its place.
