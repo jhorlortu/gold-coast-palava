@@ -100,3 +100,5 @@ ed7/src/vo_raw_dfn.wav
 ed7/work/rms_db.npy
 ed7/work/*.log
 **/raw16k.raw
+ed8/src/vo_raw_dfn.wav
+ed8/src/vo_cut_pre.wav
