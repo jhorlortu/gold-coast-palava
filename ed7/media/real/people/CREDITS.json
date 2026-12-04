@@ -41,6 +41,10 @@
   "file": "Alan Bean NASA portrait (S69-38859).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Alan_Bean_NASA_portrait_%28S69-38859%29.jpg",
   "LicenseShortName": null,
-  "Artist": "Wstrwald"
+  "Artist": "Wstrwald",
+  "license_templates": [
+   "NASA-image|center=jsc|id=S69-38859",
+   "PD-USGov-NASA"
+  ]
  }
 }
