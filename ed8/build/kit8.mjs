@@ -152,7 +152,7 @@ export const RIVER = [[0.05, 6.29], [0.12, 6.10], [0.30, 6.02], [0.46, 5.94], [0
 export const lakeMap = (p, { x = 860, y = 40, w = 980, h = 1000, fillAt = null, fillDur = 3, pins = [], bbox = [-3.4, 4.6, 1.3, 11.3], id = p.id_('lm'), towns = null } = {}) => {
   const P = M.projection(bbox, w, h);
   const lake = M.polyPath(P, LAKE), river = M.linePath(P, RIVER), dam = P([0.05, 6.29]);
-  if (fillAt != null) { p.tl.push(`tl.fromTo("#${id}-clip", {attr:{y:${r3(dam[1])}, height:0}}, {attr:{y:0, height:${r3(dam[1])}}, duration:${fillDur}, ease:"sine.inOut"}, ${r3(fillAt)});`); p.ev(fillAt); p.ev(fillAt + fillDur); fx8(p, 'river.wav', fillAt, -18, fillDur + 1); }
+  if (fillAt != null && fillAt < 9000) { p.tl.push(`tl.fromTo("#${id}-clip", {attr:{y:${r3(dam[1])}, height:0}}, {attr:{y:0, height:${r3(dam[1])}}, duration:${fillDur}, ease:"sine.inOut"}, ${r3(fillAt)});`); p.ev(fillAt); p.ev(fillAt + fillDur); fx8(p, 'river.wav', fillAt, -18, fillDur + 1); }
   const pn = pins.map((q) => { const [px, py] = P(q.ll), pid = p.id_('pn'), fs = q.fs ?? 26, lw = q.label.length * fs * 0.62 + 26;
     if (q.at != null) { p.tl.push(`tl.fromTo("#${pid}", {opacity:0, scale:2.2}, {opacity:1, scale:1, duration:${SP.snappy}, ease:"sp-snappy"}, ${r3(q.at)});`); p.ev(q.at); fx(p, '/home/user/gcp/ed5/media/sfx/pin.wav', q.at, -14); }
     return `<g id="${pid}" style="transform-origin:${r3(px)}px ${r3(py)}px" opacity="${q.at != null ? 0 : 1}"><circle cx="${r3(px)}" cy="${r3(py)}" r="11" fill="${q.color ?? GOLD}" stroke="${INK}" stroke-width="3.5"/>

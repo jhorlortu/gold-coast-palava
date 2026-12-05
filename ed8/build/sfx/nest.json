@@ -72,7 +72,7 @@
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
-  "T": 56.62,
+  "T": 55.24,
   "db": -20
  },
  {
@@ -126,6 +126,26 @@
   "db": -18
  },
  {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 60.68,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 60.85,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 60.81,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 60.78,
+  "db": -18
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
   "T": 61.33,
   "db": -20
@@ -154,6 +174,16 @@
   "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
   "T": 60.5,
   "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 65.48,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 65.38,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",

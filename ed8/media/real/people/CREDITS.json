@@ -11,7 +11,10 @@
  "nkrumah-volta62": {
   "file": "ASC_Leiden_-_NSAG_-_Crebolder_1_-_086_-_Kwame_N'krumah,_at_the_Volta_project_-_Akosombo_Dam_in_the_Volta_River,_Ghana_-_February_24,_1962_(cropped).tiff",
   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_NSAG_-_Crebolder_1_-_086_-_Kwame_N%27krumah%2C_at_the_Volta_project_-_Akosombo_Dam_in_the_Volta_River%2C_Ghana_-_February_24%2C_1962_%28cropped%29.tiff",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "Artist": "H.F.J.M. Crebolder",
+  "LicenseShortName": "CC BY-SA 4.0",
+  "Credit": "NSAG Collection",
+  "DateTimeOriginal": "February 24, 1962"
  },
  "nkrumah-wave62": {
   "file": "ASC_Leiden_-_NSAG_-_van_Es_17-016_-_Visiting_President_Kwame_Nkrumah_is_waving_with_a_tropical_hat_-_Volta_Dam,_Akosombo,_Ghana_-_late_February_1962.tif",
@@ -21,5 +24,38 @@
   "DateTimeOriginal": "late February 1962",
   "Credit": "NSAG Van Es Collection",
   "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "kitson": {
+  "file": "Sir_Albert_Ernest_Kitson.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Albert_Ernest_Kitson.png",
+  "ImageDescription": "British-Australian geologist, naturalist, and winner of the Lyell Medal in 1927",
+  "DateTimeOriginal": "2022-08-06",
+  "Credit": "Own work",
+  "Artist": "Kwameghana",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "indira": {
+  "file": "Indira_Gandhi_1966.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_1966.jpg",
+  "ImageDescription": "Indian Prime Minister Indira Gandhi (1917-1984) at the National Press Club, Washington, D.C. 1n 1966",
+  "DateTimeOriginal": "1966-03-29",
+  "Credit": "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital ID cph.3c34157.This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.",
+  "Artist": "U.S. News &amp; World Report photographer Warren K. Leffler",
+  "LicenseShortName": "Public domain"
+ },
+ "kaiser": {
+  "file": "Hkaiser.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hkaiser.jpg",
+  "person": "Henry_J._Kaiser",
+  "desc": "American industrialist (1882–1967)",
+  "LicenseShortName": "Public domain"
+ },
+ "bhabha": {
+  "file": "Dr._Homi_J._Bhabha_from_India,_President_of_the_Conference_in_Geneva,_Switzerland_on_20_August_1955,_from-_Atoms_for_Peace_(01280007)_(7254400208)_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dr._Homi_J._Bhabha_from_India%2C_President_of_the_Conference_in_Geneva%2C_Switzerland_on_20_August_1955%2C_from-_Atoms_for_Peace_%2801280007%29_%287254400208%29_%28cropped%29.jpg",
+  "Artist": "IAEA Imagebank",
+  "LicenseShortName": "CC BY-SA 2.0",
+  "Credit": "Atoms for Peace (01280007)",
+  "DateTimeOriginal": "2007-02-20 09:17"
  }
 }

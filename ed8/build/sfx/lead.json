@@ -20,6 +20,11 @@
   "db": -17
  },
  {
+  "file": "/home/user/gcp/ed6/media/sfx/flash.wav",
+  "T": 117.8,
+  "db": -14
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 116.43,
   "db": -21
@@ -54,6 +59,26 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 126.27,
   "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 129.87,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 129.77,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 130.75,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 130.65,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
@@ -147,6 +172,16 @@
   "db": -18
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 148.26,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 148.16,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/ed5/media/sfx/crinkle.wav",
   "T": 150.37,
   "db": -12
@@ -197,6 +232,16 @@
   "db": -21
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 163.32,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 163.22,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
   "T": 163.27,
   "db": -12
@@ -222,6 +267,16 @@
   "T": 163.87,
   "db": -26,
   "len": 4
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 169.24,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 169.14,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/ed5/media/sfx/tick.wav",
@@ -491,36 +546,6 @@
   "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
   "T": 191.56,
   "db": -18
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
-  "T": 197.57,
-  "db": -26
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
-  "T": 197.803,
-  "db": -26
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
-  "T": 198.037,
-  "db": -26
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
-  "T": 198.27,
-  "db": -26
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
-  "T": 198.503,
-  "db": -26
- },
- {
-  "file": "/home/user/gcp/ed5/media/sfx/register.wav",
-  "T": 198.87,
-  "db": -22
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",

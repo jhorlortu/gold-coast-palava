@@ -41,7 +41,10 @@ for out, key, src in json.load(open(sys.argv[1])):
             m = re.match(r'(https://upload\.wikimedia\.org/wikipedia/commons/)([0-9a-f]/[0-9a-f]{2}/)([^/]+)$', orig)
             name = m.group(3); tn = (f'lossy-page1-{w}px-{name}.jpg' if name.lower().endswith(('.tif', '.tiff')) else f'{w}px-{name}' + ('.png' if name.lower().endswith('.svg') else ''))
             tw = info['original'].get('width') or 99999
-            url = f'{m.group(1)}thumb/{m.group(2)}{name}/{tn}' if tw > w or name.lower().endswith(('.svg', '.tif', '.tiff')) else orig
+            if tw <= w and not name.lower().endswith(('.svg', '.tif', '.tiff')):
+                w = next((x for x in (960, 500, 330) if x < tw), None)
+                if w: tn = f'{w}px-{name}' + ('.png' if name.lower().endswith('.svg') else '')
+            url = f'{m.group(1)}thumb/{m.group(2)}{name}/{tn}' if w else orig
             data = get(url); ext = '.png' if 'flags' in out else '.jpg'
         if not data: raise Exception('no data')
         open(f'{out}/{key}{ext}', 'wb').write(data)

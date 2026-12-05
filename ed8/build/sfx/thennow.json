@@ -1,5 +1,25 @@
 [
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 448.408,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 448.308,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 451.918,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 451.818,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
   "T": 449.838,
   "db": -21
@@ -64,6 +84,16 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 462.208,
   "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 465.078,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 464.978,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
@@ -411,6 +441,16 @@
   "db": -25
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 516.388,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 516.288,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 518.688,
   "db": -21
@@ -424,6 +464,16 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 523.248,
   "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 525.518,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 525.418,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
@@ -514,6 +564,16 @@
   "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
   "T": 539.198,
   "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 547.618,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 547.518,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/ed5/media/sfx/blip.wav",
@@ -651,6 +711,16 @@
   "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
   "T": 559.808,
   "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 568.998,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 568.898,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",

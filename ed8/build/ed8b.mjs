@@ -28,9 +28,9 @@ const row = (...chips) => `<div style="display:flex;gap:18px;flex-wrap:wrap">${c
 const rchip = (p, t, at, kind = 'chip light') => p.chip(t, at, { kind }).replace('style="', 'style="position:relative;');
 // a pie with a coloured share
 const pie = (p, at, pct, { x, y, w = 360, col = RED, label = '', id = p.id_('pi') } = {}) => {
-  const r = 70, C = 2 * Math.PI * r;
+  const r = 46, C = 2 * Math.PI * r;
   p.tl.push(`tl.fromTo("#${id}", {strokeDashoffset:${r3(C)}}, {strokeDashoffset:${r3(C * (1 - pct / 100))}, duration:1.2, ease:"power2.out"}, ${r3(at)});`); p.ev(at); fx8(p, 'ruler.wav', at, -18);
-  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:center"><svg viewBox="0 0 200 200" width="${w}" style="display:block;overflow:visible"><circle cx="100" cy="100" r="92" fill="${CREAM}" stroke="${INK}" stroke-width="7"/><circle id="${id}" cx="100" cy="100" r="${r}" fill="none" stroke="${col}" stroke-width="${r * 2 - 8}" stroke-dasharray="${r3(C)}" style="stroke-dashoffset:${r3(C)}" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="92" fill="none" stroke="${INK}" stroke-width="7"/></svg>${label ? `<div style="margin-top:14px">${tag(label)}</div>` : ''}</div>`;
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:center"><svg viewBox="0 0 200 200" width="${w}" style="display:block;overflow:visible"><circle cx="100" cy="100" r="92" fill="${CREAM}" stroke="${INK}" stroke-width="7"/><circle id="${id}" cx="100" cy="100" r="${r}" fill="none" stroke="${col}" stroke-width="${r * 2}" stroke-dasharray="${r3(C)}" style="stroke-dashoffset:${r3(C)}" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="92" fill="none" stroke="${INK}" stroke-width="7"/></svg>${label ? `<div style="margin-top:14px">${tag(label)}</div>` : ''}</div>`;
 };
 // a falling line chart (cocoa price)
 const fallChart = (p, at, { x, y, w = 760, h = 380, label = '' } = {}) => { const id = p.id_('fc');
@@ -75,7 +75,7 @@ export function lead() {
     ${p.chip('in the colonial years', b('in the colonial'), { kind: 'chip gold', x: 150, y: 664 })}`, { enter: 'cut', drift: 0.03 });
   fx8(p, 'pencil-line.wav', b('surveying the gold'), -20, 1.5);
   // 2 — the gorge on the map; power for one industry: bauxite → aluminium
-  const LM = K.lakeMap(p, { x: 80, y: 40, w: 900, h: 1000, pins: [{ ll: [0.05, 6.29], label: 'AKOSOMBO GORGE', at: k1 + 0.3, color: RED }] });
+  const LM = K.lakeMap(p, { x: 80, y: 40, w: 900, h: 1000, fillAt: 9999, pins: [{ ll: [0.05, 6.29], label: 'AKOSOMBO GORGE', at: k1 + 0.3, color: RED }] });
   const arrow = p.id_('ar'); p.tl.push(`tl.fromTo("#${arrow}", {scaleX:0}, {scaleX:1, duration:${SP.default}, ease:"sp-default"}, ${r3(b('into aluminium') - 0.2)});`); p.ev(b('into aluminium'));
   p.scene(k1, k2, `${LM.html}
     ${p.chip('where the Volta could be stopped', b('where the volta'), { kind: 'chip light', x: 980, y: 110 })}
@@ -87,7 +87,7 @@ export function lead() {
   fx8(p, 'river.wav', k1 + 0.2, -22, 4);
   // 3 — Nkrumah takes the colonial plan; he needs a buyer; nobody is queuing
   const qline = p.id_('ql'); loop(p, `#${qline}`, { rotation: -2 }, { rotation: 2 }, 1.1, b('were not queuing') - 0.2, k3);
-  p.scene(k2, k3, `${face(p, 'nkrumah', k2 + 0.15, { x: 1300, y: 120, w: 420, name: 'Kwame Nkrumah', role: 'PRIME MINISTER, LATER PRESIDENT', rot: -2, bw: true })}
+  p.scene(k2, k3, `${face(p, 'nkrumah-volta62', k2 + 0.15, { x: 1300, y: 100, w: 420, h: 560, pos: '50% 15%', name: 'Kwame Nkrumah', role: 'AT THE VOLTA WORKS · 1962', rot: -2, bw: true })}
     ${card(p, `${mono('THE COLONIAL PLAN')}${H(p, 'Made the *centrepiece of independence.*', b('made it the centrepiece') - 0.1, 58)}`, k2 + 0.05, { x: 110, y: 110, w: 1050 })}
     ${p.chip('he still needed a buyer for the electricity', b('a buyer for'), { kind: 'chip red', x: 110, y: 470 })}
     <div style="position:absolute;left:150px;top:620px;width:900px;height:300px">
@@ -111,7 +111,7 @@ export function lead() {
   // 6 — twenty-eight workers died; remembered at St Barbara's church (quiet, no pops)
   p.scene(k5, k6, `${place(p, 'stbarbara', k5 + 0.1, k6 + 0.4, { x: 900, y: 140, w: 880, h: 600, rot: -1, caption: 'THE LAKE FROM ST BARBARA’S CHURCH, AKOSOMBO' })}
     ${card(p, `${mono('BEFORE IT WAS FINISHED')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:220px;line-height:1">${counter(p, k5 + 0.3, 28, { size: 220, sfx: 'tick.wav' })}</div>${H(p, 'workers died.', b('workers died') - 0.05, 60)}`, k5, { x: 150, y: 150, w: 620, sfx: false })}
-    ${card(p, H(p, 'They are remembered at *St Barbara’s church.*', b('they are remembered') - 0.1, 44), b('they are remembered') - 0.2, { x: 150, y: 760, w: 1000, sfx: false })}`, { enter: 'wipeU', drift: 0.02 });
+    ${card(p, H(p, 'They are remembered at *St Barbara’s church.*', b('they are remembered') - 0.1, 44), b('they are remembered') - 0.2, { x: 110, y: 760, w: 740, sfx: false })}`, { enter: 'wipeU', drift: 0.02 });
   fx8(p, 'swell.wav', k5 + 0.2, -22);
   // 7 — what they built: the drawing; 660 m; over 100 m; six turbines; a thousand megawatts
   const tAt = b('whose six turbines');
@@ -126,7 +126,7 @@ export function lead() {
   const v740 = b('seven hundred and forty');
   p.scene(k7, k8, `${LM2.html}
     ${dateline(p, k7 + 0.1, '1964 – 1965 · THE GATES CLOSE', { x: 900, y: 80, w: 900, size: 44 })}
-    ${countCard(p, b('three point six') - 0.1, 3.6, { x: 900, y: 230, w: 430, label: 'OF THE COUNTRY', suffix: '%', size: 110 })}
+    ${card(p, `${mono('OF THE COUNTRY')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:110px;line-height:1.05;padding-bottom:6px">${p.words(p.id_('pc'), '3.6%', b('three point six'), { stagger: 0.05 })}</div>`, b('three point six') - 0.1, { x: 900, y: 230, w: 430 })}
     ${countCard(p, b('four hundred kilometres') - 0.1, 400, { x: 1360, y: 230, w: 450, label: 'A LAKE · LONG', suffix: ' km', size: 110 })}
     ${K.villages(p, 740, v740 - 0.1, { x: 905, y: 560, cols: 37, cell: 16, goneAt: v740 + 1.4, goneDur: 2.6 })}
     ${p.chip('740 villages', v740 + 0.1, { kind: 'chip red', x: 905, y: 850 })}
@@ -185,6 +185,7 @@ export function wire() {
   fx8(p, 'spark.wav', b('began pouring') + 0.1, -16); fx(p, S5('thump.wav'), b('under the generals'), -12);
   // 5 — the world that week: Indira Gandhi sworn in
   p.scene(k5, k6, `${head(p, 'THE WORLD THAT WEEK', k5 + 0.05, 'Two days after *Akosombo.*', b('two days after') - 0.1, { size: 70, w: 1000, y: 110 })}
+    ${pop(p, K.calPage(230, 'WORLD NEWS', '24', 'JAN 1966'), k5 + 0.3, { x: 760, y: 560, rot: 3, snd: S5('thump.wav'), db: -14, preset: 'heavy' })}
     ${face(p, 'indira', b('indira gandhi') - 0.1, { x: 1260, y: 120, w: 420, name: 'Indira Gandhi', role: 'SWORN IN · 24 JANUARY 1966', rot: 2, bw: true })}
     ${p.chip('Prime Minister of India', b('prime minister of'), { kind: 'chip red', x: 150, y: 430 })}
     ${p.chip('betting its future on big dams', b('betting its future'), { kind: 'chip light', x: 150, y: 522 })}
@@ -211,7 +212,7 @@ export function palava() {
   const b = (...q) => cs(c, ...q);
   const k2 = b('the case for the deal') - 0.1, k3 = b('the case against') - 0.1, k4 = b('ghana took valco') - 0.1, k5 = b('round two') - 0.1,
     k6 = b('the states case') - 0.1, k7 = b('the communities case') - 0.1, k8 = b('both cases are') - 0.1;
-  const rnd = (n, at) => pop(p, `<div style="background:${INK};color:${CREAM};padding:14px 28px;font-family:'Playfair Display',serif;font-weight:900;font-size:56px;box-shadow:10px 12px 0 ${RED}">ROUND ${n}</div>`, at, { x: 150, y: 110, rot: -3, snd: '/home/user/gcp/ed6/media/sfx/gsting.wav', db: -10, preset: 'heavy' });
+  const rnd = (n, at, x = 1450) => pop(p, `<div style="background:${INK};color:${CREAM};padding:14px 28px;font-family:'Playfair Display',serif;font-weight:900;font-size:56px;box-shadow:10px 12px 0 ${RED}">ROUND ${n}</div>`, at, { x, y: 110, rot: -3, snd: '/home/user/gcp/ed6/media/sfx/gsting.wav', db: -10, preset: 'heavy' });
   // 1 — round one: built for Ghana or for the smelter?
   p.scene(0, k2, `${head(p, 'THE PALAVA DESK', 0.1, 'Now the palava. *Two rounds.*', 0.2, { size: 84, w: 1400, y: 120 })}
     ${rnd('ONE', b('round one'))}
@@ -233,7 +234,7 @@ export function palava() {
     ${p.chip('far below cost — Ghana’s own ministers', b('far below cost'), { kind: 'chip red', x: 110, y: 360 })}
     ${priceBars(p, 0, [['2002 · VALCO PAID (US CENTS / kWh)', 1.8, RED, b('paying less than') - 0.05], ['VRA IMPORTING FROM CÔTE D’IVOIRE', 5, GOLD, b('at five') - 0.1]], { x: 110, y: 470, w: 860, max: 6, h: 80 })}
     ${place(p, 'bauxite', b('our own bauxite') - 0.1, k4 + 0.4, { x: 1150, y: 520, w: 640, h: 340, rot: 2, caption: 'OUR BAUXITE · LEFT THE COUNTRY RAW' })}
-    ${p.chip('imported alumina', b('imported alumina'), { kind: 'chip light', x: 1160, y: 420 })}`, { enter: 'push' });
+    ${p.chip('imported alumina', b('imported alumina'), { kind: 'chip light', x: 1540, y: 200 })}`, { enter: 'push' });
   // 4 — Ghana took VALCO over; a fraction of its size since
   const pl = p.id_('po');
   p.scene(k4, k5, `${card(p, `${mono('IN THE 2000s')}${H(p, 'Ghana took VALCO over.', k4 + 0.15, 66)}`, k4 + 0.05, { x: 110, y: 110, w: 900 })}
@@ -242,7 +243,7 @@ export function palava() {
   fx8(p, 'spark.wav', b('a fraction of'), -16);
   // 5 — round two: a model or a wound? the state's case: 52 towns; schools, roads, markets; fisheries; a water highway
   const LM = K.lakeMap(p, { x: 1060, y: 40, w: 780, h: 1000, towns: { n: 52, at: b('it built fiftytwo') - 0.1, dur: 2 } });
-  p.scene(k5, k7, `${rnd('TWO', k5 + 0.1)}${LM.html}
+  p.scene(k5, k7, `${rnd('TWO', k5 + 0.1, 150)}${LM.html}
     ${card(p, H(p, 'Was resettlement *a model* — or *a wound?*', b('was resettlement') - 0.05, 58), b('was resettlement') - 0.15, { x: 150, y: 260, w: 860 })}
     ${card(p, `${mono('THE STATE’S CASE', { color: '#2E6B3A' })}<div style="margin-top:12px">${row(rchip(p, '52 towns', b('it built fiftytwo')), rchip(p, 'schools', b('with schools')), rchip(p, 'roads', b('roads')), rchip(p, 'markets', b('and markets')))}</div>`, k6 + 0.05, { x: 150, y: 530, w: 860 })}
     ${place(p, 'fishing', b('new fisheries') - 0.1, k7 + 0.4, { x: 150, y: 760, w: 420, h: 200, rot: -2, caption: 'NEW FISHERIES' })}
@@ -271,7 +272,7 @@ export function thennow() {
     k6 = b('the president visited') - 0.1, k7 = b('look south') - 0.1, k8 = b('big dams light') - 0.1, k9 = b('and here is the item') - 0.1, k10 = b('today divers') - 0.1;
   // 1 — then: the pride of a new nation; now: the single point everyone notices only when it fails
   p.scene(0, k2, `${place(p, 'crest62', 0.15, k2 + 0.4, { x: 110, y: 120, w: 820, h: 520, rot: -1.5, bw: true, caption: 'THEN · AKOSOMBO, 1962' })}
-    ${place(p, 'overview', b('now it is') - 0.1, k2 + 0.4, { x: 990, y: 160, w: 820, h: 520, rot: 1.5, caption: 'NOW · AKOSOMBO' })}
+    ${place(p, 'akosombo-hotel', b('now it is') - 0.1, k2 + 0.4, { x: 990, y: 160, w: 820, h: 520, rot: 1.5, caption: 'NOW · AKOSOMBO' })}
     ${card(p, H(p, 'The pride of *a new nation.*', b('the pride') - 0.1, 50), b('the pride') - 0.2, { x: 110, y: 760, w: 820 })}
     ${card(p, H(p, 'The single point everyone notices *only when it fails.*', b('the single point') - 0.1, 44), b('the single point') - 0.2, { x: 990, y: 760, w: 820 })}`, { enter: 'cut', drift: 0.02 });
   // 2 — September–October 2023: the lake near its maximum safe level; the spill from Akosombo and Kpong; 30,000+ lose homes
@@ -317,6 +318,7 @@ export function thennow() {
     ${p.chip('built in the late 1950s', b('in the late'), { kind: 'chip light', x: 150, y: 400 })}
     ${p.chip('tens of thousands of the Tonga people', b('tens of thousands'), { kind: 'chip red', x: 150, y: 492 })}
     ${p.chip('moved off the river', b('moved off the river'), { kind: 'chip light', x: 150, y: 584 })}
+    ${place(p, 'lake-kariba', b('generations later') - 0.3, k8 + 0.4, { x: 1270, y: 600, w: 520, h: 300, rot: -2, caption: 'LAKE KARIBA' })}
     ${card(p, H(p, 'Generations later, *no electricity* from the lake that drowned their homes.', b('generations later') - 0.1, 40), b('generations later') - 0.2, { x: 150, y: 720, w: 1050 })}`, { enter: 'push' });
   // 8 — big dams light the cities first
   p.scene(k8, k9, `${big(p, 'Big dams light *the cities first.*', k8, { y: 200, size: 80 })}
@@ -375,15 +377,16 @@ export function team() {
   fx8(p, 'bubbles.wav', k3 + 0.5, -20, 2.5);
   // 4 — the only thing her grandmother carried out that still survives
   const pt = p.id_('pt'); p.tl.push(`tl.fromTo("#${pt}", {scale:1}, {scale:1.06, duration:${r3(k5 - k4)}, ease:"sine.inOut"}, ${r3(k4)});`);
-  p.scene(k4, k5, `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 30% 44% at 72% 55%, rgba(255,236,190,0), rgba(26,22,18,.32) 100%)"></div>
+  p.scene(k4, k5, `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 30% 44% at 72% 55%, rgba(255,236,190,0), rgba(26,22,18,.12) 100%)"></div>
     <div id="${pt}" style="position:absolute;left:1180px;top:250px;transform-origin:50% 80%">${K.pot(480)}</div>
     ${card(p, H(p, 'The only thing her grandmother carried out of the old house *that still survives.*', k4 + 0.1, 54), k4, { x: 110, y: 260, w: 960, pad: '34px 42px' })}`, { enter: 'wipeL', drift: 0.02 });
   // 5 — Baaba did the research; Kwame: "worth any price"; she set the pot down; he did not argue
   const setAt = b('set the pot down');
   p.scene(k5, k6, `${card(p, `${mono('THE RESEARCH FOR TONIGHT')}${H(p, 'She never said *why she asked to do it.*', b('without telling') - 0.1, 50)}`, k5 + 0.05, { x: 110, y: 90, w: 1000 })}
+    ${pop(p, folder('Tonight’s research', 460), k5 + 0.5, { x: 1260, y: 90, rot: 3, snd: SFX1 + '/paper-slap.wav', db: -12 })}
     ${pop(p, `<div style="background:${CREAM};border:5px solid ${INK};border-radius:30px;padding:24px 34px;box-shadow:10px 12px 0 ${INK};position:relative"><div class="mono" style="font-size:20px;font-weight:700;letter-spacing:.2em;color:${RED}">KWAME · THE COMBATIVE</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:56px;line-height:1.05">“The dam was worth any price.”</div></div>`, b('when kwame') + 0.2, { x: 110, y: 420, w: 940, rot: -1, snd: SFX1 + '/pop-3.wav' })}
-    ${pop(p, K.pot(300), setAt + 0.1, { x: 1350, y: 400, rot: 0, snd: `${K.SFX8}/set-down.wav`, db: -6, preset: 'heavy', from: 0.9 })}
-    ${p.chip('and went back to her desk', b('went back to her'), { kind: 'chip light', x: 1180, y: 760 })}
+    ${pop(p, K.pot(300), setAt + 0.1, { x: 1350, y: 470, rot: 0, snd: `${K.SFX8}/set-down.wav`, db: -6, preset: 'heavy', from: 0.9 })}
+    ${p.chip('and went back to her desk', b('went back to her'), { kind: 'chip light', x: 1180, y: 860 })}
     ${p.stamp('HE DID NOT ARGUE', b('he did not argue'), { x: 200, y: 760, rot: -4, size: 64 })}`, { enter: 'push' });
   fx8(p, 'clay.wav', setAt + 0.3, -10);
   // 6 — she studies so hard because her family has already paid for a nation once
@@ -412,7 +415,7 @@ export function editor() {
   p.scene(k3, s.dur, `${card(p, `${mono('BEFORE THEY OPEN THE GATES')}${H(p, 'Tell the people *downstream.*', b('tell the people') - 0.1, 76)}`, k3 + 0.05, { x: 110, y: 110, w: 1100 })}
     <div style="position:absolute;left:1400px;top:90px"><div id="${bell}" style="transform-origin:50% 0">${'<svg viewBox="0 0 160 170" width="200"><path d="M80 10 C 40 10 30 50 30 90 L 14 130 H 146 L 130 90 C 130 50 120 10 80 10 Z" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="7"/><circle cx="80" cy="146" r="14" fill="' + INK + '"/></svg>'}</div></div>
     ${K.villages(p, 24, b('the people downstream') - 0.1, { x: 260, y: 600, cols: 12, cell: 70, seed: 31, col: '#C9A06A' })}
-    <div style="position:absolute;left:0;right:0;top:880px;height:200px;background:${WATER};opacity:.8"></div>`, { enter: 'push' });
+    <div style="position:absolute;left:0;right:0;top:960px;height:120px;background:${WATER};opacity:.55"></div>`, { enter: 'push' });
   fx(p, '/home/user/gcp/ed1/media/sfx/bell.wav', b('before they open') - 0.1, -14); fx8(p, 'river.wav', b('the people downstream'), -24, 3);
   return p;
 }
@@ -433,7 +436,7 @@ export function letters() {
       <div style="font-family:'GCP Round',sans-serif;font-size:22px;color:#606060">📌 Pinned by Gold Coast Palava</div>
       <div style="display:flex;gap:20px;margin-top:16px"><div style="width:64px;height:64px;border-radius:50%;background:var(--red);color:#FCF5E8;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:34px;flex:none">G</div>
         <div><div style="font-family:'GCP Round',sans-serif;font-weight:700;font-size:24px">@GoldCoastPalava</div><div style="font-family:'GCP Round',sans-serif;font-size:28px;line-height:1.35;margin-top:8px;color:#0F0F0F">${body}</div></div></div></div>
-    ${p.chip('+ one line: was the deal worth it?', b('then add one line'), { kind: 'chip gold', x: 1300, y: 300 })}
+    ${p.chip('+ one line: worth it?', b('then add one line'), { kind: 'chip gold', x: 1320, y: 250 })}
     ${st1(p, 'comments-pin', b('pin the best'), { x: 1340, y: 420, w: 400, life: 'bob', until: s.dur })}
     ${p.chip('I’ll pin the best answer', b('pin the best') + 0.2, { kind: 'chip red', x: 1300, y: 860 })}`, { enter: 'push' });
   return p;
