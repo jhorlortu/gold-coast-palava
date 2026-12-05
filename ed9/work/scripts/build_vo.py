@@ -9,11 +9,17 @@
 #  - one word replaced: "July" in "the thirtieth of July 2026" (a slip; Martyrs' Day is 30 June) by the client's own
 #    "June" from "this June and July" a minute earlier.
 # Writes vo_edit.wav (48 kHz mono float, unprocessed) and edit_list.json (source spans, for the record).
-import json, re, subprocess, numpy as np
+import json, re, subprocess, glob, numpy as np
+# Pacing as Editions 6-8 (client-approved): 0.42 s between sentences, 0.22 s at comma joins, 0.65 s at paragraph breaks,
+# natural pauses capped at 0.55 s, 1.2 s between sections; 0.35 s where words were removed inside a take.
+S_GAP, C_GAP, PARA, MAXP, SECTION_GAP, JOIN = 0.42, 0.22, 0.65, 0.55, 1.2, 0.35
 W = '/home/user/gcp/ed9/work'; SR = 48000
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '/home/user/gcp/ed9/src/raw.m4a', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 M = [w for s in json.load(open(f'{W}/transcript_chunks.json'))['segments'] for w in s['words']]
 R = json.load(open(f'{W}/takes.json'))
+PARAS = [l.strip() for f in sorted(glob.glob(f'{W}/vo_sections/*.txt')) for l in open(f) if l.strip()]
+_ws = lambda t: ' '.join(t.split())
+PARA_END = {r['k'] for r in R if any(_ws(l).endswith(_ws(r['text'])) for l in PARAS)}
 norm = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
 env = np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(480) / 480, 'same'))[::480]   # 10 ms frames
 def quiet(a, b):
@@ -55,7 +61,9 @@ for r in R:
 # "That is the system we must beat" -> "team" from "a youth system feeding the team" two seconds earlier.
 SPL = {1795: 1012, 1673: 1669}
 # measured on the energy envelope (Whisper ends "44" after "forty"): target "forty" 1034.585-1034.935, source "forty-four" 479.885-480.595
-SPLT = {1795: (1034.585, 1034.935, 479.885, 480.595)}
+SPLT = {1795: (1034.585, 1034.935, 479.885, 480.595),
+        # "the system" (985.215-985.70: "sys-tem" runs into "we" with no gap) <- "team" 983.665-983.92 (t burst to m decay)
+        1673: (985.215, 985.70, 983.395, 983.92)}   # "the team" together: the client's "the" here is 40 ms and reads as "a"
 for t, src in SPL.items(): print('splice', M[t]['w'], '<-', M[src]['w'], M[src]['s'])
 out, edl = [], []
 def seg(a, b):
@@ -118,7 +126,7 @@ def gate(a, b, y):
 for pi, p in enumerate(pieces):
     idx = p['idx']; runs = [[idx[0]]]
     for i in idx[1:]:
-        if i != runs[-1][-1] + 1 or M[i]['s'] - M[runs[-1][-1]]['e'] > 0.7: runs.append([i])
+        if i != runs[-1][-1] + 1 or M[i]['s'] - M[runs[-1][-1]]['e'] > MAXP: runs.append([i])
         else: runs[-1].append(i)
     for ri, run in enumerate(runs):
         w0, w1 = M[run[0]], M[run[-1]]
@@ -137,13 +145,13 @@ for pi, p in enumerate(pieces):
             out.append(seg(cur, b)); edl.append({'piece': pi, 'src': [round(a, 3), round(b, 3)], 'splices': parts, 'text': ' '.join(M[i]['w'].strip() for i in run)})
         else:
             edl.append({'out_t': round(sum(len(o) for o in out) / SR, 3)}); out.append(seg(a, b)); edl[-1].update({'piece': pi, 'src': [round(a, 3), round(b, 3)], 'text': ' '.join(M[i]['w'].strip() for i in run)})
-        if ri < len(runs) - 1: out.append(sil(0.45))
+        if ri < len(runs) - 1: out.append(sil(JOIN if runs[ri + 1][0] != run[-1] + 1 else MAXP - 0.2))   # removed words / capped hesitation (cut padding adds ~0.2 s)
     for k in p['ks']:                    # words the recogniser missed but the client said (heard in review)
         if k in EXTRA_AFTER:
             a = SPAN[EXTRA_IDX[k][0]][0] - 0.03; b = SPAN[EXTRA_IDX[k][-1]][1] + 0.06
             out += [sil(0.32), seg(a, b)]; edl.append({'piece': pi, 'src': [round(a, 3), round(b, 3)], 'text': '(added) ' + EXTRA_TEXT[k]})
     nxt = pieces[pi + 1] if pi + 1 < len(pieces) else None
-    out.append(sil(1.4 if nxt and nxt['sec'] != p['sec'] else 0.6 if p['end'] else 0.32))
+    out.append(sil(SECTION_GAP if nxt and nxt['sec'] != p['sec'] else PARA if p['ks'][-1] in PARA_END else S_GAP if p['end'] else C_GAP))
 y = np.concatenate(out)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_f32le', f'{W}/vo_edit.wav'], input=y.tobytes(), check=True)
 json.dump(edl, open(f'{W}/edit_list.json', 'w'), indent=1)

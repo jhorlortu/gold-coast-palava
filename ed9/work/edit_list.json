@@ -4,21 +4,48 @@
   "piece": 0,
   "src": [
    4.76,
-   16.59
+   9.3
   ],
-  "text": "Somewhere in this building, a radio is playing a match nobody is really listening to. And on the whiteboard behind the shared table, somebody has written a football table in marker so thick it squeaked."
+  "text": "Somewhere in this building, a radio is playing a match nobody is really listening to."
  },
  {
-  "out_t": 12.28,
+  "out_t": 4.89,
+  "piece": 0,
+  "src": [
+   9.59,
+   16.59
+  ],
+  "text": "And on the whiteboard behind the shared table, somebody has written a football table in marker so thick it squeaked."
+ },
+ {
+  "out_t": 12.24,
   "piece": 0,
   "src": [
    17.12,
-   23.42
+   18.44
   ],
-  "text": "C\u00f4te d 'Ivoire, Ten. Gambia, 7. Ghana, 6. Somalia, nothing."
+  "text": "C\u00f4te d 'Ivoire, Ten."
  },
  {
-  "out_t": 19.03,
+  "out_t": 13.91,
+  "piece": 0,
+  "src": [
+   18.72,
+   21.85
+  ],
+  "text": "Gambia, 7. Ghana, 6."
+ },
+ {
+  "out_t": 17.39,
+  "piece": 0,
+  "src": [
+   21.95,
+   23.42
+  ],
+  "text": "Somalia, nothing."
+ },
+ {
+  "out_t": 19.21,
   "piece": 0,
   "src": [
    23.7,
@@ -27,7 +54,7 @@
   "text": "And under it, two dates in March, circled twice."
  },
  {
-  "out_t": 23.35,
+  "out_t": 23.43,
   "piece": 0,
   "src": [
    28.71,
@@ -36,7 +63,7 @@
   "text": "On the table lie an old ticket stop."
  },
  {
-  "out_t": 26.21,
+  "out_t": 26.19,
   "piece": 0,
   "src": [
    31.62,
@@ -45,7 +72,7 @@
   "text": "A transistor radio, and four small gold stars cut out of card."
  },
  {
-  "out_t": 31.98,
+  "out_t": 31.86,
   "piece": 0,
   "src": [
    37.64,
@@ -54,7 +81,7 @@
   "text": "Four stars for four titles."
  },
  {
-  "out_t": 35.12,
+  "out_t": 34.82,
   "piece": 1,
   "src": [
    50.56,
@@ -63,7 +90,7 @@
   "text": "Who cuts them out? And why there is no fifth one yet, I will tell you before we close."
  },
  {
-  "out_t": 40.85,
+  "out_t": 40.45,
   "piece": 1,
   "src": [
    56.79,
@@ -72,7 +99,7 @@
   "text": "My squad, how you dey?"
  },
  {
-  "out_t": 42.98,
+  "out_t": 42.48,
   "piece": 1,
   "src": [
    59.24,
@@ -81,7 +108,7 @@
   "text": "I am Kofi, the Editor. This is the Gold Coast Palava and this 9th edition costs about 50MB."
  },
  {
-  "out_t": 49.79,
+  "out_t": 49.19,
   "piece": 1,
   "src": [
    65.74,
@@ -90,7 +117,7 @@
   "text": "About the same as 10 minutes of a live stream. So spend it here."
  },
  {
-  "out_t": 54.09,
+  "out_t": 53.39,
   "piece": 1,
   "src": [
    70.09,
@@ -99,16 +126,25 @@
   "text": "If you missed our fifth edition on 1982 and our sixth on how Kwame Nkrumah State built a stage for our music, Go back for them first, because the same year and the same kind of states are in tonight's story too."
  },
  {
-  "out_t": 68.63,
+  "out_t": 67.73,
   "piece": 2,
   "src": [
    117.43,
-   120.34
+   118.28
   ],
-  "text": "Page 1. And every headline is a question."
+  "text": "Page 1."
  },
  {
-  "out_t": 71.99,
+  "out_t": 68.93,
+  "piece": 2,
+  "src": [
+   118.62,
+   120.34
+  ],
+  "text": "And every headline is a question."
+ },
+ {
+  "out_t": 71.0,
   "piece": 2,
   "src": [
    121.13,
@@ -117,7 +153,7 @@
   "text": "Alit."
  },
  {
-  "out_t": 73.38,
+  "out_t": 72.29,
   "piece": 2,
   "src": [
    122.66,
@@ -126,7 +162,7 @@
   "text": "How did four -time champions of Africa end up needing to beat C\u00f4te d 'Ivoire just to reach the next Cup of Nations?"
  },
  {
-  "out_t": 80.16,
+  "out_t": 78.97,
   "piece": 2,
   "src": [
    130.08,
@@ -135,7 +171,7 @@
   "text": "When did Ghana last lift the trophy and what were the soldiers doing in Accra that week?"
  },
  {
-  "out_t": 85.45,
+  "out_t": 84.08,
   "piece": 3,
   "src": [
    138.92,
@@ -144,7 +180,7 @@
   "text": "Why did the Black Stars reach the World Cup knockouts this summer and lose at home to the Gambia two months later?"
  },
  {
-  "out_t": 92.02,
+  "out_t": 90.55,
   "piece": 3,
   "src": [
    146.03,
@@ -153,7 +189,7 @@
   "text": "How many head coaches has Ghana had since 2022?"
  },
  {
-  "out_t": 95.76,
+  "out_t": 94.19,
   "piece": 3,
   "src": [
    150.27,
@@ -162,7 +198,7 @@
   "text": "And tucked in the corner like a classified ad. Which African trophy has never left Ghana since 1978?"
  },
  {
-  "out_t": 104.1,
+  "out_t": 102.33,
   "piece": 4,
   "src": [
    160.78,
@@ -171,7 +207,7 @@
   "text": "Starts with the stars."
  },
  {
-  "out_t": 106.03,
+  "out_t": 104.16,
   "piece": 4,
   "src": [
    162.64,
@@ -180,7 +216,7 @@
   "text": "In 1963, Ghana hosted its first Cup of Nations and won it. Beating Sudan 3 -0 in the final in Accra."
  },
  {
-  "out_t": 114.01,
+  "out_t": 112.04,
   "piece": 4,
   "src": [
    170.8,
@@ -189,7 +225,7 @@
   "text": "In 1965,"
  },
  {
-  "out_t": 115.95,
+  "out_t": 113.88,
   "piece": 4,
   "src": [
    172.47,
@@ -198,16 +234,25 @@
   "text": "we kept the trophy in Tunisia."
  },
  {
-  "out_t": 118.02,
+  "out_t": 115.85,
   "piece": 4,
   "src": [
    175.96,
-   185.86
+   183.15
   ],
-  "text": "In 1978, we won it again at home, beating Uganda 2 -0, and in 1982, we won it in Libya. Four titles in under 20 years."
+  "text": "In 1978, we won it again at home, beating Uganda 2 -0, and in 1982, we won it in Libya."
  },
  {
-  "out_t": 128.37,
+  "out_t": 123.39,
+  "piece": 4,
+  "src": [
+   183.48,
+   185.86
+  ],
+  "text": "Four titles in under 20 years."
+ },
+ {
+  "out_t": 126.12,
   "piece": 4,
   "src": [
    186.2,
@@ -216,7 +261,7 @@
   "text": "And for a long time, no country in Africa had more."
  },
  {
-  "out_t": 131.5,
+  "out_t": 129.15,
   "piece": 4,
   "src": [
    189.55,
@@ -225,7 +270,7 @@
   "text": "Then came the finals that got away."
  },
  {
-  "out_t": 134.15,
+  "out_t": 131.7,
   "piece": 5,
   "src": [
    195.42,
@@ -234,25 +279,43 @@
   "text": "And look closely at who took two of them."
  },
  {
-  "out_t": 136.94,
+  "out_t": 134.39,
   "piece": 5,
   "src": [
    200.64,
-   206.62
+   202.74
   ],
-  "text": "In Dakar in 1992, C\u00f4te d 'Ivoire beat us 11 -10 on penalties after a goalless final."
+  "text": "In Dakar in 1992,"
  },
  {
-  "out_t": 143.37,
+  "out_t": 136.84,
+  "piece": 5,
+  "src": [
+   202.94,
+   206.62
+  ],
+  "text": "C\u00f4te d 'Ivoire beat us 11 -10 on penalties after a goalless final."
+ },
+ {
+  "out_t": 140.87,
   "piece": 5,
   "src": [
    207.1,
-   212.95
+   210.51
   ],
-  "text": "In Rwanda in 2010, Egypt beat us 1 -0. And in Bata in 2015,"
+  "text": "In Rwanda in 2010, Egypt beat us 1 -0."
  },
  {
-  "out_t": 149.67,
+  "out_t": 144.63,
+  "piece": 5,
+  "src": [
+   210.88,
+   212.95
+  ],
+  "text": "And in Bata in 2015,"
+ },
+ {
+  "out_t": 147.05,
   "piece": 5,
   "src": [
    213.11,
@@ -261,7 +324,7 @@
   "text": "it was C\u00f4te d 'Ivoire again on penalties,"
  },
  {
-  "out_t": 152.17,
+  "out_t": 149.45,
   "piece": 5,
   "src": [
    220.14,
@@ -270,16 +333,25 @@
   "text": "With their goalkeeper stepping up to score the winning kick himself."
  },
  {
-  "out_t": 157.38,
+  "out_t": 154.71,
   "piece": 6,
   "src": [
    249.59,
-   253.48
+   250.77
   ],
-  "text": "Then the slide. In Cameroon in January 2022,"
+  "text": "Then the slide."
  },
  {
-  "out_t": 161.72,
+  "out_t": 156.24,
+  "piece": 6,
+  "src": [
+   251.11,
+   253.48
+  ],
+  "text": "In Cameroon in January 2022,"
+ },
+ {
+  "out_t": 158.96,
   "piece": 6,
   "src": [
    253.67,
@@ -288,7 +360,7 @@
   "text": "we went out in the group after losing to the Comoros."
  },
  {
-  "out_t": 165.22,
+  "out_t": 162.36,
   "piece": 6,
   "src": [
    257.29,
@@ -297,7 +369,7 @@
   "text": "In C\u00f4te d 'Ivoire in January 2024,"
  },
  {
-  "out_t": 168.32,
+  "out_t": 165.36,
   "piece": 6,
   "src": [
    259.98,
@@ -306,7 +378,7 @@
   "text": "we led Mozambique 2 -0 and conceded twice in stoppage time to go out again."
  },
  {
-  "out_t": 173.89,
+  "out_t": 170.83,
   "piece": 6,
   "src": [
    265.67,
@@ -315,7 +387,7 @@
   "text": "And in November 2024,"
  },
  {
-  "out_t": 176.29,
+  "out_t": 173.13,
   "piece": 6,
   "src": [
    267.7,
@@ -324,7 +396,7 @@
   "text": "in a group with Angola, Sudan and Niger, after six qualifiers without a single win, Three draws and three defeats, Ghana finished bottom and missed the Cup of Nations for the first time since 2004."
  },
  {
-  "out_t": 188.7,
+  "out_t": 185.44,
   "piece": 6,
   "src": [
    280.25,
@@ -333,16 +405,25 @@
   "text": "Chale, that's in pain me oo."
  },
  {
-  "out_t": 191.2,
+  "out_t": 187.84,
   "piece": 6,
   "src": [
    282.7,
-   289.9
+   284.44
   ],
-  "text": "But we must say it plainly, the team that once owned Africa watched the last tournament in Morocco on television."
+  "text": "But we must say it plainly,"
  },
  {
-  "out_t": 199.0,
+  "out_t": 189.93,
+  "piece": 6,
+  "src": [
+   284.74,
+   289.9
+  ],
+  "text": "the team that once owned Africa watched the last tournament in Morocco on television."
+ },
+ {
+  "out_t": 195.51,
   "piece": 7,
   "src": [
    304.84,
@@ -351,7 +432,7 @@
   "text": "Along the way, the bench kept changing. Otto Addo, Chris Houghton. Otowado again, then Carlos Queiroz, who took the team to the World Cup this summer, left Came back in September and left again on the 1st of October after two qualifying defeats."
  },
  {
-  "out_t": 215.51,
+  "out_t": 211.92,
   "piece": 8,
   "src": [
    327.09,
@@ -360,7 +441,7 @@
   "text": "And now, an interim coach, Kim Lars J\u00f6rkegren, borrowed from a women's team."
  },
  {
-  "out_t": 221.69,
+  "out_t": 217.9,
   "piece": 9,
   "src": [
    359.67,
@@ -369,7 +450,7 @@
   "text": "The last time was Friday the 19th of March 1982."
  },
  {
-  "out_t": 225.59,
+  "out_t": 221.7,
   "piece": 9,
   "src": [
    363.45,
@@ -378,7 +459,7 @@
   "text": "At the June 11th Stadium in Tripoli, Libya. In front of about 50 ,000 people who had come to watch their hosts win."
  },
  {
-  "out_t": 233.85,
+  "out_t": 229.78,
   "piece": 10,
   "src": [
    392.67,
@@ -387,16 +468,25 @@
   "text": "Back home, Flight Lieutenant Jerry Rawlings had ceased power less than three months earlier."
  },
  {
-  "out_t": 239.36,
+  "out_t": 235.19,
   "piece": 10,
   "src": [
    398.28,
-   405.27
+   401.47
   ],
-  "text": "On the last day of 1981, the curfew was on. And money was so short that the team's trip was itself a struggle."
+  "text": "On the last day of 1981, the curfew was on."
  },
  {
-  "out_t": 246.8,
+  "out_t": 238.73,
+  "piece": 10,
+  "src": [
+   401.76,
+   405.27
+  ],
+  "text": "And money was so short that the team's trip was itself a struggle."
+ },
+ {
+  "out_t": 242.59,
   "piece": 10,
   "src": [
    411.17,
@@ -405,16 +495,25 @@
   "text": "The road there had been hard."
  },
  {
-  "out_t": 249.45,
+  "out_t": 245.14,
   "piece": 10,
   "src": [
    425.2,
-   433.87
+   427.82
   ],
-  "text": "On the opening day, the 5th of March, Ghana needed a goal in the 89th minute from Opoku Nti to draw 2 -all. With these same Libyans,"
+  "text": "On the opening day, the 5th of March,"
  },
  {
-  "out_t": 258.44,
+  "out_t": 248.11,
+  "piece": 10,
+  "src": [
+   428.04,
+   433.87
+  ],
+  "text": "Ghana needed a goal in the 89th minute from Opoku Nti to draw 2 -all. With these same Libyans,"
+ },
+ {
+  "out_t": 254.16,
   "piece": 11,
   "src": [
    439.44,
@@ -423,7 +522,7 @@
   "text": "And in the semi -final in Benghazi, it took George Alhassan's extra -time goal to beat Algeria 3 -2."
  },
  {
-  "out_t": 265.31,
+  "out_t": 260.93,
   "piece": 11,
   "src": [
    446.37,
@@ -432,7 +531,7 @@
   "text": "So by the final, the Libyan crowd knew exactly who Alhassan was."
  },
  {
-  "out_t": 270.01,
+  "out_t": 265.53,
   "piece": 11,
   "src": [
    451.12,
@@ -441,7 +540,7 @@
   "text": "He puts Ghana ahead after 35 minutes."
  },
  {
-  "out_t": 273.75,
+  "out_t": 269.17,
   "piece": 11,
   "src": [
    454.89,
@@ -450,7 +549,7 @@
   "text": "Libyus Ali Al -Beshari,"
  },
  {
-  "out_t": 276.42,
+  "out_t": 271.74,
   "piece": 11,
   "src": [
    457.76,
@@ -459,7 +558,7 @@
   "text": "Equalize with 20 minutes left."
  },
  {
-  "out_t": 279.01,
+  "out_t": 274.23,
   "piece": 11,
   "src": [
    460.67,
@@ -468,16 +567,34 @@
   "text": "And after extra time, the final went to penalties. It was sudden death."
  },
  {
-  "out_t": 284.15,
+  "out_t": 279.27,
   "piece": 11,
   "src": [
    468.0,
-   473.38
+   470.0
   ],
-  "text": "And Ghana won 7 -6, the 4th star. In Muammar Gaddafi's own capital."
+  "text": "And Ghana won 7 -6,"
  },
  {
-  "out_t": 289.98,
+  "out_t": 281.62,
+  "piece": 11,
+  "src": [
+   470.13,
+   471.07
+  ],
+  "text": "the 4th star."
+ },
+ {
+  "out_t": 282.91,
+  "piece": 11,
+  "src": [
+   471.4,
+   473.38
+  ],
+  "text": "In Muammar Gaddafi's own capital."
+ },
+ {
+  "out_t": 285.24,
   "piece": 11,
   "src": [
    473.97,
@@ -486,7 +603,7 @@
   "text": "Records describe it as the first Cup of Nations final ever settled by a shootout."
  },
  {
-  "out_t": 295.62,
+  "out_t": 290.78,
   "piece": 11,
   "src": [
    479.67,
@@ -495,7 +612,7 @@
   "text": "44 years later, it is still the last star we have."
  },
  {
-  "out_t": 300.03,
+  "out_t": 295.09,
   "piece": 11,
   "src": [
    485.73,
@@ -504,16 +621,25 @@
   "text": "The World .D."
  },
  {
-  "out_t": 301.97,
+  "out_t": 296.93,
   "piece": 11,
   "src": [
    488.48,
-   503.92
+   493.55
   ],
-  "text": "On the same Friday on the island of South Georgia, in the far South Atlantic, A party of Argentine scrap metal workers landed at the old Hualan station of Leith. and raised the Argentine flag on the British -held territory."
+  "text": "On the same Friday on the island of South Georgia, in the far South Atlantic,"
  },
  {
-  "out_t": 317.86,
+  "out_t": 302.35,
+  "piece": 11,
+  "src": [
+   493.67,
+   503.92
+  ],
+  "text": "A party of Argentine scrap metal workers landed at the old Hualan station of Leith. and raised the Argentine flag on the British -held territory."
+ },
+ {
+  "out_t": 312.95,
   "piece": 11,
   "src": [
    504.22,
@@ -522,16 +648,25 @@
   "text": "Two weeks later, Argentina invaded the Falklands and the war began."
  },
  {
-  "out_t": 322.36,
+  "out_t": 317.35,
   "piece": 11,
   "src": [
    508.62,
-   516.05
+   510.01
   ],
-  "text": "On one Friday, one small flag started a war. And eleven men in white won a continent."
+  "text": "On one Friday,"
  },
  {
-  "out_t": 331.19,
+  "out_t": 319.09,
+  "piece": 11,
+  "src": [
+   510.21,
+   516.05
+  ],
+  "text": "one small flag started a war. And eleven men in white won a continent."
+ },
+ {
+  "out_t": 326.13,
   "piece": 12,
   "src": [
    751.19,
@@ -540,7 +675,7 @@
   "text": "Now the palava. And it comes in two rounds. Round one."
  },
  {
-  "out_t": 336.38,
+  "out_t": 331.22,
   "piece": 12,
   "src": [
    756.5,
@@ -549,7 +684,7 @@
   "text": "Is this about the people on the pitch or the system behind them?"
  },
  {
-  "out_t": 340.4,
+  "out_t": 335.06,
   "piece": 13,
   "src": [
    767.49,
@@ -558,16 +693,25 @@
   "text": "The Pitch Case"
  },
  {
-  "out_t": 342.17,
+  "out_t": 336.73,
   "piece": 13,
   "src": [
    769.18,
-   780.07
+   772.57
   ],
-  "text": "The same Black Stars qualified for two World Cups in a row. And this summer drew with England, beat Panama and reached the round of 32 for the first time since 2010."
+  "text": "The same Black Stars qualified for two World Cups in a row."
  },
  {
-  "out_t": 353.51,
+  "out_t": 340.47,
+  "piece": 13,
+  "src": [
+   772.92,
+   780.07
+  ],
+  "text": "And this summer drew with England, beat Panama and reached the round of 32 for the first time since 2010."
+ },
+ {
+  "out_t": 347.97,
   "piece": 13,
   "src": [
    781.54,
@@ -576,7 +720,7 @@
   "text": "So the talent is there."
  },
  {
-  "out_t": 355.35,
+  "out_t": 349.71,
   "piece": 13,
   "src": [
    785.55,
@@ -585,7 +729,7 @@
   "text": "And what has failed is selection, tactics and game management, like throwing away a two -goal lead at home. To the Gambia on the 29th of September."
  },
  {
-  "out_t": 365.39,
+  "out_t": 359.65,
   "piece": 13,
   "src": [
    796.99,
@@ -594,7 +738,7 @@
   "text": "The System Keys."
  },
  {
-  "out_t": 367.24,
+  "out_t": 361.4,
   "piece": 13,
   "src": [
    798.67,
@@ -603,7 +747,7 @@
   "text": "Five changes on the bench in four years. Short contracts. A local league that sells its best players before they mature,"
  },
  {
-  "out_t": 375.19,
+  "out_t": 369.25,
   "piece": 13,
   "src": [
    806.42,
@@ -612,7 +756,7 @@
   "text": "and a national team selected more and more from players. Raised abroad who meet each other only a few days before kickoff."
  },
  {
-  "out_t": 382.88,
+  "out_t": 376.84,
   "piece": 13,
   "src": [
    814.42,
@@ -621,7 +765,7 @@
   "text": "Both cases are made loudly in this country every week."
  },
  {
-  "out_t": 386.77,
+  "out_t": 380.63,
   "piece": 13,
   "src": [
    818.32,
@@ -630,7 +774,7 @@
   "text": "No verdict from this desk."
  },
  {
-  "out_t": 389.13,
+  "out_t": 382.89,
   "piece": 13,
   "src": [
    821.19,
@@ -639,7 +783,7 @@
   "text": "Round 2."
  },
  {
-  "out_t": 390.51,
+  "out_t": 384.17,
   "piece": 13,
   "src": [
    822.68,
@@ -648,7 +792,7 @@
   "text": "Can we still make it?"
  },
  {
-  "out_t": 392.51,
+  "out_t": 386.07,
   "piece": 13,
   "src": [
    824.8,
@@ -657,7 +801,7 @@
   "text": "Here is the Honest Maths."
  },
  {
-  "out_t": 394.81,
+  "out_t": 388.19,
   "piece": 14,
   "src": [
    830.88,
@@ -666,16 +810,25 @@
   "text": "Two teams go through from Group C."
  },
  {
-  "out_t": 397.33,
+  "out_t": 390.61,
   "piece": 14,
   "src": [
    833.56,
-   839.0
+   836.46
   ],
-  "text": "C\u00f4te d 'Ivoire have 10 points. The Gambia 7. Ghana, Six, Somalia, Nun."
+  "text": "C\u00f4te d 'Ivoire have 10 points. The Gambia 7."
  },
  {
-  "out_t": 403.22,
+  "out_t": 393.86,
+  "piece": 14,
+  "src": [
+   836.78,
+   839.0
+  ],
+  "text": "Ghana, Six, Somalia, Nun."
+ },
+ {
+  "out_t": 396.43,
   "piece": 14,
   "src": [
    839.53,
@@ -684,7 +837,7 @@
   "text": "We have two games left. C\u00f4te d 'Ivoire at home on the 24th of March"
  },
  {
-  "out_t": 407.63,
+  "out_t": 400.74,
   "piece": 15,
   "src": [
    848.36,
@@ -693,7 +846,7 @@
   "text": "And the Gambia in Banjul on the 28th."
  },
  {
-  "out_t": 410.38,
+  "out_t": 403.39,
   "piece": 15,
   "src": [
    851.38,
@@ -702,52 +855,106 @@
   "text": "Win both and Ghana reaches 12 points and qualification is in our hunts."
  },
  {
-  "out_t": 415.58,
+  "out_t": 408.41,
   "piece": 16,
   "src": [
    866.99,
-   874.36
+   869.73
   ],
-  "text": "Drop points and we are counting on others. With the tiebreakers against a Gambian side that already beat us in Accra."
+  "text": "Drop points and we are counting on others."
  },
  {
-  "out_t": 423.4,
+  "out_t": 411.5,
+  "piece": 16,
+  "src": [
+   869.88,
+   874.36
+  ],
+  "text": "With the tiebreakers against a Gambian side that already beat us in Accra."
+ },
+ {
+  "out_t": 416.33,
   "piece": 16,
   "src": [
    874.89,
-   886.29
+   879.4
   ],
-  "text": "Remember too, that the Gambia and C\u00f4te d 'Ivoire both still have Somalia to play. And Somalia have lost every game so far. So assume both of them collect those three points."
+  "text": "Remember too, that the Gambia and C\u00f4te d 'Ivoire both still have Somalia to play."
  },
  {
-  "out_t": 435.25,
+  "out_t": 421.19,
+  "piece": 16,
+  "src": [
+   879.65,
+   886.29
+  ],
+  "text": "And Somalia have lost every game so far. So assume both of them collect those three points."
+ },
+ {
+  "out_t": 428.18,
   "piece": 16,
   "src": [
    886.68,
-   892.2
+   890.76
   ],
-  "text": "That is why the 24th of March is not just a big game. It is the season."
+  "text": "That is why the 24th of March is not just a big game."
  },
  {
-  "out_t": 442.17,
+  "out_t": 432.61,
+  "piece": 16,
+  "src": [
+   891.04,
+   892.2
+  ],
+  "text": "It is the season."
+ },
+ {
+  "out_t": 434.97,
   "piece": 17,
   "src": [
    897.28,
-   901.26
+   898.52
   ],
-  "text": "Then, the states treated football as a national project."
+  "text": "Then,"
  },
  {
-  "out_t": 446.6,
+  "out_t": 436.56,
+  "piece": 17,
+  "src": [
+   898.73,
+   901.26
+  ],
+  "text": "the states treated football as a national project."
+ },
+ {
+  "out_t": 439.44,
   "piece": 17,
   "src": [
    901.62,
-   920.01
+   903.25
   ],
-  "text": "In 1961, Nkrumah's sports chief, Ohene Djan, built a super club called Real Republikans. Drawing the country's best players from the other clubs so that the national team will train together all year. And the titles of 1963 and 1965 came out of that machine."
+  "text": "In 1961,"
  },
  {
-  "out_t": 465.44,
+  "out_t": 441.42,
+  "piece": 17,
+  "src": [
+   903.32,
+   905.49
+  ],
+  "text": "Nkrumah's sports chief, Ohene Djan,"
+ },
+ {
+  "out_t": 443.94,
+  "piece": 17,
+  "src": [
+   905.74,
+   920.01
+  ],
+  "text": "built a super club called Real Republikans. Drawing the country's best players from the other clubs so that the national team will train together all year. And the titles of 1963 and 1965 came out of that machine."
+ },
+ {
+  "out_t": 458.56,
   "piece": 17,
   "src": [
    920.64,
@@ -756,16 +963,25 @@
   "text": "It died with the coup of 1966, and every era since, Has argued about whether it was genius or a raid on the clubs."
  },
  {
-  "out_t": 474.69,
+  "out_t": 467.71,
   "piece": 17,
   "src": [
    930.01,
-   936.71
+   934.17
   ],
-  "text": "Now the national teams assembled across Europe for a few days at a time, the bench changes faster than jerseys,"
+  "text": "Now the national teams assembled across Europe for a few days at a time,"
  },
  {
-  "out_t": 481.71,
+  "out_t": 472.22,
+  "piece": 17,
+  "src": [
+   934.47,
+   936.71
+  ],
+  "text": "the bench changes faster than jerseys,"
+ },
+ {
+  "out_t": 474.68,
   "piece": 18,
   "src": [
    945.41,
@@ -774,7 +990,7 @@
   "text": "And the Federation itself has said publicly that it takes full responsibility for this campaign's start."
  },
  {
-  "out_t": 488.43,
+  "out_t": 481.3,
   "piece": 18,
   "src": [
    953.81,
@@ -783,7 +999,7 @@
   "text": "Look across the border for the plot twist."
  },
  {
-  "out_t": 491.17,
+  "out_t": 483.94,
   "piece": 18,
   "src": [
    956.49,
@@ -792,7 +1008,7 @@
   "text": "In January 2024,"
  },
  {
-  "out_t": 493.38,
+  "out_t": 486.05,
   "piece": 18,
   "src": [
    958.56,
@@ -801,7 +1017,7 @@
   "text": "C\u00f4te d 'Ivoire were hosting the Cup of Nations. And we're nearly out in the group after losing 4 -0 to Equatorial Guinea."
  },
  {
-  "out_t": 499.9,
+  "out_t": 492.47,
   "piece": 18,
   "src": [
    965.23,
@@ -810,16 +1026,25 @@
   "text": "They sacked their coach in the middle of the tournament."
  },
  {
-  "out_t": 502.86,
+  "out_t": 495.33,
   "piece": 18,
   "src": [
    968.13,
-   974.56
+   970.75
   ],
-  "text": "Handed the team to his assistant, Ms Fa\u00e9. And on the 11th of February, they beat Nigeria in the final."
+  "text": "Handed the team to his assistant, Ms Fa\u00e9."
  },
  {
-  "out_t": 509.74,
+  "out_t": 498.3,
+  "piece": 18,
+  "src": [
+   971.02,
+   974.56
+  ],
+  "text": "And on the 11th of February, they beat Nigeria in the final."
+ },
+ {
+  "out_t": 502.19,
   "piece": 18,
   "src": [
    975.36,
@@ -836,19 +1061,19 @@
   "splices": [
    {
     "replace": [
-     985.275,
-     985.545
+     985.215,
+     985.7
     ],
     "with": [
-     983.62,
-     984.03
+     983.395,
+     983.92
     ]
    }
   ],
   "text": "That is the system we must beat on the 24th of March."
  },
  {
-  "out_t": 523.44,
+  "out_t": 515.59,
   "piece": 18,
   "src": [
    989.78,
@@ -857,7 +1082,7 @@
   "text": "And here is the item in the corner of page 1."
  },
  {
-  "out_t": 526.55,
+  "out_t": 518.6,
   "piece": 18,
   "src": [
    992.87,
@@ -866,7 +1091,7 @@
   "text": "The original African Cup of Nations trophy never left Ghana after 1978."
  },
  {
-  "out_t": 531.36,
+  "out_t": 523.31,
   "piece": 18,
   "src": [
    997.71,
@@ -875,7 +1100,7 @@
   "text": "Under the rules of the day, the first country to win the cup three times kept it forever."
  },
  {
-  "out_t": 537.46,
+  "out_t": 529.31,
   "piece": 18,
   "src": [
    1003.71,
@@ -884,7 +1109,7 @@
   "text": "And when we beat Uganda in Accra that match,"
  },
  {
-  "out_t": 540.54,
+  "out_t": 532.29,
   "piece": 18,
   "src": [
    1008.15,
@@ -893,7 +1118,7 @@
   "text": "The original trophy became ours."
  },
  {
-  "out_t": 543.2,
+  "out_t": 534.77,
   "piece": 19,
   "src": [
    1016.73,
@@ -922,7 +1147,7 @@
   "text": "We own the first cup of African football outright, and we have not won the newer ones in 40 years."
  },
  {
-  "out_t": 556.65,
+  "out_t": 547.84,
   "piece": 21,
   "src": [
    1036.72,
@@ -931,7 +1156,7 @@
   "text": "Back at the Nest, the whiteboard is Kwame's. Kwame the Combative has bet Aba a week of lunch that Ghana would not just qualify but top the group."
  },
  {
-  "out_t": 566.85,
+  "out_t": 557.94,
   "piece": 21,
   "src": [
    1046.98,
@@ -940,25 +1165,43 @@
   "text": "And he wrote the table up himself so that he could stare at it every morning."
  },
  {
-  "out_t": 572.4,
+  "out_t": 563.31,
   "piece": 22,
   "src": [
    1059.62,
-   1066.18
+   1062.75
   ],
-  "text": "On Monday, Baaba printed him the record. No Cup of Nations knockouts win since 2017."
+  "text": "On Monday, Baaba printed him the record."
  },
  {
-  "out_t": 579.41,
+  "out_t": 566.79,
+  "piece": 22,
+  "src": [
+   1063.03,
+   1066.18
+  ],
+  "text": "No Cup of Nations knockouts win since 2017."
+ },
+ {
+  "out_t": 570.29,
   "piece": 22,
   "src": [
    1066.57,
-   1071.36
+   1068.06
   ],
-  "text": "Two group exits, one missed tournament, a lead thrown away at home."
+  "text": "Two group exits,"
  },
  {
-  "out_t": 584.65,
+  "out_t": 572.13,
+  "piece": 22,
+  "src": [
+   1068.2,
+   1071.36
+  ],
+  "text": "one missed tournament, a lead thrown away at home."
+ },
+ {
+  "out_t": 575.64,
   "piece": 22,
   "src": [
    1071.79,
@@ -967,7 +1210,7 @@
   "text": "Kwame read every line of it and for once he did not shout."
  },
  {
-  "out_t": 588.4,
+  "out_t": 579.29,
   "piece": 22,
   "src": [
    1075.51,
@@ -976,7 +1219,7 @@
   "text": "He cut out the four gold stars on the table himself."
  },
  {
-  "out_t": 591.8,
+  "out_t": 582.59,
   "piece": 22,
   "src": [
    1078.82,
@@ -985,7 +1228,7 @@
   "text": "One for each title."
  },
  {
-  "out_t": 593.78,
+  "out_t": 584.47,
   "piece": 22,
   "src": [
    1082.24,
@@ -994,16 +1237,25 @@
   "text": "And left space beside them for a fifth."
  },
  {
-  "out_t": 596.7,
+  "out_t": 587.29,
   "piece": 22,
   "src": [
    1085.3,
-   1093.29
+   1088.85
   ],
-  "text": "Then he did something none of us expected from the loudest man in the room. He asked Amo the Descending to listen to the radio commentary of the Gambia defeat with him."
+  "text": "Then he did something none of us expected from the loudest man in the room."
  },
  {
-  "out_t": 605.14,
+  "out_t": 591.19,
+  "piece": 22,
+  "src": [
+   1089.15,
+   1093.29
+  ],
+  "text": "He asked Amo the Descending to listen to the radio commentary of the Gambia defeat with him."
+ },
+ {
+  "out_t": 595.68,
   "piece": 22,
   "src": [
    1094.11,
@@ -1012,7 +1264,7 @@
   "text": "All 90 minutes, and to tell him the exact moments the crowd stopped believing."
  },
  {
-  "out_t": 610.46,
+  "out_t": 600.9,
   "piece": 22,
   "src": [
    1099.99,
@@ -1021,7 +1273,7 @@
   "text": "Amo told him the 61st minute, long before the final goal."
  },
  {
-  "out_t": 615.18,
+  "out_t": 605.52,
   "piece": 22,
   "src": [
    1104.92,
@@ -1030,7 +1282,7 @@
   "text": "Kwame says he is betting on Ghana, but he has changed the bets."
  },
  {
-  "out_t": 619.88,
+  "out_t": 610.12,
   "piece": 22,
   "src": [
    1112.07,
@@ -1039,7 +1291,7 @@
   "text": "He no longer says we will top the group. He says we will beat C\u00f4te d 'Ivoire. And that the players must hear a crowd that believes until the 90th minute."
  },
  {
-  "out_t": 628.39,
+  "out_t": 618.53,
   "piece": 22,
   "src": [
    1120.57,
@@ -1048,25 +1300,52 @@
   "text": "I will tell you more about Kwame in good time."
  },
  {
-  "out_t": 632.14,
+  "out_t": 622.08,
   "piece": 23,
   "src": [
    1124.59,
-   1134.13
+   1127.53
   ],
-  "text": "When I studied psychology, one idea stayed with me. People and animals that fail again and again can learn to stop trying even when the door is opened."
+  "text": "When I studied psychology, one idea stayed with me."
  },
  {
-  "out_t": 642.13,
+  "out_t": 625.37,
+  "piece": 23,
+  "src": [
+   1127.82,
+   1134.13
+  ],
+  "text": "People and animals that fail again and again can learn to stop trying even when the door is opened."
+ },
+ {
+  "out_t": 632.03,
   "piece": 23,
   "src": [
    1134.73,
-   1143.93
+   1136.21
   ],
-  "text": "Teams can learn it too. The Cure is not a famous coach. It is a run of small wins, remembered on purpose until winning feels normal again."
+  "text": "Teams can learn it too."
  },
  {
-  "out_t": 652.73,
+  "out_t": 633.86,
+  "piece": 23,
+  "src": [
+   1136.58,
+   1138.66
+  ],
+  "text": "The Cure is not a famous coach."
+ },
+ {
+  "out_t": 636.29,
+  "piece": 23,
+  "src": [
+   1138.9,
+   1143.93
+  ],
+  "text": "It is a run of small wins, remembered on purpose until winning feels normal again."
+ },
+ {
+  "out_t": 642.52,
   "piece": 24,
   "src": [
    1146.09,
@@ -1075,7 +1354,7 @@
   "text": "Lettuce Page. And this week's question is a challenge."
  },
  {
-  "out_t": 656.94,
+  "out_t": 646.63,
   "piece": 24,
   "src": [
    1150.16,
@@ -1084,16 +1363,25 @@
   "text": "Four titles by 1982. Nonsense."
  },
  {
-  "out_t": 660.94,
+  "out_t": 650.53,
   "piece": 24,
   "src": [
    1155.25,
-   1162.84
+   1158.28
   ],
-  "text": "A missed tournament and two qualifiers left. Is Ghana's problem the coaches and players or the system behind them?"
+  "text": "A missed tournament and two qualifiers left."
  },
  {
-  "out_t": 668.98,
+  "out_t": 653.91,
+  "piece": 24,
+  "src": [
+   1158.55,
+   1162.84
+  ],
+  "text": "Is Ghana's problem the coaches and players or the system behind them?"
+ },
+ {
+  "out_t": 658.55,
   "piece": 24,
   "src": [
    1165.6,
@@ -1102,7 +1390,7 @@
   "text": "And what one change would you make before the 24th of March?"
  },
  {
-  "out_t": 673.12,
+  "out_t": 662.59,
   "piece": 24,
   "src": [
    1169.68,
@@ -1111,7 +1399,7 @@
   "text": "Make your case in the comments and I'll pin the strongest argument."
  },
  {
-  "out_t": 677.66,
+  "out_t": 666.93,
   "piece": 25,
   "src": [
    1175.13,

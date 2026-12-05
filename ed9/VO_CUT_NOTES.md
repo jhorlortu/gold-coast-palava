@@ -1,46 +1,62 @@
-# Edition 9 "The Last Time" — voiceover cut notes (v1, 5 Dec 2026)
+# Edition 9 — "The Last Time" · Voiceover cut notes (v1, 5 Dec 2026)
 
-Source: the client's raw recording `src/raw.m4a` (19:57, 48 kHz AAC, many retakes).
-Delivered: `src/vo_final.wav` (44.1 kHz / 24-bit mono, −14.1 LUFS, −1.5 dBTP) and `src/vo.mp3` (320 kbps, to listen).
-`src/vo_AB_before_after.mp3`: the opening 22 s raw, then the same lines mastered.
-Length: 11:37.5 of voice (the client reads at ~172 words a minute; the script assumed 200, so 9:05 → 11:37).
+**Files:** `ed9/src/vo_final.wav` (master, **44.1 kHz / 24-bit**), `ed9/src/vo.mp3` (320 kbps, to listen),
+before/after sample `ed9/src/vo_AB_before_after.mp3` (the opening 22 s: raw recording level-matched, then the master).
+**Length:** 11:28 of voice (raw recording 19:57) · **Loudness:** −14.1 LUFS, true peak −1.5 dBTP.
+You read at ~172 words a minute (the script's timing assumed 200), so with stings, COMBO1/2 and the Colophon the
+edition will land near 13 minutes rather than 10.
+**Pacing (as Editions 6–8):** 0.42 s between sentences, 0.22 s at comma joins, 0.65 s at paragraph breaks, natural
+pauses capped at 0.55 s, 1.2 s between sections.
 
-## Pipeline (`work/`)
-1. `scripts/transcribe_chunks.py` — utterance-by-utterance Whisper (large-v3-turbo) → `transcript_chunks.json`.
-2. `scripts/pick_takes.py` — best take per script clause (`vo_sections/*.txt`) → `takes.json`.
-3. `scripts/overrides.py` — takes chosen by hand where the picker was wrong (listed below).
-4. `scripts/build_vo.py` — cuts at the quietest point outside each word's voiced sound (word endings protected),
-   breaths turned down, 0.32 / 0.6 / 1.4 s pauses (clause / sentence / section); word splices → `vo_edit.wav`.
-5. `scripts/dfn_enhance.py` (DeepFilterNet3, isolated venv) → `src/vo_dfn.wav`.
-6. `scripts/master_vo.py` + `scripts/vochain.py`: HPF 75 Hz, tone-match EQ to the ElevenLabs reference below 2 kHz
-   only (`eq_gains_smooth.json`; the full fit in `eq_gains_fitted.json` would have cut the highs), de-esser,
-   presence +1.5 dB at 5 kHz and air shelf +3 dB at 9 kHz (client: "increase the high end"), two gentle compressors,
-   limiter −3 dBFS, −14 LUFS, soxr to 44.1 kHz/24-bit.
-7. `scripts/diffcheck.py transcript_cut.json` — word diff of the cut against the script (`diff.txt`).
+**Processing (Edition 6–8 chain, which you approved):** best take of every line chosen against the script; cuts at the
+quietest point outside each word's voiced sound (word endings and the last digits of years protected); breaths turned
+down, clicks removed; DeepFilterNet3 speech enhancement (background noise and room removed); high-pass 75 Hz; tone-match
+EQ toward the house voice (highs never cut more than 1.5 dB); warmth +2.5 dB at 120 Hz, −1 dB at 280 Hz, presence
++1.5 dB at 3.8 kHz, **air +5.5 dB above 9 kHz** (Ed6–8 used +4; you asked for more high end); de-esser; two gentle
+compressors; limiter; oversampled safety limiter; 44.1 kHz. Checked by transcribing the finished master and diffing it
+word by word against the script (`work/diff.txt`): every name, year and number is present.
 
-## Take choices made by hand
-- "Our lead:" kept (Whisper hears "Alit").
-- "…with their goalkeeper stepping **up** to score…" from the retake (first take dropped "up").
-- "On the opening day, the fifth of March…" both from the retake, so it flows.
-- "It was sudden death, and Ghana won seven to six" — the false start "And Ghana won six" removed.
-- "So the talent is there, and what has failed…" — "And that…" removed.
-- "The Cup of Nations **has** been played…" retake (first take: "had … ever since won").
-- "One for each title, and left space beside them…" — restart removed.
-- "…he no longer says **we** will top the group" — retake ("he will top" removed).
-- "four titles by 1982, none since, a missed tournament…" — "a tournament?" restart removed.
-- "…or the system behind them, and what one change…" — "And what won't change?" removed.
-- "fifty megabytes" kept in both price lines.
+## Section start times in the cut
+| Section | Starts | Section | Starts |
+|---|---|---|---|
+| The Nest (cold open) | 0:00 | Then v Now | 7:15 |
+| "My squad, how you dey?" | 0:40 | The Team Aside | 9:08 |
+| Front Page | 1:06 | The Editor's Note | 10:22 |
+| Lead Story | 1:42 | Letters Page | 10:42 |
+| The Wire | 3:38 | The Dispatch | 11:05 |
+| The Palava Desk | 5:26 | | |
 
-## Word splices (client's own voice)
-- "in **forty-four** years" (the only take said "in forty years") ← "Forty-four" from "Forty-four years later" (The Wire).
-  Whisper ends that word after "forty"; the splice uses times measured on the energy envelope.
-- "That is the **team** we must beat" (the only take said "system") ← "team" from "…a youth system feeding the team".
+## Please listen and confirm (two word splices, your own voice)
+1. **9:00 — "we have not won the newer ones in forty-four years."** Your only take said "in **forty** years". I put in
+   your "forty-four" from "Forty-four years later" in The Wire.
+2. **8:31 — "That is the team we must beat on the twenty-fourth of March."** Your only take said "That is the
+   **system** we must beat". I put in "the team" from "…a youth system feeding the team" two seconds earlier.
+   (If you prefer your original wording — it also makes sense — say so and I will restore it.)
 
-## Said differently from the script (only one take exists; left as recorded — client to decide)
-- "watch **their** hosts win" (script: the hosts) · "**It was** sudden death" (It went to) · "**the** war began" (a war)
-- "Ghana **would** not just qualify" (will) · "Kwame says he is betting" (script: is **still** betting)
-- "changed the **bets**" (bet) · "is in **our** hands" (in our **own** hands)
-- "the national team**'s** assembled across Europe" (is assembled **from** across Europe) · "faster than jerseys" (than **the** jerseys)
-- "borrowed from **a** women's team" (our women's team) · "even when the door is open**ed**" · "I'll pin" (I will pin)
-- "how **Kwame** Nkrumah's state" (Nkrumah's state) · "the same kind of state**s**"
-- Names to listen for: Luanda (Whisper hears "Lwanda"/"Rwanda"), Björkegren, Al-Beshari, Emerse Faé, "dispatched".
+## Kept as recorded (small differences from the script; only one take exists — say if you want pickups)
+- 4:38 "**It was** sudden death" (It went to) · 5:16 "and **the** war began" (a war)
+- 3:36 "borrowed from **a** women's team" (our women's team; the other take said "the women's national team")
+- 6:47 "qualification is in our hands" (script: in our **own** hands)
+- 7:49 "the national team's assembled across Europe" (is assembled **from** across Europe) · 7:54 "faster than jerseys" (than **the** jerseys)
+- 9:15 "Ghana **would** not just qualify" (will) · 10:07 "Kwame says he is betting" (is **still** betting) · "changed the **bets**"
+- 0:58 "how **Kwame** Nkrumah's state" · 1:05 "the same kind of state**s**" · 10:31 "the door is open**ed**" · 11:04 "I'll pin"
+- Names Whisper mishears but that sound right: Luanda, Otto Addo, Hughton, Queiroz, Björkegren, Opoku Nti, Alhassan,
+  Al-Beshari, Ohene Djan, Emerse Faé, Baaba, Amo, Bunkpurugu, Half Assini, "Chale, the thing pain me oo", "Menners, vim dey".
+
+## Takes removed / chosen
+"Who cut them out? And why the—" and "…no fifth star yet?" (kept the 3rd pass) · "every question is a headline"
+(kept "every headline is a question", with "Our lead:") · "How did four-time champions… African Cup of Nations" ·
+"Why do the Black Stars reach the—" · "And look closely at who took them" · "stepping to score" (kept "stepping **up**
+to score") · two broken "Then the slide" starts and a practice run of names · "Along the way…" first pass ·
+"borrowed from the women's national team" · "The last time… in front of Obwald" · "Flight Luton… the kefi was on…
+the team's trip itself" (kept the 2nd pass) · "Ghana needed a goal in the 80th" · "…George Alhassan's extra—" ·
+"And Ghana won six" · "The same Black Stars qualify for two—" · "And that…" · "Two teams go through from—" ·
+"…the Gambia in Banjul. On the 28th" · "Drop points and we are counting—" and the first "tie-breakers" line ·
+"…responsibility for **the** campaign's start" · "the originals" · "had been played… ever since won" ·
+"We own the first Cup of Nations football" · "No Cup of Nations knockouts win." (first) · "And left space." ·
+"He no longer says he will top" · "Nonsense. A tournament?" restart · "And what won't change?".
+
+## Pipeline (`ed9/work/`)
+`scripts/transcribe_chunks.py` → `scripts/pick_takes.py` → `scripts/overrides.py` (hand-picked takes) →
+`scripts/build_vo.py` (cuts, gating, pacing, splices `SPL`/`SPLT`) → `scripts/dfn_enhance.py` (DeepFilterNet3 venv) →
+`scripts/master_vo.py` + `scripts/vochain.py` → `transcribe.py` + `scripts/diffcheck.py`.

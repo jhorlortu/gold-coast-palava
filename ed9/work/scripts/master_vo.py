@@ -1,4 +1,4 @@
-# Edition 9 (from Special No. 3): master the cut VO (after DeepFilterNet3): shared chain in scripts/vochain.py (HPF, matching EQ toward the client's
+# Edition 9: master the cut VO with the Edition 6-8 chain (vochain.py) (after DeepFilterNet3): shared chain in scripts/vochain.py (HPF, matching EQ toward the client's
 # ElevenLabs VO, de-ess, two gentle compressors, light limiter), make-up gain iterated to -14 LUFS, 44.1 kHz / 24-bit.
 import json, subprocess, re, sys
 sys.path.insert(0, "/home/user/gcp/ed9/work/scripts")
