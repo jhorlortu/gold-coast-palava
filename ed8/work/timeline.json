@@ -183,7 +183,89 @@
    "dur": 6.6
   }
  ],
- "music": [],
+ "music": [
+  {
+   "style": "tension",
+   "T": 190.81,
+   "len": 36.67,
+   "db": -29,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 226.98,
+   "len": 6.14,
+   "db": -29,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "tension",
+   "T": 272.762,
+   "len": 13.14,
+   "db": -29,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 304.872,
+   "len": 25.23,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "wait",
+   "T": 337.626,
+   "len": 58.93,
+   "db": -31,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 414.506,
+   "len": 25.75,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "tension",
+   "T": 456.828,
+   "len": 57.76,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 514.588,
+   "len": 63.98,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 580.068,
+   "len": 62.07,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  }
+ ],
  "soundtrack": {
   "segments": [
    {
