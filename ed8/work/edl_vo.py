@@ -54,7 +54,7 @@ SECTIONS = [
   (454.69, 471.47, 0.50, "Nkrumah had promised ... could feed them."),
   (479.29, 484.84, 0.50, "The thing pain me oo: the people who gave up the most ... the light.  [retake]"),
  ]),
- ("the-wire", [
+ ("wire", [
   (539.21, 548.21, None, "On Saturday the twenty-second of January 1966 ... the Volta River dam,  [5th take]"),
   (556.94, 563.10, 0.30, "and he paid tribute that day ... in the interests of the nation.  [retake]"),
   (589.04, 604.87, 0.50, "He called it the start of Ghana's industrial age ... sugar, soap and milk.  [2nd pass]"),
@@ -113,7 +113,7 @@ SECTIONS = [
   (1417.53, 1420.37, 0.50, "Engineers plan for that day from the first line."),
   (1421.09, 1426.42, 0.50, "Nations should too. They should tell the people downstream before they open the gates."),
  ]),
- ("letters-page", [
+ ("letters", [
   (1429.43, 1450.71, None, "Letters Page ... Answer both (questions) ... I will pin the best answer.  ['questions in' is joined speech]"),
  ]),
  ("dispatch", [

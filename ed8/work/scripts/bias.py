@@ -1,7 +1,7 @@
 # Caption-sync check: every true speech onset in the audio (voice after >=0.15 s of silence) is matched to the nearest
 # transcript word start; prints median offset (positive = transcript LATE) and spread.
 import json, sys, numpy as np
-W = sys.argv[1] if len(sys.argv) > 1 else '/home/user/gcp/ed7/work'
+W = sys.argv[1] if len(sys.argv) > 1 else '/home/user/gcp/ed8/work'
 TRF = sys.argv[2] if len(sys.argv) > 2 else 'transcript.json'
 p = np.fromfile(f'{W}/vo16k.raw', np.int16).astype(np.float32)
 rms = np.sqrt(np.convolve(p ** 2, np.ones(160) / 160, 'same')[::160] + 1e-9); thr = np.percentile(rms, 20) * 2.5

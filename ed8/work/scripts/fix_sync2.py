@@ -2,7 +2,7 @@
 # stretched across the pause. (A) a word starting late after an onset -> snap its start to the onset (-0.02 s);
 # (B) a word placed too early with no word for the onset -> move it onto the onset. Then keep starts monotonic.
 import json, numpy as np
-W = '/home/user/gcp/ed7/work'
+W = '/home/user/gcp/ed8/work'
 x = np.fromfile(f'{W}/vo16k.raw', np.int16).astype(np.float32)
 rms = np.sqrt(np.convolve(x ** 2, np.ones(160) / 160, 'same')[::160] + 1e-9); thr = np.percentile(rms[rms > 1], 20) * 2.5; on = rms > thr
 onsets = [j / 100 for j in range(15, len(on) - 5) if on[j] and on[j:j + 5].all() and not on[j - 15:j].any()]
