@@ -26,9 +26,9 @@ SECTIONS = [
   (98.10, 102.86, 0.50, "Whose pot that is ... before we close.  [2nd take]"),
  ]),
  ("welcome", [
-  (104.74, "w110.44", None, "Chale, how the thing dey go? ... and this"),
-  ("w1453.11", "w1453.43", 0.0, "eighth  [spliced from the Dispatch: 'the eighth edition']"),
-  ("w110.44", 114.58, 0.0, "edition costs about fifty megabytes ... in case."),
+  (104.74, 110.44, None, "Chale, how the thing dey go? ... and this"),
+  (1453.11, 1453.43, 0.0, "eighth  [spliced from the Dispatch: 'the eighth edition']"),
+  (110.44, 114.58, 0.0, "edition costs about fifty megabytes ... in case."),
   (138.88, 152.06, 0.50, "If you missed our second edition ... argued against.  [3rd take]"),
  ]),
  ("front-page", [
@@ -80,14 +80,14 @@ SECTIONS = [
  ]),
  ("then-v-now", [
   (953.26, 961.00, None, "Then, the dam was the pride ... only when it fails."),
-  (962.00, 972.45, 0.50, "In September and October 2023 ... spilled water from Akosombo and Kpong,  [1st pass]"),
+  (962.00, 972.45, 0.50, "In September and October 2023 ... spilled water from (their) Akosombo and Kpong,  [1st pass; 'from their' is joined speech, no clean cut]"),
   (1005.32, 1012.85, 0.30, "and more than thirty thousand people downstream ... lost their homes to the flood.  [3rd pass]"),
   (1013.95, 1017.53, 0.50, "The VRA has said the spill was necessary to protect the dam;"),
   (1029.49, 1039.72, 0.30, "a parliamentary committee later called it technically justified ... still waiting.  [3rd take]"),
   (1040.72, "w1045.50", 0.50, "Then on Thursday the twenty-third of April this year, at about two in the afternoon,"),
   (1048.02, 1060.49, 0.22, "fire tore through the GRIDCo substation ... from Accra to Tamale.  [retake]"),
-  (1061.62, "w1062.62", 0.50, "The President visited"),
-  ("w1063.76", 1068.09, 0.10, "and called it an act of God; the cause is still under investigation.  ['on the thirteenth' removed: script says thirtieth]"),
+  (1061.62, "x1062.82", 0.50, "The President visited"),
+  ("x1063.91", 1068.09, 0.12, "and called it an act of God; the cause is still under investigation.  ['on the thirteenth' removed: script says thirtieth]"),
   (1084.62, 1102.37, 1.00, "Look south for a mirror ... drowned their homes.  [2nd pass]"),
   (1103.15, "w1105.41", 0.50, "Big dams light the cities first;"),
   (1109.32, 1112.44, 0.30, "the people beside the water are too often the last in the queue.  [retake]"),
@@ -97,7 +97,8 @@ SECTIONS = [
   (1261.06, 1263.32, 0.50, "Ghana's greatest forest is at the bottom of a lake.  [retake]"),
  ]),
  ("team-aside", [
-  (1268.68, 1297.27, None, "Back at the Nest, the clay pot is Baaba's ... over thirty years."),
+  (1268.68, "x1286.34", None, "Back at the Nest, the clay pot is Baaba's ... they were moved"),
+  ("x1286.68", 1297.27, 0.06, "to one of the fifty-two resettlement towns ... over thirty years.  ['on' removed]"),
   (1303.33, 1307.51, 0.50, "The pot is the only thing ... still survives.  [retake]"),
   (1315.24, 1320.28, 0.50, "Baaba did the research ... asked to do it,  [retake: 1st said 'anybody']"),
   (1326.96, 1335.44, 0.30, "and when Kwame, The Combative ... went back to her desk.  [retake: 1st said 'prize']"),
@@ -113,7 +114,7 @@ SECTIONS = [
   (1421.09, 1426.42, 0.50, "Nations should too. They should tell the people downstream before they open the gates."),
  ]),
  ("letters-page", [
-  (1429.43, 1450.71, None, "Letters Page ... I will pin the best answer."),
+  (1429.43, 1450.71, None, "Letters Page ... Answer both (questions) ... I will pin the best answer.  ['questions in' is joined speech]"),
  ]),
  ("dispatch", [
   (1452.55, "w1457.43", None, "That is the eighth edition ... complete, checked, stamped,  [1st take: the 2nd said 'completes']"),
@@ -129,23 +130,45 @@ n = min(len(raw), len(pcm)); raw, pcm = raw[:n], pcm[:n]
 hop = SR // 100
 db = 20 * np.log10(np.sqrt(np.convolve(raw ** 2, np.ones(hop) / hop, "same")[::hop] + 1e-12) + 1e-12)
 
-def quiet(a, b):
-    i0, i1 = max(0, int(a * 100)), int(b * 100)
-    return (i0 + int(np.argmin(db[i0:i1]))) / 100
-
+# --- v2 (client: word endings and the last digits of years were cut; "edition, edition"; unwanted sounds) ----------
+# Cut points follow the voice, not Whisper's word times: every span edge is snapped to a transcribed word (span start ->
+# the word starting nearest it, span end -> the word ending nearest it). The end then flood-fills forward through the
+# enhanced audio (anything within 42 dB of the speech level, bridging gaps up to 150 ms: the closure before a final
+# t/k/p, then a soft decay down to -50 dB for up to 150 ms), never past the next transcribed word. The start floods back
+# up to 150 ms through soft onsets (s, f, h), never before the previous word. So mid-phrase joins (the "eighth" splice,
+# removed words) cannot carry a fragment of the neighbouring word.
+WORDS = [w for sg in json.load(open(f"{ROOT}/work/transcript_chunks.json"))["segments"] for w in sg["words"]]
+WORDS.sort(key=lambda w: w["s"])
+DBE = 20 * np.log10(np.sqrt(np.convolve(pcm.astype(np.float64) ** 2, np.ones(hop) / hop, "same")[::hop] + 1e-12) + 1e-12)
+REF = float(np.percentile(DBE[DBE > -70], 95)); THR_F, THR_D = REF - 42, REF - 50
+def tv(x): return float(x[1:]) if isinstance(x, str) else x
+def wi_start(t): return min(range(len(WORDS)), key=lambda i: abs(WORDS[i]["s"] - t))
+def wi_end(t): return min(range(len(WORDS)), key=lambda i: abs(WORDS[i]["e"] - t))
+def flood_end(i):
+    e = WORDS[i]["e"]; nxt = WORDS[i + 1]["s"] if i + 1 < len(WORDS) else e + 1
+    hi = int(((nxt - 0.02) if nxt - e < 2.0 else e + 0.7) * 100); r = int(e * 100)
+    hi = max(hi, r + 1)
+    while r + 1 < hi and (DBE[r + 1] > THR_F or (DBE[r + 2:min(hi, r + 16)] > THR_F).any()): r += 1
+    d = 0
+    while r + 1 < hi and d < 15 and DBE[r + 1] > THR_D: r += 1; d += 1
+    return min((r + 1) / 100 + 0.03, hi / 100)
+def flood_start(i):
+    s0 = WORDS[i]["s"]; prv = WORDS[i - 1]["e"] if i else s0 - 1
+    lo = int(((prv + 0.02) if s0 - prv < 2.0 else s0 - 0.5) * 100); l = int(s0 * 100); lo = min(lo, l)
+    lim = max(lo, l - 15)
+    while l - 1 > lim and (DBE[l - 1] > THR_F or (DBE[max(lim, l - 6):l - 1] > THR_F).any()): l -= 1
+    return max(lo / 100, l / 100 - 0.02)
+USED = set()
+# "x" prefix = an exact time measured on the energy (used where Whisper's word boundaries are wrong)
 def cut_in(x):
-    if isinstance(x, str): t = float(x[1:]); return quiet(t - 0.09, t + 0.02)
-    return quiet(x - 0.22, x - 0.02)
-
+    if isinstance(x, str) and x[0] == "x": t = float(x[1:]); return t, min(range(len(WORDS)), key=lambda i: abs(WORDS[i]["s"] - t) if WORDS[i]["s"] >= t - 0.3 else 99)
+    i = wi_start(tv(x)); return flood_start(i), i
 def cut_out(x):
-    if isinstance(x, str):   # word end: run on to the first real silence (sibilants trail off below Whisper's end time)
-        t = float(x[1:]); i = int(t * 100)
-        while db[i] > -55 and i < int((t + 0.4) * 100): i += 1
-        return i / 100 + 0.02
-    return quiet(x + 0.03, x + 0.28)
+    if isinstance(x, str) and x[0] == "x": t = float(x[1:]); return t, min(range(len(WORDS)), key=lambda i: abs(WORDS[i]["e"] - t))
+    i = wi_end(tv(x)); return flood_end(i), i
 
 def cap_pauses(a, b):
-    i0, i1 = int(a * 100), int(b * 100); sil = db[i0:i1] < -52; segs = []; start = a; k = 0
+    i0, i1 = int(a * 100), int(b * 100); sil = DBE[i0:i1] < THR_D; segs = []; start = a; k = 0
     while k < len(sil):
         if sil[k]:
             j = k
@@ -157,8 +180,23 @@ def cap_pauses(a, b):
         else: k += 1
     segs.append((start, b)); return segs
 
+# Gate: inside a kept span, sound that is not part of a word (breaths, lip smacks, clicks, a throat clear) is turned
+# down to -20 dB. A word's protected zone runs from 80 ms before its start to 250 ms after its flooded end.
+COV = np.zeros(len(DBE), bool)
+def protect(i):
+    a = int((min(WORDS[i]["s"], flood_start(i)) - 0.08) * 100); b = int((flood_end(i) + 0.25) * 100)
+    COV[max(0, a):b] = True
+def gate(a, x):
+    f0 = int(a * 100); n = len(x); nf = int(np.ceil(n / hop)) + 1
+    g = np.ones(nf, np.float32)
+    for k in range(nf):
+        f = f0 + k
+        if 0 <= f < len(DBE) and not COV[f] and DBE[f] > THR_D: g[k] = 0.1
+    g = np.convolve(np.pad(g, 3, mode="edge"), np.ones(7) / 7, "valid")
+    return x * np.interp(np.arange(n) / hop, np.arange(len(g)), g).astype(np.float32)
+
 def piece(a, b):
-    x = pcm[int(a * SR):int(b * SR)].copy(); f = int(FADE * SR)
+    x = gate(a, pcm[int(a * SR):int(b * SR)].copy()); f = int(FADE * SR)
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
 
 # room tone: the enhanced recording's own quietest stretch (after DeepFilterNet it is close to silence)
@@ -174,7 +212,8 @@ master, stems, report = [], {}, []
 for si, (name, spans) in enumerate(SECTIONS):
     sec = []
     for (a, b, gap, note) in spans:
-        A, B = cut_in(a), cut_out(b)
+        (A, ia), (B, ib) = cut_in(a), cut_out(b)
+        for k in range(ia, ib + 1): protect(k)
         gap = pace(gap)
         if gap is not None: sec.append(sil(gap))
         here = 0.5 + sum(len(m) for m in master) / SR + (SECTION_GAP if si else 0) + sum(len(p) for p in sec) / SR
@@ -194,3 +233,14 @@ json.dump(report, open(f"{ROOT}/work/edl_vo.json", "w"), indent=1)
 print(f"total {len(full)/SR:.1f}s  (room tone from {_i/100:.1f}s)")
 for r in report:
     if "out_start" in r: print(f"  {r['section']:13} starts {r['out_start']+0.5:7.2f}s  dur {r['out_dur']:6.2f}s")
+# diagnostic: loud sound gated inside kept spans (a word Whisper missed would show up here)
+_bad = []
+for r in report:
+    if "src_in" not in r: continue
+    for f in range(int(r["src_in"] * 100), int(r["src_out"] * 100)):
+        if not COV[f] and DBE[f] > REF - 18: _bad.append(f / 100)
+runs = []
+for t in _bad:
+    if runs and t - runs[-1][1] < 0.05: runs[-1][1] = t
+    else: runs.append([t, t])
+print("gated loud runs:", len(runs), [(round(a, 2), round(b - a + 0.01, 2)) for a, b in runs][:40])
