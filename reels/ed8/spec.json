@@ -1,0 +1,25 @@
+{
+ "transcript": "/home/user/gcp/ed8/work/transcript.json",
+ "vo": "/home/user/gcp/ed8/src/vo_final.wav",
+ "subs": "/home/user/gcp/ed8/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cut": "silence",
+ "items": [
+  {"id": "hook", "vo": ["why did ghana build", "really built for?"], "near": 65, "gap": 0.45},
+  {"beat": "brand", "id": "brand", "dur": 4.6},
+  {"id": "valco", "vo": ["The buyer he found", "for thirty years,"], "near": 122},
+  {"id": "gates", "vo": ["As the gates closed", "about eighty thousand people."], "near": 171, "gap": 0.5},
+  {"id": "pain", "vo": ["The thing pain me", "get the lights."], "near": 206, "gap": 0.6},
+  {"id": "coup", "vo": ["Thirty-three days later,", "the country it lit."], "near": 245, "gap": 0.6},
+  {"id": "thennow", "vo": ["Then, the dam", "when it fails."], "near": 406, "gap": 0.5},
+  {"id": "dark", "vo": ["The Ministry of Energy", "Accra to Tamale."], "near": 457},
+  {"id": "god", "vo": ["The President visited", "under investigation."], "near": 466, "gap": 0.6},
+  {"id": "forest", "vo": ["When the lake rose,", "the forest first."], "near": 500},
+  {"id": "divers", "vo": ["Today, divers from", "Notre-Dame in Paris."], "near": 518},
+  {"id": "bottom", "vo": ["Ghana's greatest forest", "of a lake."], "near": 533, "gap": 0.6},
+  {"id": "bye", "vo": ["Chale, I go see you", "the next one."], "near": 663, "gap": 0.3},
+  {"beat": "endcard", "id": "endcard", "dur": 4.6}
+ ]
+}
