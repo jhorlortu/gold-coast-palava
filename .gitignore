@@ -105,3 +105,8 @@ ed8/src/vo_cut_pre.wav
 ed8/work/chunks_part.jsonl
 ed8/work/vo16k.raw
 ed8/deliver/*.mp4
+# ed9 working audio
+ed9/work/*.raw
+ed9/work/*.wav
+ed9/src/*.wav
+ed9/work/*.log
