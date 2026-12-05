@@ -1,0 +1,39 @@
+{
+ "pen-lincoln": {
+  "file": "Lincoln-Penalty_kick_out.ogv",
+  "page": "https://commons.wikimedia.org/wiki/File:Lincoln-Penalty_kick_out.ogv",
+  "ImageDescription": "Galatasaray-VFB Homberg video3-Lincoln-Penalty_kick goes out",
+  "DateTimeOriginal": "2008-07-13",
+  "Credit": "Own work",
+  "Artist": "Qwl",
+  "LicenseShortName": "Public domain"
+ },
+ "pen-dynamo": {
+  "file": "FC_Dynamo_Kyiv_vs_FK_Partizan_07-12-2017_(penalty_kick_for_Dynamo).webm",
+  "page": "https://commons.wikimedia.org/wiki/File:FC_Dynamo_Kyiv_vs_FK_Partizan_07-12-2017_%28penalty_kick_for_Dynamo%29.webm",
+  "ImageDescription": "Ліга Європи УЄФА. 07.12.2017 р. Динамо (Київ) - Партизан 4:1. Динамо пробиває пенальті.",
+  "DateTimeOriginal": "2017-12-16",
+  "Credit": "Own work",
+  "Artist": "Visem",
+  "LicenseShortName": "CC BY-SA 3.0"
+ },
+ "footballers": {
+  "file": "Footballers.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Footballers.webm",
+  "meta_error": "HTTP Error 429: Too Many Requests"
+ },
+ "kicking": {
+  "file": "Men_kicking_footballs.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Men_kicking_footballs.webm",
+  "meta_error": "HTTP Error 429: Too Many Requests"
+ },
+ "corner": {
+  "file": "FC_Utrecht_takes_a_Corner.ogv",
+  "page": "https://commons.wikimedia.org/wiki/File:FC_Utrecht_takes_a_Corner.ogv",
+  "ImageDescription": "FC Utrecht takes a Corner in the Play-off match against Heerenveen.",
+  "DateTimeOriginal": "2013-05-17",
+  "Credit": "YouTube: https://www.youtube.com/watch?v=T1uHzKvSdsE – View/save archived versions on archive.org",
+  "Artist": "Pel Laurens",
+  "LicenseShortName": "CC BY 3.0"
+ }
+}

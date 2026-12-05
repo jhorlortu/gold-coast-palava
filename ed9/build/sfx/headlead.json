@@ -1,0 +1,23 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-1.mp3",
+  "T": 122.39,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 122.74,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/boom.wav",
+  "T": 122.49,
+  "db": -4
+ },
+ {
+  "file": "/home/user/gcp/ed9/media/sfx/crowd-roar.wav",
+  "T": 122.59,
+  "db": -20,
+  "len": 1.6
+ }
+]

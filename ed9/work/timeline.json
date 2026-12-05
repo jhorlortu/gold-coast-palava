@@ -1,0 +1,359 @@
+{
+ "total": 770.27,
+ "parts": [
+  {
+   "id": "cold-open",
+   "kind": "vo",
+   "T0": 0.4,
+   "dur": 40.49,
+   "vo_in": 0.32,
+   "vo_out": 40.81
+  },
+  {
+   "id": "combo1",
+   "kind": "intro",
+   "T0": 41.39,
+   "dur": 14.0
+  },
+  {
+   "id": "welcome",
+   "kind": "vo",
+   "T0": 55.39,
+   "dur": 26.47,
+   "vo_in": 40.77,
+   "vo_out": 67.24
+  },
+  {
+   "id": "sting-front-page",
+   "kind": "sting",
+   "title": "Front Page",
+   "T0": 81.86,
+   "dur": 6.74,
+   "sting_at": 82.66,
+   "sting_dur": 5.04
+  },
+  {
+   "id": "front-page",
+   "kind": "vo",
+   "T0": 88.6,
+   "dur": 33.79,
+   "vo_in": 68.05,
+   "vo_out": 101.84
+  },
+  {
+   "id": "head-lead-story",
+   "kind": "head",
+   "title": "LEAD STORY",
+   "T0": 122.39,
+   "dur": 1.6
+  },
+  {
+   "id": "lead-story",
+   "kind": "vo",
+   "T0": 123.99,
+   "dur": 114.76,
+   "vo_in": 102.65,
+   "vo_out": 217.41
+  },
+  {
+   "id": "sting-wire",
+   "kind": "sting",
+   "title": "The Wire",
+   "T0": 238.75,
+   "dur": 8.251999999999999,
+   "sting_at": 239.55,
+   "sting_dur": 6.552
+  },
+  {
+   "id": "wire",
+   "kind": "vo",
+   "T0": 247.002,
+   "dur": 107.42,
+   "vo_in": 218.22,
+   "vo_out": 325.64
+  },
+  {
+   "id": "sting-palava-desk",
+   "kind": "sting",
+   "title": "The Palava Desk",
+   "T0": 354.422,
+   "dur": 7.724,
+   "sting_at": 355.222,
+   "sting_dur": 6.024
+  },
+  {
+   "id": "palava-desk",
+   "kind": "vo",
+   "T0": 362.146,
+   "dur": 108.03,
+   "vo_in": 326.45,
+   "vo_out": 434.48
+  },
+  {
+   "id": "sting-then-v-now",
+   "kind": "sting",
+   "title": "Then v Now",
+   "T0": 470.176,
+   "dur": 8.251999999999999,
+   "sting_at": 470.976,
+   "sting_dur": 6.552
+  },
+  {
+   "id": "then-v-now",
+   "kind": "vo",
+   "T0": 478.428,
+   "dur": 112.0,
+   "vo_in": 435.29,
+   "vo_out": 547.29
+  },
+  {
+   "id": "head-team-aside",
+   "kind": "head",
+   "title": "THE TEAM ASIDE",
+   "T0": 590.428,
+   "dur": 1.6
+  },
+  {
+   "id": "team-aside",
+   "kind": "vo",
+   "T0": 592.028,
+   "dur": 73.43,
+   "vo_in": 548.16,
+   "vo_out": 621.59
+  },
+  {
+   "id": "sting-editors-note",
+   "kind": "sting",
+   "title": "Editor's Note",
+   "T0": 665.458,
+   "dur": 6.74,
+   "sting_at": 666.258,
+   "sting_dur": 5.04
+  },
+  {
+   "id": "editors-note",
+   "kind": "vo",
+   "T0": 672.198,
+   "dur": 19.63,
+   "vo_in": 622.4,
+   "vo_out": 642.03
+  },
+  {
+   "id": "head-letters",
+   "kind": "head",
+   "title": "LETTERS PAGE",
+   "T0": 691.828,
+   "dur": 1.6
+  },
+  {
+   "id": "letters",
+   "kind": "vo",
+   "T0": 693.428,
+   "dur": 23.6,
+   "vo_in": 642.84,
+   "vo_out": 666.44
+  },
+  {
+   "id": "sting-dispatch",
+   "kind": "sting",
+   "title": "Dispatch",
+   "T0": 717.028,
+   "dur": 8.732,
+   "sting_at": 717.828,
+   "sting_dur": 7.032
+  },
+  {
+   "id": "dispatch",
+   "kind": "vo",
+   "T0": 725.76,
+   "dur": 20.51,
+   "vo_in": 667.25,
+   "vo_out": 687.76
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "T0": 746.67,
+   "dur": 17.0
+  },
+  {
+   "id": "credits",
+   "kind": "credits",
+   "T0": 763.67,
+   "dur": 6.6
+  }
+ ],
+ "music": [
+  {
+   "style": "drums",
+   "T": 124.19,
+   "len": 82.97,
+   "db": -29,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "tension",
+   "T": 207.46,
+   "len": 31.59,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "tension",
+   "T": 247.202,
+   "len": 43.03,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "wait",
+   "T": 324.562,
+   "len": 30.16,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "wait",
+   "T": 362.346,
+   "len": 56.77,
+   "db": -31,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "tension",
+   "T": 419.316,
+   "len": 51.16,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 478.628,
+   "len": 46.23,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "drums",
+   "T": 525.058,
+   "len": 34.34,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "wait",
+   "T": 559.598,
+   "len": 31.13,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 592.328,
+   "len": 73.53,
+   "db": -30,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  },
+  {
+   "style": "reflect",
+   "T": 672.398,
+   "len": 19.73,
+   "db": -29,
+   "fadein": 1.5,
+   "fade": 2.0,
+   "src": 0.0
+  }
+ ],
+ "soundtrack": {
+  "segments": [
+   {
+    "T0": 41.39,
+    "src_in": 0,
+    "src_out": 40.97
+   },
+   {
+    "T0": 668.2579999999999,
+    "src_in": 291.888,
+    "src_out": 387.3
+   }
+  ],
+  "envelope_db": [
+   [
+    0,
+    -60
+   ],
+   [
+    41.34,
+    -60
+   ],
+   [
+    41.39,
+    0
+   ],
+   [
+    54.39,
+    0
+   ],
+   [
+    55.99,
+    -21.0
+   ],
+   [
+    79.36,
+    -21.0
+   ],
+   [
+    82.16,
+    -60
+   ],
+   [
+    668.258,
+    -60
+   ],
+   [
+    670.758,
+    -24.0
+   ],
+   [
+    746.17,
+    -24.0
+   ],
+   [
+    749.17,
+    0
+   ],
+   [
+    756.67,
+    0
+   ],
+   [
+    763.47,
+    -60
+   ],
+   [
+    770.27,
+    -60
+   ]
+  ]
+ }
+}

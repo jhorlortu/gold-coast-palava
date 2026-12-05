@@ -7,7 +7,7 @@ import json, re, subprocess, sys, numpy as np
 W = '/home/user/gcp/ed9/work'; FINAL = sys.argv[1]; SR = 16000
 plan = json.load(open(f'{W}/timeline.json')); TOTAL = plan['total']
 dec = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32)
-vo = dec('/home/user/gcp/ed9/src/vo.mp3'); track = np.zeros(int(TOTAL * SR) + SR, np.float32)
+vo = dec('/home/user/gcp/ed9/src/vo_final.wav'); track = np.zeros(int(TOTAL * SR) + SR, np.float32)
 for p in plan['parts']:
     if p['kind'] != 'vo': continue
     a, b = int(p['vo_in'] * SR), int(p['vo_out'] * SR); t = int(round(p['T0'] * SR)); seg = vo[a:b]; track[t:t + len(seg)] += seg
@@ -30,4 +30,6 @@ reveal = np.array(sorted(set(reveal)))
 d = np.array([reveal[np.argmin(abs(reveal - o))] - o for o in onsets if np.min(abs(reveal - o)) < 0.6]) + off
 m = np.median(d); worst = d[np.argmax(abs(d))]
 print(f'{len(onsets)} phrase onsets, {len(d)} matched: caption minus voice (positive = caption late) median {m:+.3f} s, IQR {np.percentile(d,25):+.3f}..{np.percentile(d,75):+.3f}, worst {worst:+.3f} s, beyond 0.1 s: {int(np.sum(abs(d) > 0.1))}')
-print('PASS' if abs(m) <= 0.04 and np.sum(abs(d) > 0.1) == 0 else 'CHECK')
+bad=[(o,reveal[np.argmin(abs(reveal-o))]-o+off) for o in onsets if np.min(abs(reveal-o))<0.6 and abs(reveal[np.argmin(abs(reveal-o))]-o+off)>0.1]
+for o,e in bad: print(f"  {o:8.2f}  {e:+.3f}")
+print("PASS" if abs(m) <= 0.04 and np.sum(abs(d) > 0.1) == 0 else 'CHECK')

@@ -110,3 +110,6 @@ ed9/work/*.raw
 ed9/work/*.wav
 ed9/src/*.wav
 ed9/work/*.log
+# ed9: clip sources (silent mp4s are kept); build outputs
+ed9/media/real/**/*.webm
+ed9/build/node_modules
