@@ -15,6 +15,16 @@
   "db": -25
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 673.218,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 673.118,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
   "T": 677.138,
   "db": -21

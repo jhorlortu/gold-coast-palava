@@ -15,6 +15,11 @@
   "db": -25
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 81.42,
+  "db": -12
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 81.39,
   "db": -21
@@ -23,16 +28,6 @@
   "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
   "T": 84.54,
   "db": -24
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 86.44,
-  "db": -22
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 89.22,
-  "db": -22
  },
  {
   "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
@@ -60,16 +55,6 @@
   "db": -9
  },
  {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 92.5,
-  "db": -22
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 94.78,
-  "db": -22
- },
- {
   "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
   "T": 91.74,
   "db": -18
@@ -90,11 +75,6 @@
   "db": -15
  },
  {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 97.82,
-  "db": -22
- },
- {
   "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
   "T": 96.56,
   "db": -18
@@ -113,16 +93,6 @@
   "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
   "T": 96.76,
   "db": -15
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 102.78,
-  "db": -22
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 103.82,
-  "db": -22
  },
  {
   "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
@@ -148,16 +118,6 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 107.3,
   "db": -21
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 109.34,
-  "db": -22
- },
- {
-  "file": "/home/user/gcp/ed8/media/sfx/marker.wav",
-  "T": 110.72,
-  "db": -22
  },
  {
   "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",

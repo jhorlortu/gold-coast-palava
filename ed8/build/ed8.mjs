@@ -74,7 +74,7 @@ export function cold() {
   N.aim('window', 1.3, 0.3); N.aim([900, 520], 1.06, b('and nobody in this') - 0.2);
   const fl1 = flicker(p, b('they flicker') - 0.05, { n: 6, seed: 5, op: 0.7 });
   const fl2 = flicker(p, b('work through a flicker', 'through a flicker') + 0.2, { n: 3, seed: 9, op: 0.45 });
-  p.scene(0, aEnd, `${K.nestPrint(N, { x: 100, y: 64, scale: 0.64, rot: -0.8 })}
+  p.scene(0, aEnd, `<div style="position:absolute;inset:0;overflow:hidden;z-index:0">${N.html}</div>
     ${card(p, `${mono(p.typed('TONIGHT · THE NEST', 0.25, { cps: 22 }))}${H(p, 'The lights in the Nest *flicker.*', b('the lights in the') - 0.05, 64)}`, 0.15, { x: 110, y: 820, w: 1060 })}
     ${p.chip('nobody even looked up', b('and nobody in this') + 0.2, { kind: 'chip light', x: 1400, y: 380 })}
     ${p.chip('every Ghanaian under forty', b('every ghanaian under'), { kind: 'chip gold', x: 1400, y: 472 })}
@@ -84,6 +84,7 @@ export function cold() {
   const tAt = aEnd + 0.1;
   const lantId = p.id_('lt'), bulbId = p.id_('bu');
   p.scene(aEnd, bEnd, `<div class="hl" style="left:110px;top:90px;width:900px">${p.kicker('THE SHARED TABLE · TONIGHT', tAt + 0.1)}</div>
+    ${pop(p, `<svg width="1800" height="330" viewBox="0 0 1800 330" style="display:block"><path d="M40 40 H1760 L1800 120 H0 Z" fill="#B07A45" stroke="${K.INK}" stroke-width="7"/><path d="M0 120 H1800 V160 H0 Z" fill="#8A5A2E" stroke="${K.INK}" stroke-width="7"/><path d="M120 70 Q520 58 900 74 T1680 66 M260 98 Q700 88 1200 100 T1720 94" stroke="#8A5A2E" stroke-width="4" fill="none"/><path d="M120 160 V330 M1680 160 V330" stroke="${K.INK}" stroke-width="22"/></svg>`, tAt + 0.15, { x: 60, y: 560, rot: 0, snd: '/home/user/gcp/ed5/media/sfx/thump.wav', db: -12, preset: 'heavy', z: 0 })}
     ${pop(p, K.lantern(300, { id: lantId }), b('a rechargeable lantern'), { x: 130, y: 220, rot: -4, snd: `${K.SFX8}/set-down.wav`, db: -10 })}
     ${p.chip('a rechargeable lantern', b('a rechargeable lantern') + 0.3, { kind: 'chip light', x: 110, y: 690 })}
     ${pop(p, K.roll(600), b('a rolled engineering'), { x: 470, y: 420, rot: 6, snd: '/home/user/gcp/ed5/media/sfx/crinkle.wav', db: -12 })}
@@ -131,7 +132,7 @@ export function nest() {
   const aEnd = b('and this eighth') - 0.1, bEnd = b('if you missed') - 0.1, cEnd = b('because tonights dam') - 0.1;
   const N = livingNest(p, 0, aEnd, { grade: 'evening', truck: 34, seed: 83, start: { scale: 1.3, x: 160, y: -120 } });
   N.aim('typewriter', 1.6, 0.4); N.aim('laptop', 1.4, b('i am kofi') - 0.2); N.aim([960, 540], 1.06, b('this is the gold') - 0.1);
-  p.scene(0, aEnd, `${K.nestPrint(N, { x: 640, y: 120, scale: 0.6, rot: 1 })}
+  p.scene(0, aEnd, `<div style="position:absolute;inset:0;overflow:hidden;z-index:0">${N.html}</div>
     ${card(p, `${H(p, 'Chale, how the thing *dey go?*', 0.1, 76)}<div class="sub" style="font-size:44px;margin-top:14px">${p.words(p.id_('k'), 'I am *Kofi*, the Editor.', b('i am kofi'), { stagger: 0.08 })}</div>`, 0.05, { x: 90, y: 110, w: 900 })}
     <div style="position:absolute;left:110px;top:760px">${p.chip('THE GOLD COAST PALAVA', b('this is the gold'), { kind: 'chip red' })}</div>`, { enter: 'cut', drift: 0.02 });
   nestBed(p, 0, aEnd + 0.4, -24);
@@ -174,7 +175,15 @@ export function front() {
   const [p, c, s] = make('front');
   const b = (...q) => cs(c, ...q);
   const aEnd = b('our lead') - 0.1;
-  p.scene(0, aEnd, `${head(p, 'FRONT PAGE · PAGE ONE', 0.1, 'Every headline is a *question.*', b('every headline') - 0.1, { size: 104, w: 1500, y: 260 })}
+  const fl = (w, h = 14) => `<div style="height:${h}px;width:${w}%;background:#CFC4A8;margin:9px 0"></div>`;
+  const sheet = `<div style="width:520px;background:#FCF5E8;border:5px solid ${K.INK};box-shadow:16px 18px 0 ${K.INK};padding:22px 26px">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:44px;text-align:center;line-height:1">The Gold Coast Palava</div>
+    <div class="mono" style="font-size:15px;letter-spacing:.2em;text-align:center;border-top:3px solid ${K.INK};border-bottom:3px solid ${K.INK};margin:10px 0 14px;padding:4px 0">EDITION 8 · PAGE ONE</div>
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:1.05;color:${K.RED}">?</div>${fl(96, 22)}${fl(80, 22)}
+    <div style="display:flex;gap:16px;margin-top:12px"><div style="flex:1">${fl(100)}${fl(90)}${fl(100)}${fl(70)}${fl(95)}</div><div style="flex:1"><div style="height:120px;background:#D9CFB6;border:3px solid ${K.INK}"></div>${fl(90)}${fl(60)}</div></div>
+    <div style="display:flex;gap:16px;margin-top:8px"><div style="flex:1">${fl(100)}${fl(85)}${fl(100)}</div><div style="flex:1">${fl(95)}${fl(100)}${fl(75)}</div></div></div>`;
+  p.scene(0, aEnd, `${head(p, 'FRONT PAGE · PAGE ONE', 0.1, 'Every headline is a *question.*', b('every headline') - 0.1, { size: 104, w: 1020, y: 260 })}
+    ${pop(p, sheet, 0.35, { x: 1240, y: 170, rot: 3, snd: '/home/user/gcp/ed1/media/sfx/paper-slap.wav', db: -12, preset: 'heavy' })}
     ${p.chip('page one', 0.3, { kind: 'chip red', x: 150, y: 600 })}`, { enter: 'cut' });
   const q1 = b('why did ghana build'), q2 = b('how many villages'), q3 = b('why did the whole'), q4 = b('what do the people'), q5 = b('and tucked in');
   p.scene(aEnd, s.dur, `<div class="hl" style="left:110px;top:96px;width:900px">${p.kicker('OUR LEAD', aEnd + 0.1)}</div>

@@ -16,6 +16,16 @@
  },
  {
   "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 113.93,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 113.83,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
   "T": 117.87,
   "db": -17
  },

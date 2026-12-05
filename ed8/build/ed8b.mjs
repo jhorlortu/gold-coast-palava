@@ -69,6 +69,7 @@ export function lead() {
     k5 = b('twentyeight workers') - 0.1, k6 = b('what they built') - 0.1, k7 = b('as the gates closed') - 0.1, k8 = b('nkrumah had promised') - 0.1, k9 = b('the thing pain me') - 0.1;
   // 1 — the idea is older than Ghana: Kitson, the geologist
   p.scene(0, k1, `${head(p, 'LEAD STORY · THE IDEA', 0.1, 'The idea is *older than Ghana.*', 0.2, { size: 84, w: 980, y: 130 })}
+    ${place(p, 'volta-akosombo', 0.3, b('albert kitson') + 0.2, { x: 1120, y: 170, w: 680, h: 460, rot: -1.5, caption: 'THE VOLTA RIVER AT AKOSOMBO' })}
     ${face(p, 'kitson', b('albert kitson') - 0.1, { x: 1240, y: 140, w: 400, name: 'Albert Kitson', role: 'BRITISH GEOLOGIST', rot: 2, bw: true })}
     ${p.chip('a British geologist', b('a british geologist'), { kind: 'chip light', x: 150, y: 480 })}
     ${p.chip('surveying the Gold Coast', b('surveying the gold'), { kind: 'chip light', x: 150, y: 572 })}
@@ -159,7 +160,7 @@ export function wire() {
     k6 = b('that same morning') - 0.1, k7 = b('three stories') - 0.1;
   // 1 — the inauguration in the harmattan; the tribute to the 80,000
   p.scene(0, k2, `${dateline(p, 0.05, 'SATURDAY, 22 JANUARY 1966 · AKOSOMBO', { x: 110, y: 90, w: 1050, size: 44 })}
-    ${place(p, 'harmattan', b('in the dry') - 0.1, b('kwame nkrumah stood') + 0.2, { x: 1200, y: 80, w: 600, h: 380, rot: 2, caption: 'HARMATTAN HAZE' })}
+    ${place(p, 'harmattan', 0.35, b('kwame nkrumah stood') + 0.2, { x: 1200, y: 80, w: 600, h: 380, rot: 2, caption: 'HARMATTAN HAZE' })}
     ${place(p, 'nkrumah-wave62', b('kwame nkrumah stood') - 0.1, k2 + 0.4, { x: 1080, y: 160, w: 720, h: 560, rot: -1.5, bw: true, caption: 'NKRUMAH AT THE VOLTA DAM · AKOSOMBO, 1962' })}
     ${p.chip('to inaugurate the Volta River dam', b('to inaugurate'), { kind: 'chip red', x: 110, y: 280 })}
     ${quote(p, b('he paid tribute') - 0.1, 'The eighty thousand people who had left their homes *in the interests of the nation.*', 'A TRIBUTE · 22 JANUARY 1966', { x: 110, y: 420, w: 900, size: 44 })}`, { enter: 'cut', drift: 0.02 });
@@ -216,6 +217,7 @@ export function palava() {
   // 1 — round one: built for Ghana or for the smelter?
   p.scene(0, k2, `${head(p, 'THE PALAVA DESK', 0.1, 'Now the palava. *Two rounds.*', 0.2, { size: 84, w: 1400, y: 120 })}
     ${rnd('ONE', b('round one'))}
+    ${place(p, 'akosombo', 0.4, k2 + 0.4, { x: 1500, y: 300, w: 340, h: 420, rot: 2, caption: 'AKOSOMBO DAM' })}
     ${card(p, H(p, 'Was the dam built *for Ghana*', b('was the dam built') - 0.05, 66) + H(p, '— or *for the smelter?*', b('or for the smelter') - 0.1, 66), b('was the dam built') - 0.15, { x: 150, y: 440, w: 1300 })}`, { enter: 'cut' });
   fx(p, '/home/user/gcp/ed1/media/sfx/bell.wav', b('round one'), -14);
   // 2 — the case for: no contract, no loan, no dam, no grid; power to Togo and Benin
@@ -251,6 +253,8 @@ export function palava() {
   fx(p, '/home/user/gcp/ed1/media/sfx/bell.wav', k5 + 0.1, -14); fx8(p, 'splash.wav', b('new fisheries'), -20);
   // 6 — the communities' case: compensation began 2008, stalled 2010; moved for the nation, then forgotten
   p.scene(k7, k8, `${card(p, `${mono('THE COMMUNITIES’ CASE')}${H(p, 'Still pressing government *this year*', b('were still pressing') - 0.1, 54)}${H(p, 'to finish paying compensation.', b('to finish paying') - 0.1, 54)}`, k7 + 0.05, { x: 110, y: 100, w: 1100 })}
+    <div style="position:absolute;left:1290px;top:110px">${p.chip('the 52 resettlement towns', k7 + 0.4, { kind: 'chip light' })}</div>
+    ${K.villages(p, 18, k7 + 0.3, { x: 1300, y: 200, cols: 6, cell: 76, seed: 21, col: '#C9A06A' })}
     ${timeline(p, [['2008', 'COMPENSATION BEGAN', b('began in 2008')], ['2010', 'STALLED', b('stalled in 2010')], ['THIS YEAR', 'STILL PRESSING', b('and sixty years')]], { y: 600, t0: k7 })}
     ${card(p, H(p, 'Moved for the nation — *then forgotten by it.*', b('moved for the nation') - 0.1, 50), b('moved for the nation') - 0.2, { x: 110, y: 760, w: 1300 })}`, { enter: 'wipeL' });
   // 7 — both cases on record; no verdicts
@@ -291,8 +295,9 @@ export function thennow() {
   // 3 — the VRA, the committee, the President; the victims still waiting
   p.scene(k3, k4, `${quote(p, k3 + 0.05, 'The spill was *necessary to protect the dam.*', 'THE VRA', { x: 110, y: 90, w: 880, size: 46 })}
     ${quote(p, b('a parliamentary committee') - 0.1, '*Technically* justified.', 'A PARLIAMENTARY COMMITTEE', { x: 1040, y: 110, w: 760, size: 50 })}
+    ${place(p, 'floodgate', k3 + 0.3, k4 + 0.4, { x: 1080, y: 380, w: 700, h: 380, rot: 1.5, caption: 'THE FLOODGATES AT AKOSOMBO' })}
     ${quote(p, b('and in july') - 0.1, 'Compensation is *being finalised.*', 'THE PRESIDENT · JULY THIS YEAR', { x: 110, y: 480, w: 880, size: 46 })}
-    ${p.stamp('STILL WAITING', b('still waiting'), { x: 1120, y: 560, rot: -6, size: 80 })}`, { enter: 'push' });
+    ${p.stamp('STILL WAITING', b('still waiting'), { x: 1100, y: 850, rot: -6, size: 80 })}`, { enter: 'push' });
   fx(p, S5('thump.wav'), b('still waiting') + 0.1, -8);
   // 4 — Thursday 23 April, about two in the afternoon: fire at the GRIDCo substation
   const fireAt = b('fire tore through');
@@ -310,7 +315,8 @@ export function thennow() {
     ${K.gridOut(p, k5 + 0.2, { x: 1040, y: 40, w: 780, h: 1000, offAt: dark })}
     ${p.chip('from Accra to Tamale', dark + 0.3, { kind: 'chip red', x: 110, y: 820 })}${flicker(p, dark - 0.05, { n: 4, seed: 17, op: 0.4 })}`, { enter: 'push' });
   // 6 — "an act of God"; the cause still under investigation
-  p.scene(k6, k7, `${quote(p, k6 + 0.1, 'An act *of God.*', 'THE PRESIDENT · ON HIS VISIT', { x: 260, y: 170, w: 1000, size: 90 })}
+  p.scene(k6, k7, `${quote(p, k6 + 0.1, 'An act *of God.*', 'THE PRESIDENT · ON HIS VISIT', { x: 160, y: 170, w: 1000, size: 90 })}
+    ${place(p, 'plant', k6 + 0.3, k7 + 0.4, { x: 1260, y: 130, w: 560, h: 440, rot: 2, caption: 'AKOSOMBO GENERATING STATION' })}
     ${p.stamp('UNDER INVESTIGATION', b('the cause is still'), { x: 820, y: 700, rot: -5, size: 72 })}`, { enter: 'wipeL' });
   // 7 — look south for a mirror: Kariba, the Tonga
   p.scene(k7, k8, `${head(p, 'LOOK SOUTH · A MIRROR', k7 + 0.05, 'The *Kariba* Dam, the Zambezi.', b('when the kariba') - 0.1, { size: 64, w: 1000, y: 100 })}
@@ -351,7 +357,7 @@ export function team() {
   // 1 — back at the Nest: the pot is Baaba's
   const N = livingNest(p, 0, k2, { grade: 'evening', truck: 30, seed: 87, start: { scale: 1.2, x: -60, y: 20 } });
   N.aim([520, 430], 1.5, 0.4);
-  p.scene(0, k2, `${K.nestPrint(N, { x: 820, y: 140, scale: 0.52, rot: 1.5 })}
+  p.scene(0, k2, `<div style="position:absolute;inset:0;overflow:hidden;z-index:0">${N.html}</div>
     ${card(p, `${mono('BACK AT THE NEST')}${H(p, 'The clay pot is *Baaba’s.*', b('the clay pot') - 0.1, 70)}`, 0.05, { x: 110, y: 140, w: 760 })}
     ${pop(p, K.pot(300), b('the clay pot'), { x: 300, y: 520, rot: -3, snd: `${K.SFX8}/clay.wav`, db: -10, preset: 'heavy' })}`, { enter: 'cut', drift: 0.02 });
   nestBed(p, 0, k2 + 0.3, -25);
@@ -392,7 +398,9 @@ export function team() {
   // 6 — she studies so hard because her family has already paid for a nation once
   p.scene(k6, s.dur, `${quote(p, k6 + 0.1, 'My family has already paid *for a nation once.*', 'BAABA · THE ASCENDANT', { x: 210, y: 140, w: 1500, size: 64 })}
     ${card(p, H(p, 'She intends to make sure the nation *pays them back in her.*', b('she intends') - 0.1, 46), b('she intends') - 0.2, { x: 210, y: 560, w: 1500 })}
-    ${p.chip('more about Baaba in good time', b('i will tell you more'), { kind: 'chip gold', x: 210, y: 860 })}`, { enter: 'wipeU' });
+    ${p.chip('more about Baaba in good time', b('i will tell you more'), { kind: 'chip gold', x: 210, y: 860 })}
+    ${pop(p, K.pot(200), k6 + 0.6, { x: 1560, y: 430, rot: 4, snd: `${K.SFX8}/clay.wav`, db: -14, preset: 'heavy' })}
+    ${place(p, 'lakevolta', k6 + 0.4, s.dur + 0.4, { x: 1180, y: 740, w: 520, h: 250, rot: -1.5, caption: 'LAKE VOLTA' })}`, { enter: 'wipeU' });
   bed(p, 'reflect', 0.3, s.dur + 0.4, -28);
   return p;
 }
@@ -426,7 +434,8 @@ export function letters() {
   const [p, c, s] = make('letters');
   const b = (...q) => cs(c, ...q);
   const k2 = b('answer both') - 0.1;
-  p.scene(0, k2, `${head(p, 'LETTERS PAGE · THIS WEEK: YOUR RECALL', 0.1, 'Two questions.', b('this weeks question') - 0.1, { size: 84, w: 1500, y: 110 })}
+  p.scene(0, k2, `${head(p, 'LETTERS PAGE · THIS WEEK: YOUR RECALL', 0.1, 'Two questions.', b('this weeks question') - 0.1, { size: 84, w: 1000, y: 110 })}
+    ${place(p, 'overview', 0.3, k2 + 0.4, { x: 1240, y: 60, w: 520, h: 260, rot: 2, caption: 'AKOSOMBO, FROM ABOVE' })}
     ${card(p, `${mono('QUESTION 1')}${H(p, 'Which company bought most of Akosombo’s power *under a 30-year contract?*', b('which company') - 0.1, 44)}`, b('which company') - 0.2, { x: 150, y: 370, w: 1500 })}
     ${card(p, `${mono('QUESTION 2')}${H(p, 'How many resettlement towns were built *for the people the lake displaced?*', b('how many resettlement') - 0.1, 44)}`, b('how many resettlement') - 0.2, { x: 150, y: 650, w: 1500 })}`, { enter: 'cut' });
   const pc = p.id_('pc'); p.grow(pc, k2 + 0.3, { rot: -1, preset: 'default', from: 0.8 }); fx(p, SFX1 + '/pop-3.wav', k2 + 0.4, -14);

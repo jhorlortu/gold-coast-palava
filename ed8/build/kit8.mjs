@@ -26,9 +26,8 @@ export const pop = (p, html, at, { x, y, w, rot = 0, snd = SFX1 + '/pop-2.wav', 
 // slow camera push on a wrapper (a move, not an enter)
 export const push = (p, id, t0, t1, { from = 1.0, to = 1.08, x = 0, y = 0 } = {}) => p.tl.push(`tl.fromTo("#${id}", {scale:${from}, x:0, y:0}, {scale:${to}, x:${x}, y:${y}, duration:${r3(Math.max(0.5, t1 - t0))}, ease:"sine.inOut"}, ${r3(t0)});`);
 // a marker-pen underline that draws under a phrase
-export const mk = (p, html, at, col = RED) => { const id = p.id_('mk');
-  p.tl.push(`tl.fromTo("#${id}", {scaleX:0}, {scaleX:1, duration:0.45, ease:"power2.out"}, ${r3(at)});`); p.ev(at); fx8(p, 'marker.wav', at, -22);
-  return `<span style="position:relative;display:inline-block">${html}<span id="${id}" style="position:absolute;left:-4px;right:-4px;bottom:2px;height:10px;background:${col};opacity:.75;transform-origin:0 50%;transform:scaleX(0);z-index:-1"></span></span>`; };
+// mk: headline phrases are NOT underlined when spoken (client, Ed8 review) — plain text.
+export const mk = (p, html) => html;
 // a yellow note in Kofi's hand (pidgin asides)
 export const note = (p, at, text, { x, y, w = 460, size = 62, rot = 4 } = {}) => { const id = p.id_('yn');
   p.grow(id, at, { rot, from: 0.4, preset: 'default', dy: -80 }); fx(p, SFX1 + '/paper-slap.wav', at + 0.15, -12);

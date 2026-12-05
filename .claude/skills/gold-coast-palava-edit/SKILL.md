@@ -9,6 +9,11 @@ Pilot final: v8 (2K), "The Headline Edition" (9:29). Edition 1 first delivery: 1
 client; keep them unless the client changes them. New editions should reuse this pipeline and only swap content.
 
 ## Look
+- **No marker underlines on headlines (client, Ed8 review):** don't underline headline phrases as they are spoken —
+  the underline hides the words. Headline text stays plain (`mk()` is a no-op in Ed8).
+- **Fill every stretch of voice (client, Ed8 review: "let's get the flow to be seamless"):** no near-empty screen while
+  the narrator speaks; hold it with a real photo, a drawn prop or a chip keyed to the words. Check the final picture,
+  not only `empties.mjs` (empty cards waiting for their words count as empty).
 - **DELIVERY = 1080p ONLY, EVERY TIME (client, reaffirmed Ed6 v3: "I do not need the 720p versions. Just go straight to the
   1080p everytime").** Never make or send a 720p preview, for editions, specials or reels. (Old rule: final 1080p + 720p preview.)
 - **Delivery resolution (client rule from Ed1 onward, to save time): final = 1080p (1920×1080), preview = 720p.**
@@ -210,6 +215,8 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
 ## The Nest (client rule — very important)
 - **The Nest's authentic image is the pilot's illustration `project/media/final/nest-light.png`** (+ its moving versions
   `broll/nest-windows.mp4`, `broll/nest-push.mp4`). Bring it in **every time The Nest is mentioned**, in every edition.
+- **The Nest is ALWAYS full-frame (client, Ed8 review): "Let the full image of the nest show … rather than putting it in a
+  frame."** Never shrink it into a framed print on the paper (Ed8 v1 did, `nestPrint`). Cards and chips sit over it.
 - Tell stories with the camera on it: zoom in and out to specific objects/desks as they are named (pilot: jacket,
   tea, headphones; Ed1: open newsroom → no doors → the desks meant to work harder → the editor's desk → push into the
   laptop for the sticky note). Use the moving clip for a brief "video" of the room, then let the camera travel the

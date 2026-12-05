@@ -239,6 +239,16 @@
   "db": -18
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 476.128,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 476.028,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
   "T": 482.318,
   "db": -21
@@ -414,6 +424,16 @@
   "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
   "T": 508.688,
   "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 508.888,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 508.788,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/stamp-1.mp3",

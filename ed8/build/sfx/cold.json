@@ -128,6 +128,11 @@
   "db": -24
  },
  {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 11.06,
+  "db": -12
+ },
+ {
   "file": "/home/user/gcp/ed8/media/sfx/set-down.wav",
   "T": 13.58,
   "db": -10
