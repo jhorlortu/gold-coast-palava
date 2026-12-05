@@ -180,5 +180,32 @@
   "Credit": "Flickr: DSC_0013",
   "Artist": "Ben Sutherland",
   "LicenseShortName": "CC BY 2.0"
+ },
+ "bs-tvpano": {
+  "file": "Black_Stars_(Ghana_national_football_team)_fans_watching_televised_match_Panorama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Stars_%28Ghana_national_football_team%29_fans_watching_televised_match_Panorama.jpg",
+  "ImageDescription": "Ghana national football team (also known as the Black Stars) fans watching the Ghana national football team play Uruguay national football team on television at 2010 FIFA World Cup Panorama.",
+  "DateTimeOriginal": "2010-07-02",
+  "Credit": "Flickr: DSC_0013",
+  "Artist": "Ben Sutherland",
+  "LicenseShortName": "CC BY 2.0"
+ },
+ "bs-fan": {
+  "file": "Ghana_national_football_team_fan_(Black_Stars_fan).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghana_national_football_team_fan_%28Black_Stars_fan%29.jpg",
+  "ImageDescription": "Ghana national football team (also known as the Black Stars) fan with face painting at 2010 FIFA World Cup.",
+  "DateTimeOriginal": "2010-07-02",
+  "Credit": "Flickr: ghana",
+  "Artist": "Rafiq Sarlie",
+  "LicenseShortName": "CC BY-SA 2.0"
+ },
+ "bs-fans": {
+  "file": "Ghana_national_football_team_fans_(Black_Stars_fans).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghana_national_football_team_fans_%28Black_Stars_fans%29.jpg",
+  "ImageDescription": "Ghana national football team (also known as the Black Stars) fans at 2008 Africa Cup of Nations.",
+  "DateTimeOriginal": "2008-02-10",
+  "Credit": "Flickr: Black Stars Fans",
+  "Artist": "Jake Brown",
+  "LicenseShortName": "CC BY 2.0"
  }
 }
