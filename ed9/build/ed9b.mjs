@@ -108,7 +108,7 @@ export function wire() {
   const k1 = b('back home flight') - 0.1, k2 = b('the road there') - 0.1, k3 = b('so by the final') - 0.1, k4 = b('records describe it') - 0.1, k5 = b('the world that day') - 0.1, k6 = b('on one friday') - 0.1;
   // 1 — the dateline; 11 June Stadium; 50,000 came to watch the hosts win
   p.scene(0, k1, `${dateline(p, 0.05, 'FRIDAY, 19 MARCH 1982 · TRIPOLI, LIBYA', { x: 90, y: 84, w: 1180, size: 50 })}
-    ${place(p, 'tripoli-stadium', b('at the june') - 0.1, k1 + 0.4, { x: 1000, y: 230, w: 820, h: 500, rot: 1.5, caption: 'THE 11 JUNE STADIUM, TRIPOLI' }) || place(p, 'tripoli', b('at the june') - 0.1, k1 + 0.4, { x: 1000, y: 230, w: 820, h: 500, rot: 1.5, caption: 'TRIPOLI, LIBYA' })}
+    ${place(p, 'tripoli-stadium', b('at the june') - 0.1, k1 + 0.4, { x: 1140, y: 250, w: 700, h: 440, rot: 1.5, caption: 'THE 11 JUNE STADIUM, TRIPOLI' }) || place(p, 'tripoli', b('at the june') - 0.1, k1 + 0.4, { x: 1140, y: 250, w: 700, h: 440, rot: 1.5, caption: 'TRIPOLI, LIBYA' })}
     ${flag(p, 'libya82', b('in tripoli libya', 'tripoli libya'), { x: 120, y: 300, w: 200, rot: -3 })}
     ${countCard(p, b('about fifty thousand') - 0.1, 50000, { x: 90, y: 520, w: 760, label: 'IN THE STADIUM · ABOUT', size: 120, sub: 'people' })}
     ${p.chip('who came to watch the hosts win', b('who had come'), { kind: 'chip red', x: 400, y: 330 })}`, { enter: 'cut', drift: 0.02 });
@@ -150,7 +150,7 @@ export function wire() {
   // 6 — the world that day: South Georgia, Leith, the Argentine flag; two weeks later the Falklands
   const lg = b('landed at the'), rf = b('raised the argentine'), fk = b('two weeks later');
   p.scene(k5, k6, `${dateline(p, k5 + 0.05, 'THE WORLD THAT DAY · SOUTH GEORGIA', { x: 90, y: 84, w: 1100, size: 44 })}
-    ${place(p, 'south-georgia', b('on the island') - 0.1, lg + 0.3, { x: 1060, y: 190, w: 760, h: 440, rot: 1.5, caption: 'SOUTH GEORGIA, SOUTH ATLANTIC' })}
+    ${place(p, 'south-georgia', b('on the island') - 0.1, lg + 0.3, { x: 1060, y: 190, w: 760, h: 440, rot: 1.5, caption: 'SOUTH GEORGIA FROM SPACE · ESA SENTINEL, 2018' })}
     ${place(p, 'leith', lg - 0.1, k6 + 0.4, { x: 1040, y: 220, w: 780, h: 470, rot: -1.5, bw: true, caption: 'THE OLD WHALING STATION AT LEITH' })}
     ${p.chip('a party of Argentine scrap-metal workers', b('a party of'), { kind: 'chip light', x: 90, y: 220 })}
     ${flag(p, 'argentina', rf, { x: 120, y: 340, w: 230, rot: -4 })}

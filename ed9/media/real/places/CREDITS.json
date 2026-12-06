@@ -336,5 +336,27 @@
   "Credit": "Own work",
   "Artist": "P. Pastor",
   "LicenseShortName": "CC BY-SA 3.0"
+ },
+ "tripoli": {
+  "file": "Tripoli_at_night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tripoli_at_night.jpg",
+  "person": "Tripoli,_Libya",
+  "desc": "Capital and most populous city of Libya",
+  "ImageDescription": "Tripoli at night",
+  "DateTimeOriginal": "20 April 2017, 00:13:45",
+  "Credit": "Own work",
+  "Artist": "Sanadalahlafi",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "south-georgia": {
+  "file": "South_Georgia_Island_as_seen_by_Sentinel-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:South_Georgia_Island_as_seen_by_Sentinel-2.jpg",
+  "person": "South_Georgia",
+  "desc": "Island in the South Atlantic Ocean",
+  "ImageDescription": "The island of South Georgia as seen from The Copernicus Sentinel-2 mission. This southern Atlantic island is linked with the South Sandwich Islands to form a British Overseas Territory.",
+  "DateTimeOriginal": "2018-02-22",
+  "Credit": "https://www.flickr.com/photos/europeanspaceagency/44587104320/in/feed\n\nContains modified Copernicus Sentinel data (2018), processed by ESA",
+  "Artist": "European Space Agency",
+  "LicenseShortName": "CC BY-SA 3.0 igo"
  }
 }
