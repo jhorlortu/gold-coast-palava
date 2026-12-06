@@ -4,13 +4,14 @@ R = '/home/user/gcp/ed9/media/real'; B = '/home/user/gcp/ed9/build/hf'
 html = ''.join(open(f).read() for f in glob.glob(f'{B}/*/index.html'))
 html = urllib.parse.unquote(html)
 LABEL = json.load(open('/home/user/gcp/ed9/work/photo_labels.json'))
-used = []
+used = []; seen = set()
 for d in ('people', 'places', 'clips', 'flags'):
     cf = f'{R}/{d}/CREDITS.json'
     if not os.path.exists(cf): continue
     for k, v in json.load(open(cf)).items():
         if not re.search(rf'assets/m\d+-{re.escape(k)}\.(jpg|png|mp4)', html): continue
-        if d == 'flags': continue
+        if d == 'flags' or k in seen: continue
+        seen.add(k)
         lic = v.get('LicenseShortName') or '?'; art = re.sub(r'\s+', ' ', v.get('Artist') or 'Unknown author').strip()
         if lic.lower().startswith(('public domain', 'pd', 'cc0')): art = art if art != 'Unknown author' else 'Unknown author'
         used.append(f"{LABEL.get(k, k)}: {art}, {lic}, via Wikimedia Commons ({v['page']})")
