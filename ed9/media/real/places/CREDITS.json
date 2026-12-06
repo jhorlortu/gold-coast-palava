@@ -325,5 +325,16 @@
   "Credit": "Football stadium",
   "Artist": "Bryn Pinzgauer",
   "LicenseShortName": "CC BY 2.0"
+ },
+ "bata-stadium": {
+  "file": "Estadio_de_Bata.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_de_Bata.jpg",
+  "person": "Estadio_de_Bata",
+  "desc": "Football stadium in Bata, Equatorial Guinea",
+  "ImageDescription": "New Bata Stadium, refurbished due to Africa Cup of Nations 2012",
+  "DateTimeOriginal": "2012-01-29",
+  "Credit": "Own work",
+  "Artist": "P. Pastor",
+  "LicenseShortName": "CC BY-SA 3.0"
  }
 }
