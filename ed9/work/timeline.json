@@ -1,5 +1,5 @@
 {
- "total": 770.27,
+ "total": 768.9,
  "parts": [
   {
    "id": "cold-open",
@@ -51,135 +51,135 @@
    "id": "lead-story",
    "kind": "vo",
    "T0": 123.99,
-   "dur": 114.76,
+   "dur": 113.39,
    "vo_in": 102.65,
-   "vo_out": 217.41
+   "vo_out": 216.04
   },
   {
    "id": "sting-wire",
    "kind": "sting",
    "title": "The Wire",
-   "T0": 238.75,
+   "T0": 237.38,
    "dur": 8.251999999999999,
-   "sting_at": 239.55,
+   "sting_at": 238.18,
    "sting_dur": 6.552
   },
   {
    "id": "wire",
    "kind": "vo",
-   "T0": 247.002,
+   "T0": 245.632,
    "dur": 107.42,
-   "vo_in": 218.22,
-   "vo_out": 325.64
+   "vo_in": 216.85,
+   "vo_out": 324.27
   },
   {
    "id": "sting-palava-desk",
    "kind": "sting",
    "title": "The Palava Desk",
-   "T0": 354.422,
+   "T0": 353.052,
    "dur": 7.724,
-   "sting_at": 355.222,
+   "sting_at": 353.852,
    "sting_dur": 6.024
   },
   {
    "id": "palava-desk",
    "kind": "vo",
-   "T0": 362.146,
+   "T0": 360.776,
    "dur": 108.03,
-   "vo_in": 326.45,
-   "vo_out": 434.48
+   "vo_in": 325.08,
+   "vo_out": 433.11
   },
   {
    "id": "sting-then-v-now",
    "kind": "sting",
    "title": "Then v Now",
-   "T0": 470.176,
+   "T0": 468.806,
    "dur": 8.251999999999999,
-   "sting_at": 470.976,
+   "sting_at": 469.606,
    "sting_dur": 6.552
   },
   {
    "id": "then-v-now",
    "kind": "vo",
-   "T0": 478.428,
+   "T0": 477.058,
    "dur": 112.0,
-   "vo_in": 435.29,
-   "vo_out": 547.29
+   "vo_in": 433.92,
+   "vo_out": 545.92
   },
   {
    "id": "head-team-aside",
    "kind": "head",
    "title": "THE TEAM ASIDE",
-   "T0": 590.428,
+   "T0": 589.058,
    "dur": 1.6
   },
   {
    "id": "team-aside",
    "kind": "vo",
-   "T0": 592.028,
+   "T0": 590.658,
    "dur": 73.43,
-   "vo_in": 548.16,
-   "vo_out": 621.59
+   "vo_in": 546.79,
+   "vo_out": 620.22
   },
   {
    "id": "sting-editors-note",
    "kind": "sting",
    "title": "Editor's Note",
-   "T0": 665.458,
+   "T0": 664.088,
    "dur": 6.74,
-   "sting_at": 666.258,
+   "sting_at": 664.888,
    "sting_dur": 5.04
   },
   {
    "id": "editors-note",
    "kind": "vo",
-   "T0": 672.198,
+   "T0": 670.828,
    "dur": 19.63,
-   "vo_in": 622.4,
-   "vo_out": 642.03
+   "vo_in": 621.03,
+   "vo_out": 640.66
   },
   {
    "id": "head-letters",
    "kind": "head",
    "title": "LETTERS PAGE",
-   "T0": 691.828,
+   "T0": 690.458,
    "dur": 1.6
   },
   {
    "id": "letters",
    "kind": "vo",
-   "T0": 693.428,
+   "T0": 692.058,
    "dur": 23.6,
-   "vo_in": 642.84,
-   "vo_out": 666.44
+   "vo_in": 641.47,
+   "vo_out": 665.07
   },
   {
    "id": "sting-dispatch",
    "kind": "sting",
    "title": "Dispatch",
-   "T0": 717.028,
+   "T0": 715.658,
    "dur": 8.732,
-   "sting_at": 717.828,
+   "sting_at": 716.458,
    "sting_dur": 7.032
   },
   {
    "id": "dispatch",
    "kind": "vo",
-   "T0": 725.76,
+   "T0": 724.39,
    "dur": 20.51,
-   "vo_in": 667.25,
-   "vo_out": 687.76
+   "vo_in": 665.88,
+   "vo_out": 686.39
   },
   {
    "id": "outro",
    "kind": "outro",
-   "T0": 746.67,
+   "T0": 745.3,
    "dur": 17.0
   },
   {
    "id": "credits",
    "kind": "credits",
-   "T0": 763.67,
+   "T0": 762.3,
    "dur": 6.6
   }
  ],
@@ -292,7 +292,7 @@
     "src_out": 40.97
    },
    {
-    "T0": 668.2579999999999,
+    "T0": 666.8879999999999,
     "src_in": 291.888,
     "src_out": 387.3
    }
@@ -327,31 +327,31 @@
     -60
    ],
    [
-    668.258,
+    666.888,
     -60
    ],
    [
-    670.758,
+    669.388,
     -24.0
    ],
    [
-    746.17,
+    744.8,
     -24.0
    ],
    [
-    749.17,
+    747.8,
     0
    ],
    [
-    756.67,
+    755.3,
     0
    ],
    [
-    763.47,
+    762.1,
     -60
    ],
    [
-    770.27,
+    768.9,
     -60
    ]
   ]

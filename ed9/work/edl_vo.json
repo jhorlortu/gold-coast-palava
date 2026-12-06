@@ -17,41 +17,41 @@
  {
   "section": "lead-story",
   "out_start": 102.27,
-  "out_dur": 114.49
+  "out_dur": 113.12
  },
  {
   "section": "wire",
-  "out_start": 217.84,
+  "out_start": 216.47,
   "out_dur": 107.15
  },
  {
   "section": "palava-desk",
-  "out_start": 326.07,
+  "out_start": 324.7,
   "out_dur": 107.76
  },
  {
   "section": "then-v-now",
-  "out_start": 434.91,
+  "out_start": 433.54,
   "out_dur": 111.73
  },
  {
   "section": "team-aside",
-  "out_start": 547.78,
+  "out_start": 546.41,
   "out_dur": 73.16
  },
  {
   "section": "editors-note",
-  "out_start": 622.02,
+  "out_start": 620.65,
   "out_dur": 19.36
  },
  {
   "section": "letters",
-  "out_start": 642.46,
+  "out_start": 641.09,
   "out_dur": 23.33
  },
  {
   "section": "dispatch",
-  "out_start": 666.87,
+  "out_start": 665.5,
   "out_dur": 20.24
  }
 ]
