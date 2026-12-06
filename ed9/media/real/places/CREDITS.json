@@ -314,5 +314,16 @@
   "Credit": "http://www.iwm.org.uk/collections/item/object/205026623",
   "Artist": "Royal Navy official photographer",
   "LicenseShortName": "OGL v1.0"
+ },
+ "luanda-stadium": {
+  "file": "Football_stadium_(6178263468).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Football_stadium_%286178263468%29.jpg",
+  "person": "Estádio_11_de_Novembro",
+  "desc": "Multi-use stadium in Camama, Luanda, Angola",
+  "ImageDescription": "Football stadium",
+  "DateTimeOriginal": "Taken on 19 September 2011, 12:07",
+  "Credit": "Football stadium",
+  "Artist": "Bryn Pinzgauer",
+  "LicenseShortName": "CC BY 2.0"
  }
 }
