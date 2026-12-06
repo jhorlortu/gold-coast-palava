@@ -42,6 +42,8 @@ export function lead() {
     ${titleCard(p, y65 - 0.1, { year: '1965', where: 'TUNISIA', fk: 'tunisia', result: 'KEPT IT · ABROAD', resAt: b('we kept the'), x: 540, y: 360, rot: 1.5 })}
     ${titleCard(p, y78 - 0.1, { year: '1978', where: 'ACCRA', fk: 'uganda', result: 'v UGANDA · 2–0 · HOSTS', resAt: b('beating uganda'), x: 990, y: 330, rot: -1 })}
     ${titleCard(p, y82 - 0.1, { year: '1982', where: 'LIBYA', fk: 'libya82', result: 'TRIPOLI', resAt: b('we won it in libya', 'in libya'), x: 1440, y: 360, rot: 2 })}
+    ${place(p, 'ghana78-1', b('beating uganda') + 0.2, k1 + 0.4, { x: 930, y: 84, w: 230, h: 180, rot: -2, bw: true, pos: '50% 25%', caption: 'ACCRA · 1978' })}
+    ${place(p, 'ghana82-1', b('we won it in libya', 'in libya') + 0.2, k1 + 0.4, { x: 1240, y: 84, w: 560, h: 180, rot: 1.5, bw: true, pos: '50% 35%', caption: 'THE BLACK STARS · 1982' })}
     ${p.chip('four titles in under twenty years', b('four titles in'), { kind: 'chip gold', x: 220, y: 900 })}
     ${p.chip('for a long time, no country in Africa had more', b('no country in'), { kind: 'chip red', x: 860, y: 900 })}`, { enter: 'cut', drift: 0.02 });
   fx9(p, 'crowd-roar.wav', y63 + 0.3, -24); fx9(p, 'crowd-roar.wav', y78 + 0.3, -24);
@@ -142,7 +144,8 @@ export function wire() {
     ${p.chip('Ali Al-Beshari equalised, twenty minutes left', eq + 0.1, { kind: 'chip light', x: 90, y: 690 })}
     ${p.chip('the first final ever decided on penalties', b('went to penalties') + 0.2, { kind: 'chip gold', x: 90, y: 782 })}
     ${pop(p, K.star(260), fs4 - 0.05, { x: 1150, y: 230, rot: -6, snd: S5('snip.wav'), db: -10, preset: 'heavy' })}
-    ${pop(p, tag('THE FOURTH STAR', { bg: GOLD, size: 34 }), fs4 + 0.2, { x: 1110, y: 520, rot: 3, snd: null })}
+    ${pop(p, tag('THE FOURTH STAR', { bg: GOLD, size: 34 }), fs4 + 0.2, { x: 1000, y: 520, rot: 3, snd: null })}
+    ${place(p, 'ghana82-2', fs4 + 0.3, k4 + 0.4, { x: 1000, y: 640, w: 450, h: 280, rot: -2, bw: true, pos: '50% 40%', caption: 'CHAMPIONS OF AFRICA · 1982' })}
     ${face(p, 'gaddafi', b('in muammar') - 0.1, { x: 1480, y: 300, w: 320, h: 380, name: 'Muammar Gaddafi', role: 'HIS OWN CAPITAL', flag: 'libya82', rot: 3, bw: true })}`, { enter: 'wipeU', drift: 0.015 });
   fx9(p, 'whistle.wav', k3 + 0.5, -18); fx9(p, 'kick.wav', pu + 0.2, -12); fx9(p, 'net.wav', pu + 0.4, -12); fx9(p, 'crowd-roar.wav', pu + 0.5, -20);
   fx9(p, 'crowd-roar.wav', eq + 0.2, -14); fx9(p, 'whistle-final.wav', b('after extra time') + 0.2, -16); fx9(p, 'heartbeat.wav', sd, -12); fx9(p, 'heartbeat.wav', sd + 1.0, -12);
@@ -320,7 +323,7 @@ export function thennow() {
     ${starRow(p, [tw - 0.4, tw, tw + 0.4], { x: 200, y: 440, size: 190, gap: 70, labels: ['1963', '1965', '1978'] })}
     ${fchip(p, 'uganda', 'beat Uganda in Accra, that March', b('when we beat') + 0.1, { x: 200, y: 800, kind: 'chip gold' })}
     ${place(p, 'ghana78-3', b('when we beat') - 0.1, k9 + 0.4, { x: 1000, y: 240, w: 820, h: 540, rot: -1.5, bw: true, caption: 'GHANA’S CHAMPIONS, ACCRA · 1978' })}
-    ${place(p, 'ghana78-1', b('the original trophy became', 'became ours') - 0.4, k9 + 0.4, { x: 1330, y: 130, w: 470, h: 590, rot: 2.5, bw: true, z: 38, pos: '50% 30%', caption: 'THE TROPHY IS OURS · 1978' })}
+    ${place(p, 'ghana78-ach', b('the original trophy became', 'became ours') - 0.4, k9 + 0.4, { x: 1180, y: 150, w: 660, h: 360, rot: 2.5, bw: true, z: 38, pos: '50% 0%', caption: 'GEN. ACHEAMPONG AND CAPTAIN AWULEY QUAYE · 1978' })}
     ${p.stamp('OURS', b('became ours') + 0.2, { x: 1250, y: 800, rot: -8, size: 90 }).replace('class="stamp" style="', 'class="stamp" style="z-index:95;')}`, { enter: 'wipeL' });
   fx9(p, 'crowd-roar.wav', b('became ours'), -22);
   // 9 — a different trophy ever since; we own the first outright; not won the newer ones in 44 years
