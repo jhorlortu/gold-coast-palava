@@ -156,7 +156,7 @@ export function wire() {
     ${flag(p, 'argentina', rf, { x: 120, y: 340, w: 230, rot: -4 })}
     ${p.chip('on British-held territory', b('on britishheld', 'britishheld'), { kind: 'chip red', x: 420, y: 380 })}${flag(p, 'uk', b('on britishheld', 'britishheld') + 0.1, { x: 450, y: 470, w: 170, rot: 3 })}
     ${pop(p, calCard('ARGENTINA INVADES', '2 APR', 'THE FALKLANDS, 1982', { w: 320 }), fk + 0.1, { x: 120, y: 640, rot: -3, snd: S5('thump.wav'), db: -10, preset: 'heavy' })}
-    ${place(p, 'falklands', b('invaded the falklands') - 0.05, k6 + 0.4, { x: 520, y: 640, w: 480, h: 300, rot: 2, bw: true, caption: 'THE FALKLANDS WAR, 1982' })}
+    ${place(p, 'falklands', b('invaded the falklands') - 0.05, k6 + 0.4, { x: 520, y: 640, w: 480, h: 300, rot: 2, bw: true, caption: 'HMS BROADSWORD AND HMS HERMES · FALKLANDS WAR, 1982' })}
     ${p.stamp('THE WAR BEGAN', b('and the war') + 0.1, { x: 1120, y: 820, rot: -5, size: 58 })}`, { enter: 'wipeL', drift: 0.015 });
   fx9(p, 'drumroll.wav', b('and the war'), -18); fx8w(p, rf);
   // 7 — one small flag started a war; eleven men in white won a continent
