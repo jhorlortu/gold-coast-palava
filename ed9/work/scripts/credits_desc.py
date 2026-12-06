@@ -10,10 +10,10 @@ for d in ('people', 'places', 'clips', 'flags'):
     if not os.path.exists(cf): continue
     for k, v in json.load(open(cf)).items():
         if not re.search(rf'assets/m\d+-{re.escape(k)}\.(jpg|png|mp4)', html): continue
-        if d == 'flags' or k in seen: continue
-        seen.add(k)
+        if d == 'flags' or k in seen or v.get('file') in seen: continue
+        seen.add(k); seen.add(v.get('file'))
         if v.get('supplied'): sup.append(LABEL.get(k, k)); continue
-        lic = v.get('LicenseShortName') or '?'; art = re.sub(r'\s+', ' ', v.get('Artist') or 'Unknown author').strip()
+        lic = v.get('LicenseShortName') or '?'; art = re.sub(r'\s+', ' ', v.get('Artist') or 'Unknown author').strip(); art = re.sub(r'^(Unknown author)+$', 'Unknown author', art)
         if lic.lower().startswith(('public domain', 'pd', 'cc0')): art = art if art != 'Unknown author' else 'Unknown author'
         used.append(f"{LABEL.get(k, k)}: {art}, {lic}, via Wikimedia Commons ({v['page']})")
 flags = 'Flags: Wikimedia Commons (public domain).'
