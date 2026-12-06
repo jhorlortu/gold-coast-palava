@@ -93,15 +93,6 @@
   "Artist": "BorisAhonon",
   "LicenseShortName": "CC0"
  },
- "ohene-djan-c": {
-  "file": "Abraham_Ohene-Djan.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Abraham_Ohene-Djan.jpg",
-  "ImageDescription": "photograph of Abraham Ohene-Djan taken in August 2023",
-  "DateTimeOriginal": "2023-08-20",
-  "Credit": "Own work",
-  "Artist": "Myraserwah",
-  "LicenseShortName": "CC0"
- },
  "barry": {
   "file": "Boubacar_Barry_2012.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Boubacar_Barry_2012.jpg",
@@ -179,5 +170,14 @@
   "Credit": "Own work",
   "Artist": "Bryan Berlin",
   "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "nkrumah": {
+  "file": "Kwame_Nkrumah_-_The_National_Archives_UK_-_CO_1069-50-1-crop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_-_The_National_Archives_UK_-_CO_1069-50-1-crop.jpg",
+  "ImageDescription": "Portrait photograph of Kwame Nkrumah",
+  "DateTimeOriginal": "1950-1960年代",
+  "Credit": "File:The_National_Archives_UK_-_CO_1069-50-1.jpg",
+  "Artist": "The National Archives UK",
+  "LicenseShortName": "OGL v1.0"
  }
 }

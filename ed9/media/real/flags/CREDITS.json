@@ -1,7 +1,12 @@
 {
  "civ": {
   "file": "Flag_of_Côte_d'Ivoire.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg"
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg",
+  "ImageDescription": "Flag of the Ivory Coast. The colours are as specified by the IOC12.",
+  "DateTimeOriginal": "1959-12-03",
+  "Credit": "Own work",
+  "Artist": "See File history below for details.",
+  "LicenseShortName": "Public domain"
  },
  "gambia": {
   "file": "Flag_of_The_Gambia.svg",
@@ -95,7 +100,12 @@
  },
  "angola": {
   "file": "Flag_of_Angola.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg"
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg",
+  "ImageDescription": "Flag of Angola",
+  "DateTimeOriginal": "1975-11-11",
+  "Credit": "Designed by Henrique de Carvalho Santos\nConstruction sheet:\n\nFlags of the World - Angola\nVexilla Mundi - Angola",
+  "Artist": "Original: Henrique de Carvalho Santos Vector:  SKopp",
+  "LicenseShortName": "Public domain"
  },
  "eqguinea": {
   "file": "Flag_of_Equatorial_Guinea.svg",

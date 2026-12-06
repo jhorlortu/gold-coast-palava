@@ -9,7 +9,7 @@ for d in ('people', 'places', 'clips', 'flags'):
     cf = f'{R}/{d}/CREDITS.json'
     if not os.path.exists(cf): continue
     for k, v in json.load(open(cf)).items():
-        if not re.search(rf'/{d}/{re.escape(k)}\.(jpg|png|mp4)', html): continue
+        if not re.search(rf'assets/m\d+-{re.escape(k)}\.(jpg|png|mp4)', html): continue
         if d == 'flags': continue
         lic = v.get('LicenseShortName') or '?'; art = re.sub(r'\s+', ' ', v.get('Artist') or 'Unknown author').strip()
         if lic.lower().startswith(('public domain', 'pd', 'cc0')): art = art if art != 'Unknown author' else 'Unknown author'
