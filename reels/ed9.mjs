@@ -22,7 +22,7 @@ export function build() {
   const head = (kick, text, t, { y = 200, size = 64 } = {}) => card(p, `${mono(kick)}${H(p, text, t + 0.1, size)}`, t, { x: X0, y, w: 940 });
   const tag = (t, { bg = CREAM, col = INK, size = 30 } = {}) => `<div class="mono" style="background:${bg};color:${col};border:4px solid ${INK};padding:8px 18px;font-size:${size}px;font-weight:700;letter-spacing:.14em;box-shadow:6px 7px 0 ${INK};white-space:nowrap">${t}</div>`;
   const fchip = (key, text, t, { x, y, kind = 'chip' } = {}) => `<div style="position:absolute;left:${x}px;top:${y}px;display:flex;align-items:center;gap:14px">${pop(p, flagChip(p, key, 74), t - 0.05, { x: 0, y: 0, rot: 0, snd: null }).replace('position:absolute;', 'position:relative;')}${p.chip(text, t, { kind }).replace('style="', 'style="position:relative;')}</div>`;
-  const half = (t, label, x) => pop(p, `<div style="width:440px;height:300px;background:${CREAM};border:6px solid ${INK};box-shadow:12px 14px 0 ${INK};display:flex;align-items:center;justify-content:center"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:${label.length > 10 ? 54 : 64}px;text-align:center">${label}</div></div>`, t, { x, y: 620, rot: x < 300 ? -2 : 2, snd: S5 + '/thump.wav', db: -12 });
+  const half = (t, label, x) => pop(p, `<div style="width:440px;height:300px;background:${CREAM};border:6px solid ${INK};box-shadow:12px 14px 0 ${INK};display:flex;align-items:center;justify-content:center"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:${label.length > 10 ? 54 : 64}px;text-align:center">${label}</div></div>`, t, { x, y: 620, rot: x < 300 ? -2 : 2, snd: S5('thump.wav'), db: -12 });
 
   // HOOK — how did four-time champions end up needing to beat Côte d'Ivoire just to reach the next Cup of Nations?
   let [a, b] = win('hook');
@@ -52,7 +52,7 @@ export function build() {
   p.scene(ci - 0.1, b, `${head('CÔTE D’IVOIRE · JANUARY 2024', 'Two up. *Then stoppage time.*', ci, { size: 64 })}
     ${K.scoreboard(p, ci + 0.2, { x: 70, y: 470, w: 940, home: 'GHA', hf: 'ghana', away: 'MOZ', af: 'mozambique', score: [2, 0], changes: [[c('conceded twice') + 0.1, 2, 1], [c('in stoppage time') + 0.1, 2, 2]], minutes: [[ci + 0.4, 'JAN 2024 · ABIDJAN'], [c('conceded twice') + 0.1, '90+'], [c('in stoppage time') + 0.1, '90+ · OUT']], label: 'CÔTE D’IVOIRE 2024 · GROUP', rot: 1.2 })}
     ${face(p, 'ofori', c('in stoppage time') - 0.1, { x: 90, y: 900, w: 380, h: 380, name: 'Richard Ofori', role: 'GHANA GOALKEEPER', flag: 'ghana', rot: -2 })}
-    ${pop(p, `<div style="width:450px;background:${RED};color:${CREAM};border:4px solid ${INK};box-shadow:8px 9px 0 ${INK};padding:14px 22px;font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:1.15">The corner he conceded led to the equaliser</div>`, c('in stoppage time') + 0.6, { x: 540, y: 960, rot: 1.5, snd: S5 + '/snip.wav', db: -14 })}
+    ${pop(p, `<div style="width:450px;background:${RED};color:${CREAM};border:4px solid ${INK};box-shadow:8px 9px 0 ${INK};padding:14px 22px;font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:1.15">The corner he conceded led to the equaliser</div>`, c('in stoppage time') + 0.6, { x: 540, y: 960, rot: 1.5, snd: S5('snip.wav'), db: -14 })}
     ${p.stamp('OUT AGAIN', c('to go out again') + 0.1, { x: 560, y: 1230, rot: -5, size: 64 })}`, { enter: 'cut' });
   fx9(p, 'crowd-groan.wav', c('in stoppage time') + 0.4, -16);
 
@@ -63,14 +63,14 @@ export function build() {
     ${counter(p, 0, c('without a single'), { x: X0, y: 640, size: 150, label: 'WINS', dur: 0.4 })}
     ${counter(p, 3, c('three draws'), { x: 400, y: 640, size: 150, label: 'DRAWS', dur: 0.6 })}
     ${counter(p, 3, c('and three defeats'), { x: 720, y: 640, size: 150, color: 'var(--red)', label: 'DEFEATS', dur: 0.6 })}
-    ${pop(p, tag('GHANA · BOTTOM OF THE GROUP', { bg: INK, col: CREAM, size: 34 }), c('ghana finished bottom'), { x: X0, y: 1000, rot: -1.5, snd: S5 + '/hit.wav', db: -12 })}
-    ${pop(p, `<div class="mono" style="width:900px;background:${INK};color:${CREAM};border:4px solid ${INK};padding:14px 22px;font-size:34px;font-weight:700;letter-spacing:.14em;line-height:1.35;box-shadow:6px 7px 0 ${INK}">MISSED THE CUP OF NATIONS · FIRST TIME SINCE 2004</div>`, c('missed the cup'), { x: X0, y: 1140, rot: 1, snd: S5 + '/hit.wav', db: -12 })}`, { enter: 'wipeU' });
+    ${pop(p, tag('GHANA · BOTTOM OF THE GROUP', { bg: INK, col: CREAM, size: 34 }), c('ghana finished bottom'), { x: X0, y: 1000, rot: -1.5, snd: S5('hit.wav'), db: -12 })}
+    ${pop(p, `<div class="mono" style="width:900px;background:${INK};color:${CREAM};border:4px solid ${INK};padding:14px 22px;font-size:34px;font-weight:700;letter-spacing:.14em;line-height:1.35;box-shadow:6px 7px 0 ${INK}">MISSED THE CUP OF NATIONS · FIRST TIME SINCE 2004</div>`, c('missed the cup'), { x: X0, y: 1140, rot: 1, snd: S5('hit.wav'), db: -12 })}`, { enter: 'wipeU' });
 
   // THE THING PAIN ME — the team that once owned Africa watched Morocco on television
   [a, b] = win('pain');
   const tvAt = c('watched the last');
   p.scene(a, b, `${note(p, a + 0.05, 'Chale, the thing pain me <span style="color:#A4241B">oo.</span>', { x: 200, y: 220, w: 680, size: 78, rot: -3 })}
-    ${pop(p, K.tv(700, `<img src="${p.asset(K.FLAGF('morocco'))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9"><div class="mono" style="position:absolute;left:16px;bottom:14px;background:${CREAM};border:3px solid ${INK};padding:4px 12px;font-size:24px;font-weight:700;letter-spacing:.14em">CUP OF NATIONS · MOROCCO</div>`), tvAt - 0.1, { x: 190, y: 640, rot: 2, snd: S8 + '/switch.wav', db: -12 })}
+    ${pop(p, K.tv(700, `<img src="${p.asset(K.FLAGF('morocco'))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9"><div class="mono" style="position:absolute;left:16px;bottom:14px;background:${CREAM};border:3px solid ${INK};padding:4px 12px;font-size:24px;font-weight:700;letter-spacing:.14em">CUP OF NATIONS · MOROCCO</div>`), tvAt - 0.1, { x: 190, y: 640, rot: 2, snd: S8('switch.wav'), db: -12 })}
     ${p.chip('the team that once owned Africa', c('the team that once'), { kind: 'chip gold', x: X0, y: 1220 })}
     ${p.chip('watched it on television', tvAt + 0.3, { kind: 'chip red', x: X0, y: 1320 })}`, { enter: 'wipeL' });
   fx9(p, 'crowd-bed.wav', tvAt, -30, 4);
@@ -86,14 +86,14 @@ export function build() {
   [a, b] = win('sudden');
   p.scene(a, b, `${K.scoreboard(p, a + 0.05, { x: 70, y: 200, w: 940, home: 'GHA', hf: 'ghana', away: 'LBY', af: 'libya82', score: [1, 1], changes: [[c('seven to six') + 0.1, 7, 6]], minutes: [[a + 0.2, 'AFTER EXTRA TIME'], [c('sudden death') + 0.1, 'SUDDEN DEATH'], [c('seven to six') + 0.1, 'GHANA WIN ON PENALTIES']], label: '11 JUNE STADIUM · TRIPOLI · 19 MARCH 1982', rot: -1 })}
     ${place(p, 'ghana82-2', c('the fourth star') - 0.1, b + 0.4, { x: 90, y: 680, w: 900, h: 520, rot: -1.5, bw: true, caption: 'CHAMPIONS OF AFRICA · 1982' })}
-    ${pop(p, tag('THE FOURTH STAR', { bg: GOLD, size: 40 }), c('the fourth star') + 0.2, { x: 300, y: 1310, rot: 2, snd: S5 + '/snip.wav', db: -10 })}`, { enter: 'push' });
+    ${pop(p, tag('THE FOURTH STAR', { bg: GOLD, size: 40 }), c('the fourth star') + 0.2, { x: 300, y: 1310, rot: 2, snd: S5('snip.wav'), db: -10 })}`, { enter: 'push' });
   fx9(p, 'heartbeat.wav', a + 0.3, -14); fx9(p, 'kick.wav', c('and ghana won') + 0.1, -10); fx9(p, 'net.wav', c('and ghana won') + 0.3, -12); fx9(p, 'crowd-roar.wav', c('seven to six') + 0.2, -16);
 
   // STILL THE LAST STAR — 44 years later
   [a, b] = win('laststar');
   p.scene(a, b, `${card(p, H(p, 'Forty-four years later, it is still *the last star we have.*', a + 0.1, 76), a, { x: X0, y: 240, w: 940, pad: '40px 46px' })}
     ${starRow(p, [a + 0.3, a + 0.45, a + 0.6, a + 0.75], { x: 100, y: 760, size: 190, gap: 40, labels: ['1963', '1965', '1978', '1982'] })}
-    ${pop(p, tag('44 YEARS', { bg: RED, col: CREAM, size: 44 }), c('fortyfour years', 'years later') + 0.3, { x: 360, y: 1150, rot: -2, snd: S5 + '/hit.wav', db: -14 })}`, { enter: 'cut' });
+    ${pop(p, tag('44 YEARS', { bg: RED, col: CREAM, size: 44 }), c('fortyfour years', 'years later') + 0.3, { x: 360, y: 1150, rot: -2, snd: S5('hit.wav'), db: -14 })}`, { enter: 'cut' });
 
   // ROUND ONE — the people on the pitch, or the system behind them?
   [a, b] = win('round1');
@@ -111,7 +111,7 @@ export function build() {
   // THE SEASON — 24 March
   [a, b] = win('season');
   p.scene(a, b, `${card(p, `${mono('GHANA v CÔTE D’IVOIRE · ACCRA')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:150px;line-height:1.05;color:${RED}">24 March</div>`, a + 0.05, { x: X0, y: 240, w: 940 })}
-    <div style="position:absolute;left:160px;top:640px;display:flex;gap:60px;align-items:center">${pop(p, flagChip(p, 'ghana', 300), a + 0.4, { x: 0, y: 0, rot: -3, snd: S5 + '/thump.wav', db: -14 }).replace('position:absolute;', 'position:relative;')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:80px">v</div>${pop(p, flagChip(p, 'civ', 300), a + 0.7, { x: 0, y: 0, rot: 3, snd: S5 + '/thump.wav', db: -14 }).replace('position:absolute;', 'position:relative;')}</div>
+    <div style="position:absolute;left:160px;top:640px;display:flex;gap:60px;align-items:center">${pop(p, flagChip(p, 'ghana', 300), a + 0.4, { x: 0, y: 0, rot: -3, snd: S5('thump.wav'), db: -14 }).replace('position:absolute;', 'position:relative;')}<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:80px">v</div>${pop(p, flagChip(p, 'civ', 300), a + 0.7, { x: 0, y: 0, rot: 3, snd: S5('thump.wav'), db: -14 }).replace('position:absolute;', 'position:relative;')}</div>
     ${card(p, H(p, 'Not just a big game. *It is the season.*', c('not just a') - 0.05, 66), c('not just a') - 0.15, { x: X0, y: 1000, w: 940 })}`, { enter: 'wipeU' });
 
   // THE ORIGINAL TROPHY — never left Ghana after 1978
@@ -124,7 +124,7 @@ export function build() {
   [a, b] = win('own');
   p.scene(a, b, `${place(p, 'ghana78-ach', a + 0.05, b + 0.4, { x: 90, y: 200, w: 900, h: 520, rot: -1.5, bw: true, pos: '50% 0%', caption: 'GEN. ACHEAMPONG AND CAPTAIN AWULEY QUAYE · 1978' })}
     ${card(p, H(p, 'We own the first cup of African football *outright.*', a + 0.2, 60), a + 0.1, { x: X0, y: 850, w: 940 })}
-    ${pop(p, tag('SO, WHERE IS THE TROPHY?', { bg: RED, col: CREAM, size: 40 }), c('and we have not') + 0.3, { x: X0, y: 1230, rot: -1.5, snd: S5 + '/hit.wav', db: -14 })}`, { enter: 'wipeL' });
+    ${pop(p, tag('SO, WHERE IS THE TROPHY?', { bg: RED, col: CREAM, size: 40 }), c('and we have not') + 0.3, { x: X0, y: 1230, rot: -1.5, snd: S5('hit.wav'), db: -14 })}`, { enter: 'wipeL' });
 
   // THIS WEEK'S QUESTION
   [a, b] = win('question');
@@ -135,7 +135,7 @@ export function build() {
   // MAKE YOUR CASE
   [a, b] = win('comments');
   p.scene(a, b, `${card(p, H(p, 'Make your case *in the comments.*', a + 0.1, 84), a, { x: X0, y: 420, w: 940, pad: '44px 50px' })}
-    ${pop(p, tag('THE STRONGEST ARGUMENT GETS PINNED', { bg: GOLD, size: 30 }), c('pin the') - 0.1, { x: X0, y: 840, rot: -1.5, snd: S5 + '/snip.wav', db: -12 })}
+    ${pop(p, tag('THE STRONGEST ARGUMENT GETS PINNED', { bg: GOLD, size: 30 }), c('pin the') - 0.1, { x: X0, y: 840, rot: -1.5, snd: S5('snip.wav'), db: -12 })}
     ${place(p, 'brixton-fans', a + 0.3, b + 0.4, { x: 90, y: 960, w: 900, h: 400, rot: 1.5, caption: 'GHANA FANS, BRIXTON · JUNE 2026' })}`, { enter: 'wipeU' });
 
   endCard(p, at.endcard.T0 - 0.1, R.total, 'GOLD COAST PALAVA · EDITION 9', { html: 'Watch the full edition on YouTube<br><span style="color:var(--red)">— link in bio</span>' });
