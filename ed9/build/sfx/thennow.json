@@ -60,6 +60,16 @@
   "db": -14
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 491.518,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 491.418,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 500.798,
   "db": -21
@@ -365,16 +375,6 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 552.448,
   "db": -21
- },
- {
-  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
-  "T": 552.448,
-  "db": -17
- },
- {
-  "file": "/home/user/gcp/ed6/media/sfx/flash.wav",
-  "T": 552.378,
-  "db": -14
  },
  {
   "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",

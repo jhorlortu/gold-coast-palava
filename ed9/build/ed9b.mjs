@@ -295,8 +295,7 @@ export function thennow() {
       ${p.chip('a stable federation', b('a stable federation'), { kind: 'chip light' }).replace('style="', 'style="position:relative;')}
       ${p.chip('full stadiums', b('full stadiums'), { kind: 'chip gold' }).replace('style="', 'style="position:relative;')}
       ${p.chip('a youth system feeding the team', b('and a youth'), { kind: 'chip red' }).replace('style="', 'style="position:relative;')}</div>
-    ${face(p, 'yirenkyi-26', b('and a youth') - 0.1, { x: 740, y: 430, w: 280, h: 330, name: 'Caleb Yirenkyi', role: 'v ENGLAND · 2026', flag: 'ghana', rot: -2 })}
-    ${place(p, 'ebimpe', b('full stadiums') - 0.1, k6 + 0.4, { x: 1080, y: 400, w: 720, h: 420, rot: 2, caption: 'THE ALASSANE OUATTARA STADIUM, ABIDJAN' })}`, { enter: 'wipeU' });
+    ${place(p, 'fae-parade', b('full stadiums') - 0.1, k6 + 0.4, { x: 1000, y: 380, w: 800, h: 460, rot: 2, caption: 'CÔTE D’IVOIRE’S CHAMPIONS, ABIDJAN · FEBRUARY 2024' })}`, { enter: 'wipeU' });
   fx9(p, 'crowd-bed.wav', b('full stadiums'), -26, 4);
   // 6 — that is the team we must beat
   p.scene(k6, k7, `${flag(p, 'civ', k6 + 0.05, { x: 1240, y: 200, w: 420, rot: 3 })}
