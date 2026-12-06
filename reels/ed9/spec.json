@@ -1,0 +1,150 @@
+{
+ "transcript": "/home/user/gcp/ed9/work/transcript.json",
+ "vo": "/home/user/gcp/ed9/src/vo_final.wav",
+ "subs": "/home/user/gcp/ed9/work/subs.py",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cut": "silence",
+ "items": [
+  {
+   "id": "hook",
+   "vo": [
+    "how did four-time",
+    "Cup of Nations?"
+   ],
+   "near": 69,
+   "gap": 0.45
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "stars",
+   "vo": [
+    "Four titles in",
+    "Africa had more."
+   ],
+   "near": 121
+  },
+  {
+   "id": "slide",
+   "vo": [
+    "Then the slide.",
+    "go out again."
+   ],
+   "near": 151,
+   "gap": 0.5
+  },
+  {
+   "id": "nov24",
+   "vo": [
+    "And in November",
+    "since 2004."
+   ],
+   "near": 167,
+   "gap": 0.5
+  },
+  {
+   "id": "pain",
+   "vo": [
+    "Chale, the thing",
+    "on television."
+   ],
+   "near": 182,
+   "gap": 0.6
+  },
+  {
+   "id": "tripoli",
+   "vo": [
+    "The last time",
+    "hosts win."
+   ],
+   "near": 214
+  },
+  {
+   "id": "sudden",
+   "vo": [
+    "It was sudden",
+    "own capital."
+   ],
+   "near": 274
+  },
+  {
+   "id": "laststar",
+   "vo": [
+    "Forty-four years later,",
+    "we have."
+   ],
+   "near": 287,
+   "gap": 0.6
+  },
+  {
+   "id": "round1",
+   "vo": [
+    "Round one:",
+    "behind them?"
+   ],
+   "near": 326,
+   "gap": 0.5
+  },
+  {
+   "id": "winboth",
+   "vo": [
+    "Win both and",
+    "our hands."
+   ],
+   "near": 400
+  },
+  {
+   "id": "season",
+   "vo": [
+    "That is why",
+    "the season."
+   ],
+   "near": 425,
+   "gap": 0.6
+  },
+  {
+   "id": "trophy",
+   "vo": [
+    "The original Africa",
+    "after 1978."
+   ],
+   "near": 515
+  },
+  {
+   "id": "own",
+   "vo": [
+    "We own the",
+    "forty-four years."
+   ],
+   "near": 536,
+   "gap": 0.6
+  },
+  {
+   "id": "question",
+   "vo": [
+    "Is Ghana's problem",
+    "of March?"
+   ],
+   "near": 650
+  },
+  {
+   "id": "comments",
+   "vo": [
+    "Make your case",
+    "strongest argument."
+   ],
+   "near": 659,
+   "gap": 0.3
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 4.6
+  }
+ ]
+}
