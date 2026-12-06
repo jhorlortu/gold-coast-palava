@@ -179,5 +179,35 @@
   "Credit": "File:The_National_Archives_UK_-_CO_1069-50-1.jpg",
   "Artist": "The National Archives UK",
   "LicenseShortName": "OGL v1.0"
+ },
+ "ofori": {
+  "file": "Richard_Ofori.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Ofori.jpeg",
+  "person": "Richard_Ofori",
+  "desc": "Ghana goalkeeper",
+  "ImageDescription": "Warm up",
+  "DateTimeOriginal": "2015-12-31",
+  "Artist": "Rich.ofori55",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "ben-nabouhane": {
+  "file": "El_Fardou_Ben_Nabouhane.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Fardou_Ben_Nabouhane.jpg",
+  "person": "El_Fardou_Ben_Nabouhane",
+  "desc": "Comoros forward",
+  "ImageDescription": "07.02.2018. Турция, Анталия, стадион «Мардан». Вторые зимние «Газпром» — тренировочные сборы: товарищеский матч «Зенит» — «Црвена Звезда».",
+  "DateTimeOriginal": "2018-02-07 18:47:25",
+  "Artist": "Вячеслав Евдокимов",
+  "LicenseShortName": "CC BY-SA 3.0"
+ },
+ "otto-addo-16": {
+  "file": "Otto_Addo_–_Tag_der_Legenden_2016_01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Otto_Addo_%E2%80%93_Tag_der_Legenden_2016_01.jpg",
+  "person": "Otto_Addo",
+  "desc": "Ghana coach",
+  "ImageDescription": "Otto Addo beim Tag der Legenden 2016 in Hamburg",
+  "DateTimeOriginal": "2016-09-04 12:42:44",
+  "Artist": "Frank Schwichtenberg",
+  "LicenseShortName": "CC BY-SA 3.0"
  }
 }

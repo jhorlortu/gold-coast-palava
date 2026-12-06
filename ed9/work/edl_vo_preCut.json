@@ -1,0 +1,57 @@
+[
+ {
+  "section": "the-nest",
+  "out_start": -0.06,
+  "out_dur": 40.22
+ },
+ {
+  "section": "welcome",
+  "out_start": 40.39,
+  "out_dur": 26.2
+ },
+ {
+  "section": "front-page",
+  "out_start": 67.67,
+  "out_dur": 33.52
+ },
+ {
+  "section": "lead-story",
+  "out_start": 102.27,
+  "out_dur": 114.49
+ },
+ {
+  "section": "wire",
+  "out_start": 217.84,
+  "out_dur": 107.15
+ },
+ {
+  "section": "palava-desk",
+  "out_start": 326.07,
+  "out_dur": 107.76
+ },
+ {
+  "section": "then-v-now",
+  "out_start": 434.91,
+  "out_dur": 111.73
+ },
+ {
+  "section": "team-aside",
+  "out_start": 547.78,
+  "out_dur": 73.16
+ },
+ {
+  "section": "editors-note",
+  "out_start": 622.02,
+  "out_dur": 19.36
+ },
+ {
+  "section": "letters",
+  "out_start": 642.46,
+  "out_dur": 23.33
+ },
+ {
+  "section": "dispatch",
+  "out_start": 666.87,
+  "out_dur": 20.24
+ }
+]

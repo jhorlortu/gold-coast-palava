@@ -409,5 +409,35 @@
   "Credit": "Own work",
   "Artist": "YantsImages",
   "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "comoros-cmr22": {
+  "file": "Cameroun_Vs_Comores.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cameroun_Vs_Comores.jpg",
+  "person": "",
+  "desc": "",
+  "ImageDescription": "un match trés relevé les deux capitaines se livrent en duels",
+  "DateTimeOriginal": "2022-01-24",
+  "Artist": "Franco237",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "bs-trophies60s": {
+  "file": "Ghana_football_team_1960s.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghana_football_team_1960s.jpg",
+  "person": "",
+  "desc": "",
+  "ImageDescription": "Ghana football team members in the 1960s pose with some of Ghana's international trophies won. The elite group of football players were hand picked, from other professional teams by Kwame Nkrumah.",
+  "DateTimeOriginal": "circa 1960s",
+  "Artist": "Yenkassa",
+  "LicenseShortName": "CC BY 2.0"
+ },
+ "afcon-trophy57": {
+  "file": "Hanafy_Bastan_1957.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hanafy_Bastan_1957.jpg",
+  "person": "",
+  "desc": "",
+  "ImageDescription": "Egypt national football team's captain Hanafy Bastan holding the African Cup of Nations trophy, 1957",
+  "DateTimeOriginal": "1957",
+  "Artist": "Unknown authorUnknown author",
+  "LicenseShortName": "Public domain"
  }
 }
