@@ -319,14 +319,15 @@ export function thennow() {
   p.scene(k8, k9, `${card(p, `${mono('UNDER THE RULES OF THE DAY')}${H(p, 'The first country to win it *three times* kept it for ever.', k8 + 0.1, 54)}`, k8, { x: 90, y: 84, w: 1100 })}
     ${starRow(p, [tw - 0.4, tw, tw + 0.4], { x: 200, y: 440, size: 190, gap: 70, labels: ['1963', '1965', '1978'] })}
     ${fchip(p, 'uganda', 'beat Uganda in Accra, that March', b('when we beat') + 0.1, { x: 200, y: 800, kind: 'chip gold' })}
-    ${pop(p, K.trophy(260), b('became ours') - 0.1, { x: 1400, y: 380, rot: 3, snd: S5('hit.wav'), db: -12, preset: 'heavy' })}
-    ${p.stamp('OURS', b('became ours') + 0.2, { x: 1380, y: 760, rot: -8, size: 90 })}`, { enter: 'wipeL' });
+    ${place(p, 'ghana78-3', b('when we beat') - 0.1, k9 + 0.4, { x: 1000, y: 240, w: 820, h: 540, rot: -1.5, bw: true, caption: 'GHANA’S CHAMPIONS, ACCRA · 1978' })}
+    ${place(p, 'ghana78-1', b('the original trophy became', 'became ours') - 0.4, k9 + 0.4, { x: 1330, y: 130, w: 470, h: 590, rot: 2.5, bw: true, z: 38, pos: '50% 30%', caption: 'THE TROPHY IS OURS · 1978' })}
+    ${p.stamp('OURS', b('became ours') + 0.2, { x: 1250, y: 800, rot: -8, size: 90 }).replace('class="stamp" style="', 'class="stamp" style="z-index:95;')}`, { enter: 'wipeL' });
   fx9(p, 'crowd-roar.wav', b('became ours'), -22);
   // 9 — a different trophy ever since; we own the first outright; not won the newer ones in 44 years
   p.scene(k9, s.dur, `${card(p, H(p, 'Played for *a different trophy* ever since.', k9 + 0.1, 54), k9, { x: 90, y: 84, w: 1000 })}
-    ${pop(p, K.trophy(300), b('we own the') - 0.1, { x: 200, y: 360, rot: -3, snd: S8('set-down.wav'), db: -10, preset: 'heavy' })}
-    ${p.chip('we own the first cup of African football outright', b('we own the'), { kind: 'chip gold', x: 200, y: 760 })}
-    ${pop(p, tag('SO, WHERE IS THE TROPHY?', { bg: RED, col: CREAM, size: 40 }), b('african football outright') + 0.9, { x: 200, y: 880, rot: -1.5, snd: S5('hit.wav'), db: -14 })}
+    ${place(p, 'ghana78-2', b('we own the') - 0.4, s.dur + 0.4, { x: 140, y: 210, w: 620, h: 500, rot: -2, bw: true, pos: '50% 35%', caption: 'GHANA WITH THE ORIGINAL CUP · 1978' })}
+    ${p.chip('we own the first cup of African football outright', b('we own the'), { kind: 'chip gold', x: 160, y: 800 })}
+    ${pop(p, tag('SO, WHERE IS THE TROPHY?', { bg: RED, col: CREAM, size: 40 }), b('african football outright') + 0.9, { x: 180, y: 910, rot: -1.5, snd: S5('hit.wav'), db: -14 })}
     ${countCard(p, b('newer ones') - 0.1, 44, { x: 1160, y: 380, w: 620, label: 'THE NEWER ONES · NOT WON IN', suffix: ' yrs', size: 140, color: 'var(--red)' })}`, { enter: 'push' });
   bed(p, 'reflect', 0.2, k4 - 0.2, -28); bed(p, 'drums', k4, k7 - 0.2, -28); bed(p, 'wait', k7, s.dur + 0.3, -28);
   return p;
