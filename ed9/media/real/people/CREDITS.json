@@ -200,14 +200,12 @@
   "Artist": "Вячеслав Евдокимов",
   "LicenseShortName": "CC BY-SA 3.0"
  },
- "otto-addo-16": {
-  "file": "Otto_Addo_–_Tag_der_Legenden_2016_01.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Otto_Addo_%E2%80%93_Tag_der_Legenden_2016_01.jpg",
-  "person": "Otto_Addo",
-  "desc": "Ghana coach",
-  "ImageDescription": "Otto Addo beim Tag der Legenden 2016 in Hamburg",
-  "DateTimeOriginal": "2016-09-04 12:42:44",
-  "Artist": "Frank Schwichtenberg",
-  "LicenseShortName": "CC BY-SA 3.0"
+ "otto-addo-coach": {
+  "file": "otto-addo-coach.jpg",
+  "page": "",
+  "supplied": true,
+  "desc": "Otto Addo, Ghana coach",
+  "Artist": "",
+  "LicenseShortName": ""
  }
 }
