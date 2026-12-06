@@ -114,3 +114,4 @@ ed9/work/*.log
 ed9/media/real/**/*.webm
 ed9/build/node_modules
 ed8/build/package-lock.json
+ed9/deliver/*.mp4

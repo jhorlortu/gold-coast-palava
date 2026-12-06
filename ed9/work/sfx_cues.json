@@ -2837,7 +2837,7 @@
  },
  {
   "file": "/home/user/gcp/ed5/media/sfx/snip.wav",
-  "T": 497.438,
+  "T": 497.32,
   "db": -14
  },
  {
@@ -2857,7 +2857,7 @@
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
-  "T": 500.798,
+  "T": 500.63,
   "db": -21
  },
  {
@@ -3088,6 +3088,16 @@
   "db": -14
  },
  {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 543.888,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 543.788,
+  "db": -17
+ },
+ {
   "file": "/home/user/gcp/ed6/media/sfx/flag-flap.wav",
   "T": 544.038,
   "db": -16
@@ -3149,7 +3159,7 @@
  },
  {
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
-  "T": 549.658,
+  "T": 549.54,
   "db": -21
  },
  {
@@ -3161,6 +3171,16 @@
   "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
   "T": 552.448,
   "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 551.328,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 551.228,
+  "db": -17
  },
  {
   "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
