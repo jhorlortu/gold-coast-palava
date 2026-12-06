@@ -243,5 +243,23 @@
   "Credit": "Own work",
   "Artist": "Pierre-Yves Beaudouin",
   "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "accra-stadium": {
+  "file": "Accra_Sports_Stadium,_Ghana.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Accra_Sports_Stadium%2C_Ghana.jpg",
+  "ImageDescription": "Accra Sports Stadium, Ghana",
+  "DateTimeOriginal": "2023-05-30 13:46:39",
+  "Credit": "Own work",
+  "Artist": "Fanti Salms",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "accra-stadium2": {
+  "file": "Ohene_Djan_Sports_Stadium,_Accra.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ohene_Djan_Sports_Stadium%2C_Accra.jpg",
+  "ImageDescription": "Inside view of the Ohene Djan Sports Stadium in Accra, Ghana.",
+  "DateTimeOriginal": "2023-02-01 11:43:56",
+  "Credit": "Own work",
+  "Artist": "Celestinesucess",
+  "LicenseShortName": "CC BY-SA 4.0"
  }
 }
