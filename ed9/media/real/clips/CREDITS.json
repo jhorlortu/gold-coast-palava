@@ -25,7 +25,11 @@
  "kicking": {
   "file": "Men_kicking_footballs.webm",
   "page": "https://commons.wikimedia.org/wiki/File:Men_kicking_footballs.webm",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "ImageDescription": "Men_kicking_footballs_(Source)",
+  "DateTimeOriginal": "2016-08-11",
+  "Credit": "Men kicking footballs",
+  "Artist": "Learning, Teaching and Web Services, the University of Edinburgh.",
+  "LicenseShortName": "CC BY-SA 3.0"
  },
  "corner": {
   "file": "FC_Utrecht_takes_a_Corner.ogv",

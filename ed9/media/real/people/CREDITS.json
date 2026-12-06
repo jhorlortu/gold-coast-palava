@@ -4,7 +4,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:JJ_Rawlings_in_Brussels_1998_%28P002554000101%2C_cropped%29.jpg",
   "person": "Jerry_Rawlings",
   "desc": "Leader of Ghana in 1979 and from 1981 to 2001",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "ImageDescription": "Visit of Jerry John Rawlings, President of Ghana, to the European Commission.",
+  "DateTimeOriginal": "1998-11-30",
+  "Credit": "Visit of Jerry John Rawlings, President of Ghana, to the EC",
+  "Artist": "Mark Renders / European Communities, 1998 / EC - Audiovisual Service",
+  "LicenseShortName": "CC BY 4.0"
  },
  "gaddafi": {
   "file": "Moamer_el_Gadafi_(cropped).jpg",
@@ -79,7 +83,11 @@
  "fae-parade": {
   "file": "1E3A0093parade_des_éléphants_champions_d'Afrique_2023_-_10.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:1E3A0093parade_des_%C3%A9l%C3%A9phants_champions_d%27Afrique_2023_-_10.jpg",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "ImageDescription": "La Côte d’Ivoire Championne d’Afrique de la CAN 2023 - Parade dans la ville d’Abidjan.",
+  "DateTimeOriginal": "2024-02-12 15:35:59",
+  "Credit": "Own work",
+  "Artist": "BorisAhonon",
+  "LicenseShortName": "CC0"
  },
  "ohene-djan-c": {
   "file": "Abraham_Ohene-Djan.jpg",
