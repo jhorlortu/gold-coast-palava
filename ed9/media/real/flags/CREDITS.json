@@ -99,7 +99,12 @@
  },
  "eqguinea": {
   "file": "Flag_of_Equatorial_Guinea.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg"
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg",
+  "ImageDescription": "Flag of Equatorial Guinea",
+  "DateTimeOriginal": "1979-present",
+  "Credit": "De la/from the Open Clip Art website.",
+  "Artist": "See File history below for details.",
+  "LicenseShortName": "Public domain"
  },
  "cameroon": {
   "file": "Flag_of_Cameroon.svg",
@@ -144,7 +149,12 @@
  },
  "panama": {
   "file": "Flag_of_Panama.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg"
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg",
+  "ImageDescription": "The flag of Panama",
+  "DateTimeOriginal": "2017-12-22",
+  "Credit": "Government of Panama.\nBased on File:Flag of Panama (construction sheet).svg which is in turn based off the description and diagram in Panama Official Gazette\nSee also:\n[1]",
+  "Artist": "Zscout370 et al.",
+  "LicenseShortName": "Public domain"
  },
  "argentina": {
   "file": "Flag_of_Argentina.svg",

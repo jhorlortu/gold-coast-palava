@@ -20,7 +20,11 @@
  "footballers": {
   "file": "Footballers.webm",
   "page": "https://commons.wikimedia.org/wiki/File:Footballers.webm",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "ImageDescription": "footballers",
+  "DateTimeOriginal": "2019-03-15",
+  "Credit": "Own work",
+  "Artist": "Evworo",
+  "LicenseShortName": "CC BY-SA 3.0"
  },
  "kicking": {
   "file": "Men_kicking_footballs.webm",
