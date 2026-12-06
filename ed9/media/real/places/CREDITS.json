@@ -281,5 +281,16 @@
   "Credit": "Own work",
   "Artist": "BenTaher",
   "LicenseShortName": "Public domain"
+ },
+ "benghazi": {
+  "file": "Benghazi_2007_Cattedrale.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Benghazi_2007_Cattedrale.JPG",
+  "person": "Benghazi",
+  "desc": "City in Cyrenaica, Libya",
+  "ImageDescription": "The former Italian cathedral in Benghazi, Libya.",
+  "DateTimeOriginal": "2007",
+  "Credit": "Own work",
+  "Artist": "Siculo73",
+  "LicenseShortName": "CC BY-SA 3.0"
  }
 }
