@@ -292,5 +292,27 @@
   "Credit": "Own work",
   "Artist": "Siculo73",
   "LicenseShortName": "CC BY-SA 3.0"
+ },
+ "leith": {
+  "file": "Leith_whaling_station.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Leith_whaling_station.JPG",
+  "person": "Leith_Harbour",
+  "desc": "Place in South Georgia and the South Sandwich Islands, United Kingdom",
+  "ImageDescription": "Abandoned whaling station at Leith Harbour, South Georgia.",
+  "DateTimeOriginal": "2007-11-15",
+  "Credit": "Own work",
+  "Artist": "Markabq",
+  "LicenseShortName": "Public domain"
+ },
+ "falklands": {
+  "file": "HMS_Broadsword_and_Hermes,_1982_(IWM).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HMS_Broadsword_and_Hermes%2C_1982_%28IWM%29.jpg",
+  "person": "Falklands_War",
+  "desc": "1982 undeclared Argentina–United Kingdom war",
+  "ImageDescription": "Type 22 Frigate HMS Broadsword alongside HMS Hermes during the Falklands War, 1982",
+  "DateTimeOriginal": "1982-04-01",
+  "Credit": "http://www.iwm.org.uk/collections/item/object/205026623",
+  "Artist": "Royal Navy official photographer",
+  "LicenseShortName": "OGL v1.0"
  }
 }
