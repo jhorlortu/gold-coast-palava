@@ -11,5 +11,5 @@ for cf in glob.glob('/home/user/gcp/ed9/media/real/*/CREDITS.json'):
             md = {kk: re.sub('<[^>]+>', '', vv.get('value', '')).strip() for kk, vv in ii['extmetadata'].items() if kk in ('Artist', 'LicenseShortName', 'ImageDescription', 'DateTimeOriginal', 'Credit')}
             v.update(md); v.pop('meta_error', None); ch += 1; print(k, '|', md.get('LicenseShortName'), '|', md.get('Artist', '')[:40])
         except Exception as e: print(k, 'FAIL', e)
-        time.sleep(1.5)
+        time.sleep(8)
     if ch: json.dump(cred, open(cf, 'w'), indent=1, ensure_ascii=False)

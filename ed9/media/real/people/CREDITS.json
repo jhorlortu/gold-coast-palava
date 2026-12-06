@@ -117,7 +117,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Haller_2.jpg",
   "person": "Sébastien_Haller",
   "desc": "Ivory Coast international footballer (born 1994)",
-  "meta_error": "HTTP Error 429: Too Many Requests"
+  "ImageDescription": "Footballeur international ivoirien",
+  "DateTimeOriginal": "2024-01-12",
+  "Credit": "Own work",
+  "Artist": "Miensah02",
+  "LicenseShortName": "CC BY 4.0"
  },
  "inaki-26": {
   "file": "Inaki_Williams_England_v_Ghana_23_June_2026-153.jpg",
@@ -147,6 +151,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Antoine_Semenyo_England_v_Ghana_23_June_2026-209_%28cropped%29.jpg",
   "ImageDescription": "Antoine Semenyo during England v Ghana on 23 June 2026 at the 2026 FIFA World Cup",
   "DateTimeOriginal": "2026-06-23 16:48:15",
+  "Credit": "Own work",
+  "Artist": "Bryan Berlin",
+  "LicenseShortName": "CC BY-SA 4.0"
+ },
+ "fatawu-26": {
+  "file": "Abdul_Fatawu_England_v_Ghana_23_June_2026-112.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Abdul_Fatawu_England_v_Ghana_23_June_2026-112.jpg",
+  "ImageDescription": "Abdul Fatawu during England v Ghana on 23 June 2026 at the 2026 FIFA World Cup",
+  "DateTimeOriginal": "2026-06-23 15:56:35",
   "Credit": "Own work",
   "Artist": "Bryan Berlin",
   "LicenseShortName": "CC BY-SA 4.0"
