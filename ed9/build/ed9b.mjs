@@ -69,8 +69,8 @@ export function lead() {
     ${face(p, 'ben-nabouhane', b('the comoros') + 0.3, { x: 630, y: 560, w: 260, h: 260, name: 'El Fardou Ben Nabouhane', role: 'SCORED v GHANA', flag: 'comoros', rot: 2.5 })}
     ${K.scoreboard(p, ci - 0.1, { x: 760, y: 220, w: 760, home: 'GHA', hf: 'ghana', away: 'MOZ', af: 'mozambique', score: [2, 0], changes: [[b('conceded twice') + 0.1, 2, 1], [b('in stoppage time') + 0.1, 2, 2]], minutes: [[ci + 0.3, 'JAN 2024 · ABIDJAN'], [b('conceded twice') + 0.1, '90+'], [b('in stoppage time') + 0.1, '90+ · OUT']], label: 'CÔTE D’IVOIRE 2024 · GROUP', rot: 1.5 })}
     ${face(p, 'ofori', b('in stoppage time') - 0.1, { x: 920, y: 580, w: 280, h: 300, name: 'Richard Ofori', role: 'GOALKEEPER · v MOZ', flag: 'ghana', rot: -2 })}
-    ${p.chip('the corner he conceded led to the equaliser', b('in stoppage time') + 0.5, { kind: 'chip red', x: 900, y: 990 })}
-    ${p.stamp('OUT AGAIN', b('to go out again') + 0.1, { x: 1300, y: 700, rot: -5, size: 64 })}`, { enter: 'push', drift: 0.02 });
+    ${pop(p, `<div style="width:560px;background:${RED};color:${CREAM};border:4px solid ${INK};box-shadow:8px 9px 0 ${INK};padding:12px 22px;font-family:'Playfair Display',serif;font-weight:900;font-size:36px;line-height:1.15">The corner he conceded led to the equaliser</div>`, b('in stoppage time') + 0.5, { x: 1250, y: 830, rot: -1.5, snd: S5('snip.wav'), db: -14 })}
+    ${p.stamp('OUT AGAIN', b('to go out again') + 0.1, { x: 1300, y: 640, rot: -5, size: 64 })}`, { enter: 'push', drift: 0.02 });
   fx9(p, 'crowd-groan.wav', b('in stoppage time') + 0.4, -16); fx6(p, 'drone.wav', k2, -24, 8);
   // 4 — November 2024: Angola, Sudan, Niger; six without a win; bottom; first absence since 2004
   const gw = b('in a group with');
