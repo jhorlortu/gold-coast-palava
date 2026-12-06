@@ -115,3 +115,6 @@ ed9/media/real/**/*.webm
 ed9/build/node_modules
 ed8/build/package-lock.json
 ed9/deliver/*.mp4
+ed10/work/*.raw
+ed10/work/*.wav
+ed10/src/*.wav

@@ -430,6 +430,14 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
 - Captions: `subs.py` snaps phrase-start words to measured voice onsets (±0.4 s, only after a new onset) — fixed 9
   phrase starts that were 0.11–0.23 s off; final 236/236 within 0.04 s.
 
+## Edition 10 ("The Gold in the River", Season 1 finale, Dec 2026) — voiceover notes
+- Tree `ed10/`; VO pipeline copied from Ed9 (`ed10/VO_CUT_NOTES.md`). Raw take 19:34 → 11:53 cut. Client: bass +3 dB (was 2.5), air +5.5.
+- `build_vo.py` fix: Whisper stretched a word back over the previous word's end ("made" over "nineteen eighty-NINE"), and the
+  cutter muted the year's last syllable. `_start()` gives a trimmed word's time back to the word before it. Port to older scripts.
+- `pick_takes.py`: a line whose first two words Whisper mishears ("Our lead" → "I'll eat") had no take; starts now also
+  match on words 3–4.
+- Fresh container setup: `HF_HUB_DISABLE_XET=1` (xethub is blocked); DeepFilterNet venv on the system torch (see notes).
+
 ## Next
 
 ## Open items carried forward
