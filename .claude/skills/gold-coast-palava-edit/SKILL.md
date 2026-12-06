@@ -438,6 +438,20 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
   match on words 3–4.
 - Fresh container setup: `HF_HUB_DISABLE_XET=1` (xethub is blocked); DeepFilterNet venv on the system torch (see notes).
 
+## Edition 10 — video notes (client asks)
+- Score: suspenseful, sad and sorrowful, with pauses where the music drops out and swells back (`make_score10.py`).
+- Every named person gets a real free-licence photo (verify identity, credits only in the description, never on screen),
+  else a name card (e.g. the Catholic Bishops' Conference). Politicians shown side by side are the SAME size.
+- Stamps: at most one per scene, placed in clear space, never over a face or text, never out of frame.
+- Breaks (`plan.parts` kind `break`): full-bleed photo/prop shots with a slow push and no text, for the music to breathe.
+- Nest team portraits (Canva, approved, kept for Season 2): `project/nest-team/CHARACTERS.md`. Shown only in a short
+  closing gallery before the outro (group shot "as it is", then one portrait each with a name card). Never on screen
+  elsewhere; the Team Aside stays hands-only.
+- Client wants the 1080p final only — no 720p preview.
+- Show flags when a country is named (Canada fetched with `ed9/work/scripts/fetch2.py`). Filter `flags/CREDITS.json` to the
+  flags actually used when writing the description (the ed10 copy holds stale ed9 entries).
+- Commons API rate-limits per-file queries (429): batch all titles in one `titles=` query.
+
 ## Next
 
 ## Open items carried forward

@@ -174,5 +174,11 @@
   "Credit": "Here, based on: https://web.archive.org/web/20220614050403/http://manuelbelgrano.gov.ar/bandera/creacion-de-la-bandera-nacional/",
   "Artist": "Manuel Belgrano",
   "LicenseShortName": "Public domain"
+ },
+ "canada": {
+  "file": "Flag_of_Canada_(Pantone).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_%28Pantone%29.svg",
+  "LicenseShortName": "Public domain",
+  "Artist": "Government of Canada"
  }
 }
