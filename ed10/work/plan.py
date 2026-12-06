@@ -82,7 +82,7 @@ seg2_src = ST_LEN_END - (END - back_at)
 DUCK, QUIET = -21.0, -24.0
 env = [(0, -60), (c1 - 0.05, -60), (c1, 0), (c1 + COMBO1 - 1.0, 0), (c1 + COMBO1 + 0.6, DUCK),
        (out_at - 2.5, DUCK), (out_at + 0.3, -60), (back_at, -60), (back_at + 2.5, QUIET), (end_vo - 0.5, QUIET),
-       (end_vo + 2.5, 0), (end_vo + 10.0, 0), (END - 0.2, -60), (TOTAL, -60)]
+       (end_vo + 2.5, 0), (TOTAL, 0)]   # client (Ed10): the theme plays loud to its own natural ending, no fade-out
 
 # ---- Ed10 score (work/scripts/make_score10.py, media/music): beds low under the voice, swells in the breaks ----
 M = []
@@ -117,7 +117,7 @@ import os
 
 
 plan = {"total": TOTAL, "parts": parts, "music": M, "soundtrack": {
-    "segments": [{"T0": c1, "src_in": 0, "src_out": out_at - c1 + 0.5}, {"T0": back_at, "src_in": round(seg2_src, 3), "src_out": ST_LEN_END}],
+    "segments": [{"T0": c1, "src_in": 0, "src_out": out_at - c1 + 0.5}, {"T0": back_at, "src_in": round(seg2_src, 3), "src_out": ST_LEN_END + 0.6}],   # last note rings out by itself (track at -38 dB and falling)
     "envelope_db": [(round(a, 3), b) for a, b in env]}}
 json.dump(plan, open(f"{W}/timeline.json", "w"), indent=1)
 for p in parts:
