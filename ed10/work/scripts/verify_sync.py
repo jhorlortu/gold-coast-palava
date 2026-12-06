@@ -7,7 +7,7 @@ import json, re, subprocess, sys, numpy as np
 W = '/home/user/gcp/ed10/work'; FINAL = sys.argv[1]; SR = 16000
 plan = json.load(open(f'{W}/timeline.json')); TOTAL = plan['total']
 dec = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32)
-vo = dec('/home/user/gcp/ed10/src/vo_final.wav'); track = np.zeros(int(TOTAL * SR) + SR, np.float32)
+vo = dec('/home/user/gcp/ed10/src/vo_final_pad.wav'); track = np.zeros(int(TOTAL * SR) + SR, np.float32)
 for p in plan['parts']:
     if p['kind'] != 'vo': continue
     a, b = int(p['vo_in'] * SR), int(p['vo_out'] * SR); t = int(round(p['T0'] * SR)); seg = vo[a:b]; track[t:t + len(seg)] += seg

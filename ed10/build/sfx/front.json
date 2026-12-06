@@ -1,0 +1,177 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 87.3,
+  "db": -24
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 88.36,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 88.53,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 87.55,
+  "db": -12
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 87.52,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 90.76,
+  "db": -24
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 95.21,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
+  "T": 91.15,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 91.4,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 91.38,
+  "db": -20,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
+  "T": 91.35,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/stamp-1.mp3",
+  "T": 92.27,
+  "db": -9
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 100.35,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
+  "T": 98.04,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 98.29,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 98.27,
+  "db": -20,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
+  "T": 98.24,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 108.29,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
+  "T": 103.52,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 103.77,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 103.75,
+  "db": -20,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
+  "T": 103.72,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 116.93,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
+  "T": 111.85,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 112.1,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 112.08,
+  "db": -20,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
+  "T": 112.05,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 120.23,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/pencil.wav",
+  "T": 124.77,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/page-turn-3.mp3",
+  "T": 119.28,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/thump.wav",
+  "T": 119.53,
+  "db": -16
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 119.51,
+  "db": -20,
+  "len": 0.4
+ },
+ {
+  "file": "/home/user/gcp/ed6/media/sfx/gsting.wav",
+  "T": 119.48,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 90.58,
+  "db": -18
+ }
+]

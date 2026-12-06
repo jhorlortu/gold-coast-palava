@@ -1,0 +1,152 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 722.548,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 722.718,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 718.438,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 718.408,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 721.078,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 725.728,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed10/media/sfx/alarm-bell.wav",
+  "T": 718.258,
+  "db": -24,
+  "len": 4
+ },
+ {
+  "file": "/home/user/gcp/ed10/media/sfx/alarm-bell.wav",
+  "T": 722.208,
+  "db": -26,
+  "len": 4.85
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 727.008,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 727.178,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 727.138,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 727.108,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 726.828,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed10/media/sfx/alarm-bell.wav",
+  "T": 726.908,
+  "db": -22,
+  "len": 1.8999999999999992
+ },
+ {
+  "file": "/home/user/gcp/ed10/media/sfx/alarm-far.wav",
+  "T": 728.708,
+  "db": -20,
+  "len": 3.1000000000000014
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 731.408,
+  "db": -15
+ },
+ {
+  "file": "/home/user/gcp/ed5/media/sfx/shutter.wav",
+  "T": 731.308,
+  "db": -17
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 731.308,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 731.478,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 731.438,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 731.408,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 731.128,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/ed10/media/sfx/alarm-far.wav",
+  "T": 731.208,
+  "db": -30,
+  "len": 2.499999999999999
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 733.508,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 733.678,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-thud.wav",
+  "T": 733.638,
+  "db": -20
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/paper-slap.wav",
+  "T": 733.608,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 733.328,
+  "db": -18
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/whoosh-2.mp3",
+  "T": 736.488,
+  "db": -18
+ }
+]
