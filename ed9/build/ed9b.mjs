@@ -94,7 +94,8 @@ export function lead() {
   p.scene(k5, s.dur, `${card(p, H(p, 'The bench *kept changing*', k5 + 0.1, 52), k5, { x: 90, y: 84, w: 700 })}
     ${face(p, 'otto-addo', oa - 0.05, { x: 90, y: 200, w: fw, h: 360, name: 'Otto Addo', role: '2022', flag: 'ghana', rot: -2 })}
     ${face(p, 'hughton', ch - 0.05, { x: 460, y: 220, w: fw, h: 360, name: 'Chris Hughton', role: '2023 – 24', rot: 2 })}
-    ${p.chip('Otto Addo, again', oa2 + 0.1, { kind: 'chip gold', x: 120, y: 720 })}
+    ${face(p, 'otto-addo-coach', oa2 - 0.05, { x: 160, y: 300, w: 290, h: 330, name: 'Otto Addo', role: 'AGAIN · 2024', flag: 'ghana', rot: 3.5, pos: '50% 15%' })}
+    ${p.chip('Otto Addo, again', oa2 + 0.1, { kind: 'chip gold', x: 120, y: 860 })}
     ${face(p, 'queiroz-26', cq - 0.05, { x: 830, y: 200, w: fw, h: 360, name: 'Carlos Queiroz', role: '2026 · WORLD CUP', rot: -1.5 })}
     ${p.chip('left · came back in September', b('left came back'), { kind: 'chip light', x: 800, y: 720 })}
     ${p.stamp('LEFT · 1 OCTOBER', b('and left again'), { x: 820, y: 820, rot: -6, size: 46 })}
