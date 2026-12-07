@@ -7,18 +7,120 @@
  "tail": 0.0,
  "cut": "silence",
  "items": [
-  {"id": "hook", "vo": ["how did the gold", "in its rivers?"], "near": 70, "gap": 0.45},
-  {"beat": "brand", "id": "brand", "dur": 4.6},
-  {"id": "glass", "vo": ["The other is", "enough to drink."], "near": 16},
-  {"id": "galamsey", "vo": ["Instead, over the", "now knows, galamsey."], "near": 204, "gap": 0.5},
-  {"id": "sixty", "vo": ["And yet in", "a major cause."], "near": 231, "gap": 0.5},
-  {"id": "thennow", "vo": ["Then, the gold", "rivers run brown."], "near": 460, "gap": 0.5},
-  {"id": "california", "vo": ["On Monday the", "effectively finished."], "near": 524},
-  {"id": "worth", "vo": ["The gold did", "worth more."], "near": 543, "gap": 0.6},
-  {"id": "season", "vo": ["The season began", "glass of water."], "near": 582, "gap": 0.6},
-  {"id": "alarm", "vo": ["I once installed", "who gets up."], "near": 650, "gap": 0.6},
-  {"id": "question", "vo": ["Britain demanded fifty", "over the gold?"], "near": 670},
-  {"id": "comments", "vo": ["Tell us in", "best answer."], "near": 689, "gap": 0.3},
-  {"beat": "endcard", "id": "endcard", "dur": 4.6}
+  {
+   "id": "hook",
+   "vo": [
+    "how did the gold",
+    "in its rivers?"
+   ],
+   "near": 70,
+   "gap": 0.45
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "glass",
+   "vo": [
+    "One is clear,",
+    "enough to drink."
+   ],
+   "near": 13
+  },
+  {
+   "id": "law89",
+   "vo": [
+    "In 1989 the",
+    "with a licence,"
+   ],
+   "near": 180,
+   "gap": 0.4
+  },
+  {
+   "id": "idea",
+   "vo": [
+    "The idea was",
+    "into the light."
+   ],
+   "near": 201,
+   "gap": 0.4
+  },
+  {
+   "id": "galamsey",
+   "vo": [
+    "Instead, over the",
+    "now knows, galamsey."
+   ],
+   "near": 204,
+   "gap": 0.5
+  },
+  {
+   "id": "sixty",
+   "vo": [
+    "And yet in",
+    "a major cause."
+   ],
+   "near": 231,
+   "gap": 0.5
+  },
+  {
+   "id": "precedent",
+   "vo": [
+    "Look to California",
+    "for a precedent."
+   ],
+   "near": 507,
+   "gap": 0.4
+  },
+  {
+   "id": "california",
+   "vo": [
+    "On Monday the",
+    "effectively finished."
+   ],
+   "near": 524
+  },
+  {
+   "id": "worth",
+   "vo": [
+    "The gold did",
+    "worth more."
+   ],
+   "near": 543,
+   "gap": 0.6
+  },
+  {
+   "id": "alarm",
+   "vo": [
+    "I once installed",
+    "who gets up."
+   ],
+   "near": 650,
+   "gap": 0.6
+  },
+  {
+   "id": "question",
+   "vo": [
+    "Britain demanded fifty",
+    "over the gold?"
+   ],
+   "near": 670
+  },
+  {
+   "id": "comments",
+   "vo": [
+    "Tell us in",
+    "best answer."
+   ],
+   "near": 689,
+   "gap": 0.3
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 4.6
+  }
  ]
 }

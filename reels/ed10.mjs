@@ -1,8 +1,9 @@
 // Social reel (9:16) — Edition 10, "The Gold in the River" (Season One finale): voice + SFX only (no music, client rule).
-// Hook (how did the gold that named this country become the poison in its rivers?) → montage → the brown glass →
-// the shovel became the excavator: galamsey → ~60% of water bodies polluted → then v now → California, 1884 → the
-// rivers were worth more → fifty thousand ounces / a glass of water → the alarm nobody answers → the last question
-// → tell us in the comments → end card. Real photos (Commons, credited in the edition's description) and the Ed10 kit.
+// Hook (how did the gold that named this country become the poison in its rivers?) → montage → the two glasses (one
+// clear, one the colour of strong cocoa) → 1989: small-scale mining made legal with a licence; the idea → instead, the
+// trade outran the licences: galamsey → ~60% of water bodies polluted → look to California: 1884 → the rivers were worth
+// more → the alarm nobody answers → the last question → tell us in the comments → end card. Real photos (Commons,
+// credited in the edition's description) and the Ed10 kit.
 import { loadReel, captions, endCard, bannerP, enrichSfx, X0 } from './rlib.mjs';
 import { card, mono, H, fx, r3 } from '/home/user/gcp/ed5/build/ed5.mjs';
 import { face, place } from '/home/user/gcp/ed10/build/real10.mjs';
@@ -30,18 +31,28 @@ export function build() {
   [a, b] = win('brand');
   p.scene(a, b, bannerP(p, 'bnr', { t0: a + 0.1, until: b + 0.4, lockY: 800 }).html, { enter: 'iris', bg: 'paper' });
 
-  // THE BROWN GLASS — the colour of strong cocoa, from a river in the Eastern Region
+  // THE TWO GLASSES — one clear from the tap; one the colour of strong cocoa, from a river in the Eastern Region
   [a, b] = win('glass');
-  p.scene(a, b, `${head('THE NEST · ON THE TABLE TONIGHT', 'Two glasses. *One is the colour of strong cocoa.*', a + 0.05, { size: 60 })}
+  p.scene(a, b, `${head('THE NEST · ON THE TABLE TONIGHT', 'Two glasses of water. *One clear, one brown.*', a + 0.05, { size: 60 })}
     ${pop(p, K.glass(180), a + 0.25, { x: 250, y: 540, rot: -2, snd: `${K.SFX10}/glass-down.wav`, db: -14 })}
-    ${pop(p, K.glass(180, { brown: true }), c('the colour of', 'colour of strong'), { x: 610, y: 540, rot: 2, snd: `${K.SFX10}/glass-down.wav`, db: -12 })}
+    ${pop(p, K.glass(180, { brown: true }), c('the other is', 'the colour of'), { x: 610, y: 540, rot: 2, snd: `${K.SFX10}/glass-down.wav`, db: -12 })}
     ${place(p, 'pra', c('from a river', 'a river in') - 0.1, b + 0.4, { x: 90, y: 990, w: 900, h: 360, rot: 1.5, caption: 'A RIVER IN THE EASTERN REGION' })}`, { enter: 'wipeU' });
   fx10(p, 'pour.wav', c('the colour of', 'colour of strong') - 0.4, -18);
+
+  // 1989 — the PNDC's three laws; small-scale mining legal with a licence; the idea: bring a hidden trade into the light
+  { const a1 = win('law89')[0], b1 = win('idea')[1];
+  p.scene(a1, b1, `${head('LEAD STORY · 1989', 'Small-scale gold mining *made legal.*', a1 + 0.05, { size: 66 })}
+    ${flg('ghana', c('the pndc government', 'pndc') - 0.05, 800, 460, 110, 6)}
+    ${pop(p, tag('PNDC · THREE LAWS · 1989', { bg: INK, col: CREAM, size: 30 }), c('passed three laws', 'three laws') - 0.1, { x: X0, y: 470, rot: -1.5, snd: S5('hit.wav'), db: -14 })}
+    ${pop(p, K.lawDoc(600, 'PNDC Law 218', 'Small-scale gold mining legal for Ghanaians with a licence'), c('one made smallscale', 'one made') - 0.1, { x: 240, y: 580, rot: -2, snd: S5('crinkle.wav'), db: -14 })}
+    ${p.chip('legal, with a licence', c('with a licence', 'a licence') - 0.1, { kind: 'chip gold', x: X0, y: 960 })}
+    ${card(p, `${mono('THE IDEA')}${H(p, 'Bring a hidden trade *into the light.*', c('the idea was') + 0.05, 62)}`, c('the idea was') - 0.05, { x: X0, y: 1090, w: 940 })}`, { enter: 'push' }); }
+  fx10(p, 'ledger.wav', c('passed three laws', 'three laws'), -18);
 
   // GALAMSEY — the shovel became the excavator, the pan became the floating dredge
   [a, b] = win('galamsey');
   const sv = c('the shovel became', 'the shovel'), pn = c('the pan became', 'the pan');
-  p.scene(a, b, `${head('LEAD STORY · 1989 TO NOW', 'The trade *outran the licences.*', a + 0.05, { size: 66 })}
+  p.scene(a, b, `${head('INSTEAD · THE NEXT THIRTY YEARS', 'The trade *outran the licences.*', a + 0.05, { size: 66 })}
     ${pop(p, K.shovel(110), sv - 0.1, { x: 110, y: 520, rot: -8, snd: `${K.SFX10}/shovel.wav`, db: -14 })}
     ${pop(p, K.excavator(560), c('became the excavator', 'the excavator'), { x: 400, y: 500, rot: 0, snd: S5('thump.wav'), db: -10, preset: 'heavy' })}
     ${pop(p, K.pan(220), pn - 0.1, { x: 90, y: 1000, rot: 3, snd: `${K.SFX10}/grit.wav`, db: -14 })}
@@ -61,24 +72,14 @@ export function build() {
     ${pop(p, tag('ILLEGAL MINING', { bg: INK, col: CREAM, size: 30 }), c('a major cause', 'major cause') - 0.1, { x: 650, y: 1310, rot: 1.5, snd: S5('snip.wav'), db: -14 })}`, { enter: 'wipeL' });
   fx10(p, 'stream.wav', a + 0.3, -26, 4);
 
-  // THEN v NOW — the gold left in ships and the rivers ran clear; now in pockets, and the rivers run brown
-  [a, b] = win('thennow');
-  const nw = c('now the gold', 'now');
-  p.scene(a, b, `${head('THEN v NOW', 'The gold left. *The rivers paid.*', a + 0.05, { size: 66 })}
-    ${pop(p, K.glass(170), a + 0.3, { x: 190, y: 500, rot: -2, snd: `${K.SFX10}/glass-down.wav`, db: -14 })}
-    ${pop(p, tag('THEN · RAN CLEAR', { size: 28 }), c('ran clear') , { x: 90, y: 890, rot: -2, snd: S5('snip.wav'), db: -14 })}
-    ${pop(p, K.glass(170, { brown: true }), nw, { x: 690, y: 500, rot: 2, snd: `${K.SFX10}/glass-down.wav`, db: -12 })}
-    ${pop(p, tag('NOW · RUN BROWN', { bg: RED, col: CREAM, size: 28 }), c('run brown'), { x: 590, y: 890, rot: 2, snd: S5('snip.wav'), db: -14 })}
-    ${place(p, 'galamsey-getto', c('in pockets', 'leaves in pockets') - 0.1, b + 0.4, { x: 90, y: 1010, w: 900, h: 360, rot: 1.2, caption: 'A SMALL-SCALE MINING SITE · GHANA' })}`, { enter: 'push' });
-  fx10(p, 'steamer.wav', a + 0.2, -24, 3);
-
-  // CALIFORNIA, 1884 — Judge Lorenzo Sawyer; no more debris in the rivers; hydraulic mining finished
-  [a, b] = win('california');
-  p.scene(a, b, `${card(p, `${mono('THE WORLD · A PRECEDENT')}<div class="elite" style="font-size:54px;line-height:1.2">${p.typed('Monday, 7 January 1884', a + 0.2, { cps: 22, cls: 'elite' })}</div><div class="elite" style="font-size:54px;line-height:1.2">${p.typed('San Francisco', a + 1.4, { cps: 22, cls: 'elite' })}</div>`, a + 0.05, { x: X0, y: 200, w: 940 })}
+  // LOOK TO CALIFORNIA FOR A PRECEDENT — 1884: Judge Lorenzo Sawyer; no more debris in the rivers; hydraulic mining finished
+  [a, b] = [win('precedent')[0], win('california')[1]]; const mon = c('on monday the', 'on monday');
+  p.scene(a, b, `${card(p, `${mono('LOOK TO CALIFORNIA · A PRECEDENT')}<div class="elite" style="font-size:54px;line-height:1.2">${p.typed('Monday, 7 January 1884', mon + 0.1, { cps: 22, cls: 'elite' })}</div><div class="elite" style="font-size:54px;line-height:1.2">${p.typed('San Francisco', mon + 1.3, { cps: 22, cls: 'elite' })}</div>`, a + 0.05, { x: X0, y: 200, w: 940 })}
     ${face(p, 'sawyer', c('lorenzo sawyer') - 0.2, { x: 90, y: 560, w: 380, h: 440, name: 'Lorenzo Sawyer', role: 'FEDERAL JUDGE', flag: 'usa', rot: -2, pos: '50% 20%' })}
-    ${place(p, 'hydraulic-nara', c('one of the biggest', 'biggest mining') - 0.1, b + 0.4, { x: 530, y: 600, w: 460, h: 420, rot: 2, bw: true, caption: 'HYDRAULIC MINING · CALIFORNIA' })}
-    ${p.chip('no more debris in the rivers', c('dump its debris', 'its debris'), { kind: 'chip red', x: X0, y: 1170 })}
-    ${p.chip('hydraulic mining: effectively finished', c('hydraulic mining in', 'and hydraulic mining'), { kind: 'chip gold', x: X0, y: 1280 })}`, { enter: 'wipeU' });
+    ${place(p, 'hydraulic-nara', a + 0.4, b + 0.4, { x: 530, y: 600, w: 460, h: 420, rot: 2, bw: true, caption: 'HYDRAULIC MINING · CALIFORNIA' })}
+    ${p.chip('a farmer’s case v. a mining company', c('in a farmers case', 'farmers case') - 0.05, { kind: 'chip light', x: X0, y: 1120 })}
+    ${p.chip('no more debris in the rivers', c('dump its debris', 'its debris'), { kind: 'chip red', x: X0, y: 1220 })}
+    ${p.chip('hydraulic mining: effectively finished', c('hydraulic mining in', 'and hydraulic mining'), { kind: 'chip gold', x: X0, y: 1320 })}`, { enter: 'wipeU' });
   fx10(p, 'gavel.wav', c('ruled in a', 'ruled') + 0.1, -10);
 
   // THE RIVERS WERE WORTH MORE — the balance tips
@@ -88,13 +89,6 @@ export function build() {
   p.scene(a, b, `${head('A COURT CHOSE THE RIVER OVER THE GOLD', 'The gold *did not run out.*', a + 0.05, { size: 70 })}
     ${pop(p, K.balance(640, { id: bal, left: K.dust(120), right: K.glass(90) }), a + 0.3, { x: 220, y: 560, snd: `${K.SFX10}/scale.wav`, db: -14 })}
     ${p.chip('the rivers were worth more', c('the rivers were', 'rivers were'), { kind: 'chip red', x: X0, y: 1260 })}`, { enter: 'wipeL' });
-
-  // THE SEASON — began with fifty thousand ounces, ends with a glass of water
-  [a, b] = win('season');
-  p.scene(a, b, `${head('THE CORNER OF PAGE ONE', 'Fifty thousand ounces. *A glass of water.*', a + 0.05, { size: 64 })}
-    ${place(p, 'goldweight-121', a + 0.2, b + 0.4, { x: 90, y: 500, w: 900, h: 420, rot: -1.5, caption: 'AN AKAN GOLDWEIGHT' })}
-    ${pop(p, K.fomena(480), c('fifty thousand ounces', 'fifty thousand') - 0.1, { x: 90, y: 1010, rot: -2, snd: S5('crinkle.wav'), db: -14 })}
-    ${pop(p, K.glass(150, { brown: true }), c('glass of water', 'a glass') - 0.1, { x: 720, y: 1020, rot: 2, snd: `${K.SFX10}/glass-down.wav`, db: -12 })}`, { enter: 'push' });
 
   // THE ALARM NOBODY ANSWERS
   [a, b] = win('alarm');
