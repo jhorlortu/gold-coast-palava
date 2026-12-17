@@ -1,0 +1,109 @@
+{
+ "transcript": "/home/user/gcp/sp5/work/transcript_aligned.json",
+ "vo": "/home/user/gcp/sp5/src/vo_final.wav",
+ "subs": "/home/user/gcp/sp5/work/subs.py",
+ "cut": "silence",
+ "gap": 0.35,
+ "lead_in": 0.15,
+ "tail": 0.0,
+ "cap_lead": 0.0,
+ "items": [
+  {
+   "id": "hook",
+   "vo": [
+    "It was not a filter.",
+    "constitution itself."
+   ],
+   "gap": 0.45
+  },
+  {
+   "beat": "brand",
+   "id": "brand",
+   "dur": 4.6
+  },
+  {
+   "id": "look",
+   "vo": [
+    "Ghana, which saw five",
+    "How did we get here?"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "paper",
+   "vo": [
+    "writes a man's name",
+    "appointed first President."
+   ]
+  },
+  {
+   "id": "kul",
+   "vo": [
+    "On the first of August 1962,",
+    "people around him did not."
+   ]
+  },
+  {
+   "id": "refer",
+   "vo": [
+    "The amendment it produced,",
+    "middle stripe to white."
+   ]
+  },
+  {
+   "id": "coup",
+   "vo": [
+    "Before dawn on Thursday",
+    "Operation Cold Chop."
+   ]
+  },
+  {
+   "id": "onepc",
+   "vo": [
+    "Here is the one per cent:",
+    "the very next morning."
+   ]
+  },
+  {
+   "id": "wall",
+   "vo": [
+    "the Electoral Commissioner,",
+    "to do it."
+   ]
+  },
+  {
+   "id": "twist",
+   "vo": [
+    "It lasted twenty seven months.",
+    "Rawlings came back."
+   ]
+  },
+  {
+   "id": "danger",
+   "vo": [
+    "Across the record,",
+    "not a prophecy."
+   ]
+  },
+  {
+   "id": "fell",
+   "vo": [
+    "The paper that put one man above it fell,",
+    "the soldiers sat on."
+   ]
+  },
+  {
+   "id": "keep",
+   "vo": [
+    "Whether it is good enough",
+    "Keep it in the open."
+   ],
+   "gap": 0.5
+  },
+  {
+   "beat": "endcard",
+   "id": "endcard",
+   "dur": 5.5
+  }
+ ]
+}
