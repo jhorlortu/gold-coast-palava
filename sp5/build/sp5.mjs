@@ -150,7 +150,7 @@ const time = (p, text, at = 0.3) => at_(LX, 150, tw(p, text, at, 84, 'var(--red)
 // ---------------------------------------------------------------------------
 // Special No. 3 kit: the manila file, the stamps, the redacted list, the plane, the people grid, maps, documents.
 /** small flags, drawn */
-const ghanaFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)"><rect width="300" height="67" fill="#CE1126"/><rect y="67" width="300" height="66" fill="#FCD116"/><rect y="133" width="300" height="67" fill="#006B3F"/><path d="M150 72l9.4 29h30.5l-24.7 18 9.4 29L150 130l-24.6 18 9.4-29-24.7-18h30.5z" fill="#000"/></svg>`;
+const ghanaFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)"><rect width="300" height="67" fill="#CE1126"/><rect y="67" width="300" height="66" fill="#FCD116"/><rect y="133" width="300" height="67" fill="#006B3F"/><path d="M150.0,71.0 L156.5,91.0 L177.6,91.0 L160.5,103.4 L167.0,123.5 L150.0,111.1 L133.0,123.5 L139.5,103.4 L122.4,91.0 L143.5,91.0z" fill="#000"/></svg>`;
 const usFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)">${Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 200 / 13).toFixed(2)}" width="300" height="${(200 / 13).toFixed(2)}" fill="${i % 2 ? '#FFFFFF' : '#B22234'}"/>`).join('')}<rect width="130" height="${(7 * 200 / 13).toFixed(2)}" fill="#3C3B6E"/>${Array.from({ length: 30 }, (_, i) => `<circle cx="${12 + (i % 6) * 21 + (Math.floor(i / 6) % 2) * 10}" cy="${12 + Math.floor(i / 6) * 19}" r="3.2" fill="#fff"/>`).join('')}</svg>`;
 const HEART = (w = 120, col = '#A4241B') => `<svg width="${w}" height="${w}" viewBox="0 0 100 100"><path d="M50 88C18 64 6 46 10 30c4-16 26-22 40-4 14-18 36-12 40 4 4 16-8 34-40 58z" fill="${col}" stroke="#1A1612" stroke-width="5" stroke-linejoin="round"/></svg>`;
 /** the manila file: back, tab, front cover with a label and the red CONFIDENTIAL stamp; it can open (front tilts down) */
@@ -286,11 +286,11 @@ const img = (key) => { const f = [path.join(REALD, key + '.jpg'), path.join(ART,
 /** a photograph as a print with a name line under it */
 const face = (p, key, at, { x = LX, y = 160, w = 380, rot = -2, cap = '' } = {}) => p.print(img(key), at, { x, y, w, rot, caption: cap });
 /** a photo card: portrait + typed name + a line (for the dead, the detained, the named) */
-const pcard = (p, at, { x, y, w = 640, rot = 0, key, name, meta = '', line = '', red = false, pw = 0.36 } = {}) => {
+const pcard = (p, at, { x, y, w = 640, rot = 0, key, name, meta = '', line = '', red = false, pw = 0.36, vert = false } = {}) => {
   const id = p.id_('pc');
   if (at != null) { p.grow(id, at, { rot, from: 0.85, preset: 'default', dy: 50 }); e5(p, 'thump.wav', at + 0.2, -16); e5(p, 'shutter.wav', at + 0.05, -18); }
-  const ph = key ? `<div style="flex:none;width:${Math.round(w * pw)}px;background:#FCF5E8;padding:8px;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);transform:rotate(-2deg);align-self:flex-start"><img src="${p.asset(img(key))}" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;display:block"></div>` : '';
-  return `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;background:#F4EEDF;border-top:14px solid ${red ? 'var(--red)' : '#C9A361'};box-shadow:0 22px 34px -14px rgba(0,0,0,.6);padding:18px 22px;display:flex;gap:20px">
+  const ph = key ? `<div style="flex:none;width:${vert ? w - 60 : Math.round(w * pw)}px;background:#FCF5E8;padding:8px;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);transform:rotate(-2deg);align-self:flex-start"><img src="${p.asset(img(key))}" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;display:block"></div>` : '';
+  return `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;background:#F4EEDF;border-top:14px solid ${red ? 'var(--red)' : '#C9A361'};box-shadow:0 22px 34px -14px rgba(0,0,0,.6);padding:18px 22px;display:flex;${vert ? 'flex-direction:column;align-items:center;text-align:center;' : ''}gap:20px">
     ${ph}<div style="flex:1;min-width:0"><div class="tw" style="font-size:${key ? 36 : 44}px;line-height:1.1">${name}</div>${meta ? `<div class="tw" style="font-size:22px;color:#5A4A30;margin-top:6px">${meta}</div>` : ''}${line ? `<div style="font-family:'Playfair Display',serif;font-size:25px;line-height:1.25;margin-top:10px">${line}</div>` : ''}</div></div>`;
 };
 /** a roadside place-name post (green board) with a pulsing location pin above it */
@@ -602,7 +602,7 @@ export function cold() {
     <div style="position:absolute;left:${LX + 40}px;top:300px">${flagSvg(480, { mid: 'white', id: 'band66' })}</div>
     ${(() => { p.tl.push(`tl.to(".band66", {fill:"${FLAGC.gold}", duration:0.4, ease:"none", immediateRender:false}, ${n3(four + 1.0)});`); p.ev(four + 1.0); return ''; })()}
     ${chip(p, 'four days after soldiers took the country', four, LX + 40, 700, 'chip red')}
-    ${p.stamp('GOLD BACK', four + 1.1, { x: LX + 560, y: 420, rot: -8, size: 80 })}`, { bg: 'paper', enter: 'wipeL', drift: 0.02 });
+    ${p.stamp('GOLD BACK', four + 1.1, { x: LX + 560, y: 420, rot: -8, size: 64 })}`, { bg: 'paper', enter: 'wipeL', drift: 0.02 });
   // 5 — look around us tonight: the coup map
   p.scene(look - 0.3, five - 0.3, `<div class="tw" style="position:absolute;left:${LX}px;top:60px;font-size:48px;color:var(--ink)">${p.typed('WEST AFRICA · TONIGHT', look, { cps: 22, cls: 'tw' })}</div>
     ${coupMap(p, look - 0.1, { y: 130, w: 1060, h: 780, marks: [['Mali', mali, 'MALI', '#E2A5A0'], ['Burkina Faso', burkina, 'BURKINA', '#E2A5A0'], ['Niger', niger, 'NIGER', '#E2A5A0'], ['Guinea', guinea, 'GUINEA', '#E2A5A0'], ['Guinea-Bissau', bissau, 'G-BISSAU<br>NOV 2025', '#E2A5A0'], ['Benin', failed, 'FAILED<br>DEC 2025', '#CFE0E3', true]], tag: ['1993 →', ghana + 0.4] })}`, { bg: 'paper', enter: 'wipeU', drift: 0.02 });

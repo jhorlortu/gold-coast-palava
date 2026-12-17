@@ -19,7 +19,7 @@ const C6 = [M('Kwame', 'be honest. if Nkrumah stayed for life, maybe NO coups at
 const C7 = [M('Aba', 'last one. is democracy even the answer for us, or just the answer the donors liked?', '12:51 am')];
 const zoomTo = (ph, ...a) => ph;
 
-const person = (p, at, { x, y, w = 600, rot = 0, name, meta = '', line = '', key = null, red = false }) => pcard(p, at, { x, y, w, rot, key, name, meta, line, red });
+const person = (p, at, { x, y, w = 600, rot = 0, name, meta = '', line = '', key = null, red = false, vert = false }) => pcard(p, at, { x, y, w, rot, key, name, meta, line, red, vert });
 const sec = (p, c) => (...q) => cs(c, ...q);
 
 // ---------------------------------------------------------------------------
@@ -142,9 +142,9 @@ export function q2() {
     ${quote(p, 'ordered south “on manoeuvres”', manoeuvres - 0.3, { who: 'BY NKRUMAH’S OWN LATER ACCOUNT', x: 760, y: 650, w: 440, size: 40 })}`, { enter: 'wipeL' });
   dark(p, dawn - 0.25, flagstaff - 0.25, `${sky('#0B0A12', '#1A1424', '#3A2218')}${marchers(p, dawn - 0.2, flagstaff, { n: 9, y: 520, h: 420 })}
     ${dateline(p, 'ACCRA · THURSDAY, 24 FEBRUARY 1966 · BEFORE DAWN', dawn, { y: 90, size: 40 })}
-    ${person(p, kotoka - 0.2, { x: LX, y: 250, w: 520, name: 'Col. Emmanuel Kotoka', meta: 'THE KUMASI-BASED COLONEL' })}
-    ${person(p, afrifa - 0.2, { x: LX + 540, y: 250, w: 520, name: 'Maj. Akwasi Afrifa', meta: 'MAJOR' })}
-    ${person(p, harlley - 0.4, { x: LX + 270, y: 420, w: 520, name: 'John Harlley', meta: 'THE POLICE CHIEF' })}
+    ${person(p, kotoka - 0.2, { x: LX, y: 190, w: 340, vert: true, key: 'kotoka', name: 'Col. Emmanuel Kotoka', meta: 'THE KUMASI-BASED COLONEL' })}
+    ${person(p, afrifa - 0.2, { x: LX + 360, y: 190, w: 340, vert: true, key: 'afrifa', name: 'Maj. Akwasi Afrifa', meta: 'MAJOR' })}
+    ${person(p, harlley - 0.4, { x: LX + 720, y: 190, w: 340, vert: true, key: 'harlley', name: 'John Harlley', meta: 'THE POLICE CHIEF' })}
     ${p.stamp('OPERATION COLD CHOP', chop + 0.1, { x: LX + 100, y: 780, rot: -4, size: 62 })}`, { enter: 'wipeU' });
   sceneP(p, flagstaff - 0.25, afternoon - 0.25, `${H(p, 'Flagstaff House *held out* for hours.', flagstaff, { size: 76, y: 130, w: 1000 })}
     ${stk(p, 'broadcast-mic', radio - 0.2, { x: 140, y: 460, w: 300, rot: -4, life: 'pulse', until: afternoon })}
@@ -156,12 +156,12 @@ export function q2() {
   sceneP(p, onepc - 0.25, feb28 - 0.25, `${at_(LX, 62, kick(p, 'THE 1% — A DETAIL FEW KNOW', onepc - 0.1))}
     ${H(p, 'Afrifa was due *in court* the next morning.', onepc + 0.2, { size: 76, y: 130, w: 1050 })}
     ${cal(p, court - 0.2, { x: LX, y: 440, month: 'FEBRUARY', day: '25', note: 'court-martial', rot: -3, w: 300 })}
-    ${person(p, court + 0.2, { x: 520, y: 470, w: 640, name: 'Maj. Akwasi Afrifa', meta: 'DUE · COURT-MARTIAL · INSUBORDINATION', red: true })}
+    ${person(p, court + 0.2, { x: 520, y: 470, w: 640, key: 'afrifa', name: 'Maj. Akwasi Afrifa', meta: 'DUE · COURT-MARTIAL · INSUBORDINATION', red: true })}
     ${p.stamp('THE VERY NEXT MORNING', morning + 0.1, { x: 520, y: 740, rot: -4, size: 46 })}`, { enter: 'wipeL' });
   sceneP(p, feb28 - 0.25, meanwhile - 0.25, `${dateline(p, 'ACCRA · 28 FEBRUARY 1966', feb28, { y: 130, size: 52 })}
     <div style="position:absolute;left:${LX + 60}px;top:300px">${flagSvg(480, { mid: 'white', id: 'band28' })}</div>
     ${(() => { p.tl.push(`tl.to(".band28", {fill:"${FLAGC.gold}", duration:0.4, ease:"none", immediateRender:false}, ${n3(stripe)});`); p.ev(stripe); return ''; })()}
-    ${p.stamp('GOLD BACK', stripe + 0.5, { x: LX + 600, y: 420, rot: -8, size: 80 })}`, { enter: 'wipeU' });
+    ${p.stamp('GOLD BACK', stripe + 0.5, { x: LX + 560, y: 420, rot: -8, size: 64 })}`, { enter: 'wipeU' });
   sceneP(p, meanwhile - 0.25, s.dur, `${at_(LX, 62, kick(p, 'MEANWHILE · 1966', meanwhile))}
     ${face(p, 'mao', mao - 0.3, { x: LX, y: 200, w: 340, rot: -3, cap: 'Mao Zedong · the Cultural Revolution loomed' })}
     ${face(p, 'sukarno', suk - 0.2, { x: LX + 520, y: 260, w: 340, rot: 3, cap: 'Sukarno · Indonesia' })}
@@ -218,17 +218,18 @@ export function q3() {
     ${person(p, sallah - 0.2, { x: 560, y: 700, w: 620, name: 'E. K. Sallah', meta: 'MANAGER · STATE TRADING CORPORATION', line: 'went to court — and won' })}`, { enter: 'wipeU' });
   sceneP(p, jan72 - 0.25, next_ - 0.25, `${quote(p, 'no court could force a government to employ anybody', nocourt - 3.2, { who: 'THE PRIME MINISTER’S ANSWER · AS REPORTED', x: LX, y: 130, w: 1040, size: 50 })}
     ${dateline(p, 'LONDON · THURSDAY, 13 JANUARY 1972', jan72, { y: 440, size: 42 })}
-    ${face(p, 'busia', london - 0.3, { x: LX, y: 560, w: 220, rot: -3, cap: 'Busia, in London for medical treatment' })}
-    ${person(p, acheampong - 0.2, { x: 560, y: 570, w: 640, name: 'Col. Ignatius Kutu Acheampong', meta: 'TOOK OVER', line: 'Busia called it “an officers’ amenities coup”' })}
-    ${p.stamp('COUP', acheampong + 0.8, { x: 900, y: 450, rot: -10, size: 60 })}`, { enter: 'wipeL' });
-  sceneP(p, next_ - 0.25, s.dur, `${H(p, 'Skip the paper *altogether.*', next_, { size: 70, y: 110, w: 1050 })}
-    ${chip(p, 'Union Government · “Unigov”', unigov, LX, 270, 'chip gold')}${chip(p, 'a state with no parties at all', noparty, LX, 360, 'chip light')}
-    ${dateline(p, 'ACCRA · THURSDAY, 30 MARCH 1978', mar78, { y: 460, size: 40, sting: false })}
-    ${person(p, abban - 0.2, { x: LX, y: 560, w: 600, name: 'Justice Isaac Kobina Abban', meta: 'ELECTORAL COMMISSIONER', line: 'went into hiding rather than declare the figures' })}
-    ${p.stamp('INTO HIDING', hiding + 0.1, { x: 760, y: 590, rot: -6, size: 48 })}
-    ${chip(p, 'one account: over the commission’s wall', wall, 760, 700, 'chip red sub-sm')}
-    ${p.stamp('UNIGOV “WINS”', won2 + 0.1, { x: 760, y: 820, rot: 4, size: 46 })}
-    ${chip(p, 'removed by his own officers within four months', four, LX, 900, 'chip light sub-sm')}`, { enter: 'wipeU' });
+    ${face(p, 'busia', london - 0.3, { x: LX, y: 560, w: 220, rot: -3, cap: 'Busia · in London' })}
+    ${person(p, acheampong - 0.2, { x: 560, y: 570, w: 640, key: 'acheampong', name: 'Col. Ignatius Kutu Acheampong', meta: 'TOOK OVER', line: 'Busia called it “an officers’ amenities coup”' })}
+    ${p.stamp('COUP', acheampong + 0.8, { x: 1000, y: 820, rot: -10, size: 60 })}`, { enter: 'wipeL' });
+  sceneP(p, next_ - 0.25, mar78 - 0.3, `${H(p, 'Skip the paper *altogether.*', next_, { size: 70, y: 110, w: 1050 })}
+    ${chip(p, 'Union Government · “Unigov”', unigov, LX, 290, 'chip gold')}${chip(p, 'a state with no parties at all', noparty, LX, 400, 'chip light')}`, { enter: 'wipeU' });
+  sceneP(p, mar78 - 0.3, wall - 0.3, `${dateline(p, 'ACCRA · THURSDAY, 30 MARCH 1978', mar78, { y: 130, size: 46, sting: false })}
+    ${person(p, abban - 0.2, { x: LX, y: 290, w: 860, name: 'Justice Isaac Kobina Abban', meta: 'ELECTORAL COMMISSIONER', line: 'went into hiding rather than declare the figures' })}
+    ${p.stamp('INTO HIDING', hiding + 0.1, { x: LX + 40, y: 640, rot: -6, size: 72 })}`, { enter: 'wipeL' });
+  sceneP(p, wall - 0.3, won2 - 0.3, `${dateline(p, 'ACCRA · 30 MARCH 1978', wall - 0.1, { y: 130, size: 46, sting: false })}
+    ${chip(p, 'one account: over the commission’s wall', wall, LX, 420, 'chip red')}`, { enter: 'wipeU' });
+  sceneP(p, won2 - 0.3, s.dur, `${p.stamp('UNIGOV “WINS”', won2 + 0.1, { x: LX, y: 330, rot: 3, size: 86 })}
+    ${chip(p, 'removed by his own officers within four months', four, LX, 640, 'chip light')}`, { enter: 'wipeU' });
   bed(p, 'march', 1, s.dur + 0.3, -26, { fadein: 3, fade: 2.5 });
   fx(p, path.join(PSFX, 'syn-suspense.wav'), lasted - 0.2, -16);
   return p;
@@ -267,8 +268,9 @@ export function q4() {
     ${bigCount(p, lasted - 0.1, 27, { x: LX, y: 640, size: 170, color: '#E9C46A', dur: 0.9, fmt: false, suffix: ' months' })}`, { enter: 'wipeL' });
   sceneP(p, dec31 - 0.25, s.dur, `${dateline(p, '31 DECEMBER 1981', dec31, { y: 130, size: 56 })}
     ${face(p, 'rawlings98', back - 0.4, { x: LX, y: 280, w: 380, rot: -3, cap: 'Jerry John Rawlings' })}
-    ${p.stamp('RAWLINGS CAME BACK', back + 0.1, { x: 560, y: 420, rot: -6, size: 64 })}
-    ${chip(p, 'the right to resist — and the paper fell', back + 1.3, 560, 640, 'chip red sub-sm')}`, { enter: 'wipeU' });
+    ${p.stamp('RAWLINGS CAME BACK', back + 0.1, { x: 540, y: 400, rot: -5, size: 50 })}
+    ${chip(p, 'the right to resist', back + 1.3, 540, 560, 'chip red sub-sm')}
+    ${chip(p, 'and the paper fell', back + 2.0, 540, 650, 'chip red sub-sm')}`, { enter: 'wipeU' });
   bed(p, 'requiem', 1, s.dur + 0.3, -26, { fadein: 3, fade: 2.0 });
   scape(p, 'toll', lasted + 0.8, -18, 5);
   return p;
@@ -297,9 +299,9 @@ export function q5() {
   sceneP(p, both - 0.25, experts - 0.25, `${H(p, 'Pressure from *both sides.*', both, { size: 80, y: 110 })}
     <div class="mono" style="position:absolute;left:${LX}px;top:270px;font-size:24px;letter-spacing:.2em;color:var(--red);font-weight:700">AT HOME</div>
     ${stack(p, [['the Bar Association', bar, 'chip light'], ['the churches', churches, 'chip light'], ['the unions', unions, 'chip light'], ['the students', students, 'chip light']], { x: LX, y: 320, pitch: 96 })}
-    <div class="mono" style="position:absolute;left:700px;top:270px;font-size:24px;letter-spacing:.2em;color:var(--red);font-weight:700">FROM ABROAD</div>
-    ${chip(p, 'the donors', donors, 700, 320, 'chip gold')}${chip(p, 'money behind the recovery since 1983', money, 700, 416, 'chip gold sub-sm')}
-    ${stk(p, 'ghana-world', money + 0.4, { x: 790, y: 540, w: 300, rot: 4, life: 'bob', until: experts })}`, { enter: 'wipeU' });
+    <div class="mono" style="position:absolute;left:640px;top:270px;font-size:24px;letter-spacing:.2em;color:var(--red);font-weight:700">FROM ABROAD</div>
+    ${chip(p, 'the donors', donors, 640, 320, 'chip gold')}${chip(p, 'money behind the recovery', money, 640, 416, 'chip gold sub-sm')}${chip(p, 'since 1983', money + 0.5, 640, 500, 'chip gold sub-sm')}
+    ${stk(p, 'ghana-world', money + 0.4, { x: 740, y: 640, w: 300, rot: 4, life: 'bob', until: experts })}`, { enter: 'wipeU' });
   sceneP(p, experts - 0.25, apr - 0.25, `${H(p, 'Experts draft. *An assembly writes.*', experts, { size: 66, y: 110, w: 1050 })}
     ${chip(p, 'Committee of Experts · proposals', experts + 0.3, LX, 330, 'chip light')}
     ${bigCount(p, y260 - 0.1, 260, { x: LX, y: 440, size: 210, color: 'var(--red)', dur: 1.0, fmt: false })}
@@ -344,7 +346,7 @@ export function q6() {
     ${chip(p, 'Tanzania · one-party state', nyerere, LX, 640, 'chip light')}${chip(p, 'stepped down · 1985', stepped, LX, 740, 'chip gold')}
     ${p.stamp('THE COUNTRY HELD', stepped + 0.8, { x: LX, y: 850, rot: -4, size: 52 })}`, { enter: 'wipeL' });
   sceneP(p, danger - 0.25, s.dur, `${H(p, 'Usually not the long reign.', danger, { size: 76, y: 150 })}
-    <div style="position:absolute;left:${LX}px;top:400px;font-family:'Playfair Display',serif;font-weight:900;font-size:140px;line-height:1.0;color:var(--red)">${p.words(p.id_('w'), 'The exit nobody planned.', exit - 0.3, { stagger: 0.09 })}</div>
+    <div style="position:absolute;left:${LX}px;top:400px;width:1060px;font-family:'Playfair Display',serif;font-weight:900;font-size:124px;line-height:1.02;color:var(--red)">${p.words(p.id_('w'), 'The exit nobody planned.', exit - 0.3, { stagger: 0.09 })}</div>
     ${p.stamp('A PATTERN, NOT A PROPHECY', pattern + 0.2, { x: LX, y: 800, rot: -3, size: 58 })}`, { enter: 'wipeU' });
   bed(p, 'pulse', 1, s.dur + 0.3, -26, { fadein: 3, fade: 2.0 });
   return p;

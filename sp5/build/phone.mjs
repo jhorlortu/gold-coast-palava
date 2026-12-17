@@ -77,7 +77,7 @@ export class Phone {
    * p: the Part; pinned: pinned-message text (or null); prior: messages already in the chat (shown from the start);
    * enter / exit: part-local times the phone springs in from below / drops away; x, y: position (defaults right third).
    */
-  constructor(p, { pinned = null, prior = [], enter = 0, exit = null, x = PHONE.x, y = PHONE.y, clock0 = '11:47', start = 0, end = null, z = 700, scale = 1, rot = -1.2, zoom = true, zoomS = 1.55, zoomHold = 2.4 } = {}) {
+  constructor(p, { pinned = null, prior = [], enter = 0, exit = null, x = PHONE.x, y = PHONE.y, clock0 = '11:47', start = 0, end = null, z = 700, scale = 1, rot = -1.2, zoom = true, zoomS = 1.45, zoomHold = 2.4 } = {}) {
     Object.assign(this, { p, pinned, prior, enter, exit, x, y, start, end: end ?? p.dur, z, scale, rot, zoom, zoomS, zoomHold });
     this.id = p.id_('ph'); this.items = []; this.clocks = [[start, clock0]]; this.typers = []; this.extraTl = [];
     if (!p.css.includes(PHONE_CSS)) p.css.push(PHONE_CSS);
@@ -206,7 +206,7 @@ export class Phone {
       for (const [a, b0] of segs) {
         const b = Math.min(b0, hi);
         if (b - a < 1.4) continue;
-        tl.push(`tl.to("${Z}", ${JSON.stringify({ scale: this.zoomS, x: -110, y: -90, ...spr('default'), immediateRender: false })}, ${n3(a)});`);
+        tl.push(`tl.to("${Z}", ${JSON.stringify({ scale: this.zoomS, x: 0, y: -70, ...spr('default'), immediateRender: false })}, ${n3(a)});`);
         tl.push(`tl.to("${Z}", ${JSON.stringify({ scale: 1, x: 0, y: 0, ...spr('default'), immediateRender: false })}, ${n3(b)});`);
         p.ev(a); p.ev(b);
       }

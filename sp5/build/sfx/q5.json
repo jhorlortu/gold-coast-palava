@@ -140,7 +140,12 @@
   "db": -21
  },
  {
-  "file": "/home/user/gcp/ed1/media/sfx/pop-1.wav",
+  "file": "/home/user/gcp/project/media/sfx/syn-pop.wav",
+  "T": 492.98,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/pop-2.wav",
   "T": 492.89,
   "db": -16
  },
