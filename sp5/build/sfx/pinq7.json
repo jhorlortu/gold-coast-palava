@@ -1,0 +1,43 @@
+[
+ {
+  "file": "/home/user/gcp/sp5/media/sfx/wa-pin.wav",
+  "T": 587.09,
+  "db": -10
+ },
+ {
+  "file": "/home/user/gcp/sp5/media/sfx/pin-thud.wav",
+  "T": 587.07,
+  "db": -12
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/stamp-2.mp3",
+  "T": 586.09,
+  "db": -9
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 585.82,
+  "db": -16,
+  "len": 1.3666666666666667
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 586.02,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 586.19,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/heavy-swoosh.mp3",
+  "T": 585.32,
+  "db": -6
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/heavy-swoosh.mp3",
+  "T": 588.97,
+  "db": -8
+ }
+]

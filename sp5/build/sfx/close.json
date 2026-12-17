@@ -1,0 +1,33 @@
+[
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 671.54,
+  "db": -14
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 676.51,
+  "db": -8
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/typewriter-1.mp3",
+  "T": 672.04,
+  "db": -16,
+  "len": 1.6500000000000001
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-swish.wav",
+  "T": 674.01,
+  "db": -21
+ },
+ {
+  "file": "/home/user/gcp/project/media/sfx/syn-tick.wav",
+  "T": 674.18,
+  "db": -25
+ },
+ {
+  "file": "/home/user/gcp/ed1/media/sfx/bell.wav",
+  "T": 675.8,
+  "db": -20
+ }
+]

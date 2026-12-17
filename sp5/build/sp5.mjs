@@ -1,5 +1,5 @@
-// Gold Coast Palava Special No. 4 — "The Men Who Founded Ghana: Nkrumah and Danquah".
-// The team's late-night WhatsApp chat (Monday 16 November 2026, 10:14 PM – 12:58 AM) holds the right third; the left
+// Gold Coast Palava Special No. 5 — "The Paper and the Throne": Ghana's constitutions, 1960–1992, and the coups between them.
+// The team's late-night WhatsApp chat (Thursday 26 November 2026, 9:47 PM – 1:34 AM) holds the right third; the left
 // two-thirds carry the story with real archive photographs (black and white for history), place signs, maps, drawn
 // scenes and a synthesized score with soundscapes. Run with GCP_WORK=/home/user/gcp/sp5/work GCP_EDITION="SPECIAL No. 5".
 import fs from 'node:fs';
@@ -27,7 +27,8 @@ export const SEGMENTS = {
   cold: seg('cold', 'cold-open', ''), combo1: seg('combo1', 'combo1', ''), welcome: seg('welcome', 'welcome', ''),
   pinq1: seg('pinq1', 'pin-q1', ''), q1: seg('q1', 'q1', ''), pinq2: seg('pinq2', 'pin-q2', ''), q2: seg('q2', 'q2', ''),
   pinq3: seg('pinq3', 'pin-q3', ''), q3: seg('q3', 'q3', ''), pinq4: seg('pinq4', 'pin-q4', ''), q4: seg('q4', 'q4', ''),
-  pinq5: seg('pinq5', 'pin-q5', ''), q5: seg('q5', 'q5', ''), askverdict: seg('askverdict', 'askverdict', ''),
+  pinq5: seg('pinq5', 'pin-q5', ''), q5: seg('q5', 'q5', ''), pinq6: seg('pinq6', 'pin-q6', ''), q6: seg('q6', 'q6', ''),
+  pinq7: seg('pinq7', 'pin-q7', ''), q7: seg('q7', 'q7', ''), askverdict: seg('askverdict', 'askverdict', ''),
   verdict: seg('verdict', 'verdict', ''), signoff: seg('signoff', 'signoff', ''), close: seg('close', 'close', ''), outro: seg('outro', 'outro', ''), credits: seg('credits', 'credits', ''),
 };
 { const c0 = SEGMENTS.cold; const d = c0.T0; c0.T0 = 0; c0.dur = +(c0.dur + d).toFixed(3); c0.pieces = c0.pieces.map((q) => ({ ...q, local0: +(q.local0 + d).toFixed(3) })); }
@@ -439,96 +440,191 @@ const sky = (top = '#2B1E1A', mid = '#6B3A25', bot = '#C77A3A') => `<div style="
 const amo = (t) => `${t} <span style="font-size:15px;color:#8696A0">🎙️ dictated</span>`;
 
 // ---------------------------------------------------------------------------
-// COLD OPEN — 10:14 PM, Monday 16 November 2026. Black; the phone lights up; Kwame drops the new note.
-export const CHAT0 = [{ kind: 'day', text: 'Today' },
-  { who: 'Kwame', img: path.join(ART, 'note200.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm' },
-  { who: 'Kwame', text: '“You can remove Big Six from currency, not history” – Afenyo-Markin', time: '10:15 pm' },
-  { who: 'Kwame', text: 'So who founded Ghana? ONE man or SIX?? 🤨', time: '10:16 pm' }];
+// Special No. 5 kit: the flag with its middle band, the throne room (empty carved chair, bulb, gazettes), gazette pages.
+export const FLAGC = { red: '#CE1126', gold: '#FCD116', green: '#006B3F', white: '#FFFFFF' };
+/** the Ghana tricolour (mid = gold | white), optionally greyscale for an archive photograph; the band can change on cue */
+const flagSvg = (w = 300, { mid = 'gold', grey = false, id = null } = {}) => {
+  const c = grey ? { red: '#4A4A4A', gold: '#B8B8B8', green: '#7A7A7A', white: '#F2F2F2', star: '#0A0A0A' } : { ...FLAGC, star: '#000' };
+  return `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;overflow:visible"><rect width="300" height="67" fill="${c.red}"/><rect class="${id ?? ''}" y="67" width="300" height="66" fill="${c[mid]}"/><rect y="133" width="300" height="67" fill="${c.green}"/><path d="M150 72l9.4 29h30.5l-24.7 18 9.4 29L150 130l-24.6 18 9.4-29-24.7-18h30.5z" fill="${c.star}"/></svg>`;
+};
+/** a rippling flag: vertical slices bobbing on offset phases (deterministic, seekable) */
+const rippleFlag = (p, at, { w = 560, mid = 'gold', x = 0, y = 0, n = 10, grey = false, midId = null } = {}) => {
+  const id = p.id_('rf'), sw = w / n;
+  const slices = Array.from({ length: n }, (_, k) => {
+    p.tl.push(`tl.fromTo("#${id}-${k}", {y:${(Math.sin(k * 0.7) * 5).toFixed(1)}}, {y:${(-Math.sin(k * 0.7) * 5).toFixed(1)}, duration:0.7, ease:"sine.inOut", repeat:30, yoyo:true}, ${n3(at + k * 0.04)});`);
+    return `<div id="${id}-${k}" style="position:absolute;left:${k * sw}px;top:0;width:${sw + 1}px;height:${w * 2 / 3}px;overflow:hidden"><div style="position:absolute;left:${-k * sw}px;top:0">${flagSvg(w, { mid, grey, id: midId })}</div></div>`;
+  }).join('');
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 2 / 3}px">${slices}</div>`;
+};
+/**
+ * THE THRONE ROOM: a dark room, a high-backed carved chair under one hanging bulb, a table with the gazettes stacked
+ * (bottom to top 1960, 1964 amendment, 1969, 1979, 1992). slide: [[year, at]] — the gazette slips off onto the floor;
+ * flicker: [times]; off: time the bulb clicks off; chair: false hides the chair.
+ */
+const GAZ = { 1960: ['#B9A27A', 34], 1964: ['#D9CBA6', 14], 1969: ['#A98C62', 34], 1979: ['#C4B089', 34], 1992: ['#8F6E48', 38] };
+const throneRoom = (p, { x = 0, y = 0, w = 1100, h = 1000, years = [1960, 1964, 1969, 1979, 1992], slide = [], flicker = [], off = null, on = 0.2, chair = true, pushT0 = null, pushT1 = null } = {}) => {
+  const id = p.id_('tr'), cx = w * 0.30, tx = w * 0.56, ty = h * 0.60;
+  // light cone + bulb
+  const cone = `<svg style="position:absolute;left:0;top:0" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="${id}-lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity=".02"/></linearGradient></defs>
+    <path id="${id}-cone" d="M${w * 0.44} ${h * 0.10} L${w * 0.04} ${h} L${w * 0.98} ${h} Z" fill="url(#${id}-lg)"/>
+    <path d="M${w * 0.44} 0 L${w * 0.44} ${h * 0.085}" stroke="#2A221A" stroke-width="4"/>
+    <circle id="${id}-bulb" cx="${w * 0.44}" cy="${h * 0.105}" r="${w * 0.022}" fill="#FFE9A8"/></svg>`;
+  p.tl.push(`tl.fromTo("#${id}-cone", {opacity:0}, {opacity:1, duration:0.5, ease:"power2.out"}, ${n3(on)});`);
+  p.tl.push(`tl.fromTo("#${id}-bulb", {fill:"#3A3026"}, {fill:"#FFE9A8", duration:0.2, ease:"none"}, ${n3(on)});`);
+  fx(p, path.join(PSFX, 'syn-tick.wav'), on, -14);
+  for (const t of flicker) { p.tl.push(`tl.set("#${id}-cone", {opacity:0.2}, ${n3(t)});`, `tl.set("#${id}-cone", {opacity:1}, ${n3(t + 0.07)});`, `tl.set("#${id}-cone", {opacity:0.35}, ${n3(t + 0.14)});`, `tl.set("#${id}-cone", {opacity:1}, ${n3(t + 0.2)});`); p.ev(t); fx(p, path.join(PSFX, 'syn-tick.wav'), t, -22); }
+  if (off != null) { p.tl.push(`tl.set("#${id}-cone", {opacity:0}, ${n3(off)});`, `tl.set("#${id}-bulb", {fill:"#3A3026"}, ${n3(off)});`, `tl.set("#${id}-room", {opacity:0.0}, ${n3(off)});`); p.ev(off); fx(p, path.join(PSFX, 'syn-tick.wav'), off, -8); }
+  const chairSvg = chair ? `<svg style="position:absolute;left:${cx - 150}px;top:${h * 0.30}px" width="300" height="${h * 0.62}" viewBox="0 0 300 600">
+    <path d="M60 40 L150 6 L240 40 L228 70 L72 70 Z" fill="#5C3B22" stroke="#1A1008" stroke-width="5"/><path d="M150 18 l16 18 -16 18 -16 -18z" fill="#C9962F" stroke="#1A1008" stroke-width="3"/>
+    <rect x="66" y="66" width="168" height="270" rx="10" fill="#4B2F1B" stroke="#1A1008" stroke-width="5"/>
+    <path d="M110 110 q40 -30 80 0 q-40 40 -80 0z M110 190 q40 -30 80 0 q-40 40 -80 0z M110 270 q40 -30 80 0 q-40 40 -80 0z" fill="none" stroke="#C9962F" stroke-width="5"/>
+    <rect x="30" y="300" width="40" height="40" rx="8" fill="#5C3B22" stroke="#1A1008" stroke-width="5"/><rect x="230" y="300" width="40" height="40" rx="8" fill="#5C3B22" stroke="#1A1008" stroke-width="5"/>
+    <rect x="34" y="330" width="232" height="46" rx="8" fill="#6B4528" stroke="#1A1008" stroke-width="5"/>
+    <rect x="46" y="376" width="26" height="206" fill="#4B2F1B" stroke="#1A1008" stroke-width="5"/><rect x="228" y="376" width="26" height="206" fill="#4B2F1B" stroke="#1A1008" stroke-width="5"/></svg>` : '';
+  // table + gazettes
+  let yy = 0; const tops = {};
+  years.forEach((yr) => { tops[yr] = yy; yy += GAZ[yr][1] - 2; });
+  const gz = years.map((yr, i) => {
+    const [col, th] = GAZ[yr], gid = `${id}-g${yr}`, wdt = yr === 1964 ? 250 : 270;
+    const sl = slide.find(([yy_]) => yy_ === yr);
+    if (sl) { const at = sl[1];
+      p.tl.push(`tl.to("#${gid}", ${JSON.stringify({ x: -w * 0.30 - (i % 2) * 40, y: h * 0.12 + (tops[yr] * 0) + 70 + (i % 3) * 14, rotation: -9 + (i % 3) * 7, ...spr('default'), immediateRender: false })}, ${n3(at)});`);
+      p.ev(at); efx(p, 'paper-slap.wav', at + 0.28, -10);
+      const dropShadow = ''; }
+    // gazettes above a slid one settle down onto the stack beneath them
+    if (!sl) { let cum = 0; [...slide].filter(([yy_]) => years.indexOf(yy_) < i).sort((m, n) => m[1] - n[1]).forEach(([yy_, at2]) => { cum += GAZ[yy_][1] - 2; p.tl.push(`tl.to("#${gid}", ${JSON.stringify({ y: cum, ...spr('default'), immediateRender: false })}, ${n3(at2 + 0.3)});`); }); }
+    return `<div id="${gid}" style="position:absolute;left:${yr === 1964 ? -14 : 0}px;bottom:${tops[yr]}px;width:${wdt}px;height:${th}px;background:${col};border:3px solid #1A1008;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Special Elite',monospace;font-size:${yr === 1964 ? 12 : 22}px;letter-spacing:.18em;color:#1A1008;transform:rotate(${(i % 2 ? 1 : -1) * 0.8}deg)">${yr === 1964 ? '1964 AMENDMENT' : yr}</div>`;
+  }).join('');
+  const table = `<div style="position:absolute;left:${tx - 40}px;top:${ty}px;width:360px;height:14px;background:#6B4528;border:4px solid #1A1008"></div>
+    <div style="position:absolute;left:${tx - 20}px;top:${ty + 14}px;width:20px;height:${h * 0.33}px;background:#4B2F1B;border:3px solid #1A1008"></div><div style="position:absolute;left:${tx + 290}px;top:${ty + 14}px;width:20px;height:${h * 0.33}px;background:#4B2F1B;border:3px solid #1A1008"></div>
+    <div style="position:absolute;left:${tx}px;top:${ty - 8}px;width:270px;height:0">${gz.replace(/bottom:(\d+)px/g, (m, b) => `bottom:${b}px`)}</div>`;
+  const floor = `<div style="position:absolute;left:0;right:0;top:${h * 0.93}px;height:${h * 0.07}px;background:linear-gradient(180deg,#1B1410,#0A0705)"></div>`;
+  const wrap = `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-origin:${cx}px ${h * 0.5}px"><div id="${id}-room" style="position:absolute;inset:0">${floor}${cone}${chairSvg}${table}</div></div>`;
+  if (pushT0 != null) p.tl.push(`tl.fromTo("#${id}", {scale:1.0}, {scale:1.12, duration:${n3(pushT1 - pushT0)}, ease:"none"}, ${n3(pushT0)});`);
+  return wrap;
+};
+/** a gazette page: typewriter lines; highlighter sweeps across chosen lines on their cues */
+const gazettePage = (p, at, { x = LX, y = 180, w = 860, rot = -1, title = '', sub = '', lines = [], size = 29 } = {}) => {
+  const id = p.id_('gz'); p.grow(id, at, { rot, from: 0.85, dy: 60 }); fx(p, path.join(PSFX, 'page-turn-1.mp3'), at, -14);
+  const rows = lines.map(([text, hl, hat, kind], i) => {
+    const hid = p.id_('hl');
+    if (hat != null) { p.tl.push(`tl.fromTo("#${hid}", {scaleX:0}, {scaleX:1, duration:0.55, ease:"power2.out"}, ${n3(hat)});`); p.ev(hat); fx(p, path.join(PSFX, 'syn-swish.wav'), hat, -20); }
+    const bg = hat != null ? `<i id="${hid}" style="position:absolute;left:-8px;right:-8px;top:2px;bottom:2px;background:${kind === 'red' ? 'rgba(164,36,27,.34)' : 'rgba(250,204,21,.62)'};transform-origin:0 50%;z-index:0"></i>` : '';
+    return `<div style="position:relative;font-size:${size}px;line-height:1.5;padding:2px 0;white-space:${hl ? 'normal' : 'nowrap'}">${bg}<span style="position:relative;z-index:1">${text}</span></div>`;
+  }).join('');
+  return `<div id="${id}" class="doc" style="left:${x}px;top:${y}px;width:${w}px;padding:30px 44px 34px;transform-origin:50% 50%"><h5>${title}</h5>${sub ? `<div style="font-size:20px;letter-spacing:.2em;color:#8A7D66;margin:-6px 0 14px">${sub}</div>` : ''}${rows}</div>`;
+};
+/** the five-gazette strip (year plates) used as a progress rail */
+const nameStrip = (p, at, items, { x = LX, y = 900, pitch = 190 } = {}) => items.map(([t, a], i) => chip(p, t, a ?? at + i * 0.2, x + i * pitch, y, 'chip light sub-sm')).join('');
+
+// WEST AFRICA COUP MAP (cold open): red stamps thump onto the countries; Benin cracks; Ghana stays plain with a tag.
+const coupMap = (p, at, { x = LX, y = 130, w = 1060, h = 760, marks = [], tag = null } = {}) => {
+  const id = p.id_('cm'); p.grow(id, at, { rot: -1, from: 0.85, dy: 60 });
+  const box = [-18, 3, 17, 20];   // lon0, lat0, lon1, lat1
+  const Pj = projection(box, w, h);
+  const C = ['Ghana', 'Togo', "Côte d'Ivoire", 'Burkina Faso', 'Benin', 'Nigeria', 'Niger', 'Mali', 'Guinea', 'Sierra Leone', 'Liberia', 'Senegal', 'Gambia', 'Guinea-Bissau', 'Mauritania', 'Algeria', 'Chad', 'Cameroon'];
+  const MK = Object.fromEntries(marks.map((m) => [m[0], m]));
+  const land = C.map((c) => { const m = MK[c], pid = `${id}-${c.replace(/[^A-Za-z]/g, '')}`;
+    if (m) p.tl.push(`tl.fromTo("#${pid}", {fill:"#EFE5CC"}, {fill:"${m[3] || '#E2A5A0'}", duration:0.25, ease:"none"}, ${n3(m[1])});`);
+    return `<path id="${pid}" d="${countryPath(Pj, c, 50)}" fill="${c === 'Ghana' ? '#E7C97F' : '#EFE5CC'}" stroke="#8A7D66" stroke-width="1.6"/>`; }).join('');
+  const LL = { 'Côte d\'Ivoire': [-5.5, 7.4], Togo: [1.0, 8.4], Mali: [-3.5, 17], 'Burkina Faso': [-1.7, 12.3], Niger: [8.2, 16.8], Guinea: [-10.6, 10.0], 'Guinea-Bissau': [-15.6, 13.3], Benin: [3.9, 9.9], Ghana: [-1.2, 7.6] };
+  const st = marks.map(([c, t, label, , fail]) => { const [px, py] = Pj(LL[c]); const sid = p.id_('sm');
+    p.tl.push(`tl.fromTo("#${sid}", {scale:2.4, opacity:0, rotation:-20}, ${JSON.stringify({ scale: 1, opacity: 1, rotation: fail ? 8 : -8, ...spr('snappy') })}, ${n3(t)});`); p.ev(t);
+    fx(p, path.join(PSFX, 'stamp-1.mp3'), t + 0.05, -10);
+    const col = fail ? '#1A1612' : '#A4241B';
+    return `<div id="${sid}" style="position:absolute;left:${px - 110}px;top:${py - 30}px;width:220px;text-align:center;font-family:'Special Elite',monospace;font-weight:700;font-size:${fail ? 26 : 26}px;color:${col};border:6px double ${col};padding:2px 6px;background:rgba(252,245,232,.55);transform-origin:50% 50%">${label}${fail ? `<svg style="position:absolute;inset:-14px" width="248" height="86" viewBox="0 0 248 86"><path d="M20 6 L96 40 L70 30 L130 80 L120 36 L230 8" fill="none" stroke="#1A1612" stroke-width="4"/></svg>` : ''}</div>`; }).join('');
+  let tg = '';
+  if (tag) { const [gx, gy] = Pj(LL.Ghana); const tid = p.id_('gt'); p.grow(tid, tag[1], { from: 0.7, dy: 20, preset: 'snappy' });
+    tg = `<div id="${tid}" class="tw" style="position:absolute;left:${gx - 70}px;top:${gy + 56}px;font-size:34px;background:#FCF5E8;border:4px solid var(--ink);padding:2px 12px;white-space:nowrap">${tag[0]}</div>`; }
+  return `<div id="${id}" class="print" style="left:${x}px;top:${y}px;padding:14px"><div style="position:relative;width:${w}px;height:${h}px;background:#CFE0E3;overflow:hidden"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0">${land}</svg>${st}${tg}</div></div>`;
+};
+
+// ---------------------------------------------------------------------------
+// COLD OPEN — Thursday 26 November 2026, 9:47 PM. A phone face-down on a desk lights up, flips; Kwame's photo of a flag.
 export function cold() {
   const [p, c, s] = make('cold');
   p.mast = false; p.css.push(SP3_CSS);
   const t = (...q) => cs(c, ...q);
-  const lit = 0.35, unlock = t('fourteen minutes past') + 0.6, toRight = unlock + 0.55;
-  const sixteenth = t('the sixteenth of'), four = t('four days after'), bog = t('bank of ghana announced'), heritage = t('new heritage series'), kwame = t('kwame the combative'),
-    dropped = t('dropped a photo'), nk = t('nkrumah was on'), oldp = t('the old portrait'), gone = t('six was gone'), under = t('under it he'), minority = t('the minority leader'),
-    afenyo = t('afenyo-markin telling'), remove = t('you can remove'), history = t('not from history'), typed = t('then he typed'), seventy = t('seventy years'),
-    sowho = t('so who founded'), oneman = t('one man or'), six = t('or six');
+  const lit = 0.35, unlock = 3.0, toRight = unlock + 0.55;
+  const mins = t('at thirteen minutes'), kwame = t('kwame the combative'), dropped = t('dropped an old'), street = t('an accra street'), pole = t('on the pole'), white = t('the gold stripe in the middle was white'),
+    filter = t('it was not a filter'), two = t('for about two years'), party = t('the colours of one party'), written = t('written into the constitution'), came = t('and it came down again'), feb66 = t('in february 1966'), four = t('four days after'),
+    look = t('look around us'), mali = t('mali'), burkina = t('burkina faso'), niger = t('niger'), guinea = t('guinea,'), bissau = t('guinea-bissau'), dec = t('in december'), benin = t('benin’s', 'benins'), failed = t('failed within hours'),
+    ghana = t('ghana, which saw'), five = t('five successful coups'), since = t('has lived under one'), how = t('how did we get here');
   p.scene(0, s.dur, `<div class="room"></div>`, { bg: 'none', enter: 'cut', drift: 0 });
-  const ph = new Phone(p, { pinned: null, start: 0, enter: null, clock0: '10:14', x: 710, y: 25, rot: 0 });
+  const ph = new Phone(p, { pinned: null, start: 0, enter: null, clock0: '9:47', x: 710, y: 25, rot: 0, zoomHold: 3.0 });
   ph.divider('Today', lit + 0.05);
-  ph.msg({ who: 'Kwame', img: path.join(ART, 'note200.jpg'), text: 'Nkrumah stays. Big Six gone. 👀', time: '10:14 pm', at: lit + 0.1 });
-  ph.typing('Kwame', under - 0.6, remove);
-  ph.msg({ who: 'Kwame', text: '“You can remove Big Six from currency, not history” – Afenyo-Markin', time: '10:15 pm', at: remove });
-  ph.typing('Kwame', typed, sowho);
-  ph.msg({ who: 'Kwame', text: 'So who founded Ghana? ONE man or SIX?? 🤨', time: '10:16 pm', at: sowho });
-  ph.focus(sowho + 0.2, 2.4, { s: 1.08, dx: -60 });
+  ph.msg({ who: 'Kwame', img: path.join(ART, 'street65.jpg'), text: 'look at the flag. LOOK at it.', time: '9:47 pm', at: lit + 0.1 });
+  ph.typing('Kwame', filter - 0.2, two - 0.2); ph.msg({ who: 'Kwame', text: 'the middle stripe is WHITE is this photoshop?? 😳', time: '9:47 pm', at: two - 0.2 });
   const pid = ph.build();
   p.tl.push(`tl.fromTo("#${pid}", {x:0}, ${JSON.stringify({ x: PHONE.x - 710, ...spr('heavy') })}, ${n3(toRight)});`); p.ev(toRight);
   p.tl.push(`tl.fromTo("#${pid}", {opacity:0}, {opacity:1, duration:0.1, ease:"none"}, 0.25);`);
+  // the face-down phone: black, then it lights up, the lock screen shows the notification, it flips and unlocks
   const lk = p.id_('lk');
   p.html.push(`<div id="${lk}" class="clip" data-start="0" data-duration="${n3(unlock + 0.6)}" data-track-index="6" style="position:absolute;left:${710 + 19}px;top:${25 + 19}px;width:${PHONE.w - 38}px;height:${PHONE.h - 38}px;border-radius:60px;overflow:hidden;z-index:760;font-family:'Inter','Noto Color Emoji',sans-serif;color:#fff">
     <div class="lock"></div>
-    <div style="position:absolute;left:0;right:0;top:120px;text-align:center;z-index:31;font-size:22px;font-weight:600;opacity:.85">Monday 16 November</div>
-    <div style="position:absolute;left:0;right:0;top:146px;text-align:center;z-index:31;font-size:120px;font-weight:700;letter-spacing:-2px">10:14</div>
+    <div style="position:absolute;left:0;right:0;top:120px;text-align:center;z-index:31;font-size:22px;font-weight:600;opacity:.85">Thursday 26 November</div>
+    <div style="position:absolute;left:0;right:0;top:146px;text-align:center;z-index:31;font-size:120px;font-weight:700;letter-spacing:-2px">9:47</div>
     <div id="${lk}-n" style="position:absolute;left:16px;right:16px;top:330px;z-index:32;background:rgba(60,52,46,.82);border-radius:26px;padding:16px 18px;display:flex;gap:14px">
       <div style="width:46px;height:46px;border-radius:12px;background:#25D366;flex:none"></div>
       <div style="min-width:0"><div style="font-size:17px;font-weight:700">GCP Team 🗞️ <span style="font-weight:400;opacity:.6;float:right;margin-left:20px">now</span></div><div style="font-size:18px;margin-top:3px;line-height:1.3">Kwame: 📷 Photo</div></div></div>
   </div>`);
   p.tl.push(`tl.fromTo("#${lk}-n", {y:-260, scale:0.9}, ${JSON.stringify({ y: 0, scale: 1, ...spr('snappy') })}, ${n3(lit + 0.35)});`);
-  p.tl.push(`tl.fromTo("#${lk}", {opacity:0}, {opacity:1, duration:0.1, ease:"none"}, ${n3(lit)});`);
+  p.tl.push(`tl.fromTo("#${lk}", {opacity:0, rotationY:90}, {opacity:1, rotationY:0, duration:0.35, ease:"power2.out"}, ${n3(lit)});`);
   p.tl.push(`tl.to("#${lk}", {yPercent:-102, duration:0.5, ease:"power3.in", immediateRender:false}, ${n3(unlock)});`);
   p.ev(lit); p.ev(unlock);
   fx(p, 'vibrate.wav', lit + 0.3, -12); fx(p, 'wa-notify.wav', lit + 0.38, -12); fx(p, 'unlock.wav', unlock, -14);
   const cream = (h, sz = 66) => h.replace('class="tw"', `class="tw" style="font-size:${sz}px;color:#F3EBD7"`);
-  // the night, the date
-  p.scene(toRight + 0.4, four - 0.25, `
-    <div style="position:absolute;left:${LX}px;top:170px">${cream(p.typed('10:14 PM · MONDAY', toRight + 0.5, { cps: 18, cls: 'tw' }))}</div>
-    ${cal(p, sixteenth, { x: LX + 40, y: 320, month: 'NOVEMBER', day: '16', note: '2026', rot: -4, w: 300 })}
-    ${stk(p, 'phone', sixteenth + 0.6, { x: 560, y: 360, w: 330, rot: 6, life: 'jiggle', until: four + 1 })}`, { bg: 'none', enter: 'cut', drift: 0 });
-  // four days after: the Bank of Ghana's new notes
-  p.scene(four - 0.25, kwame - 0.25, `
-    ${chip(p, 'BANK OF GHANA · 12 NOVEMBER 2026', bog, LX, 160, 'chip light')}
-    ${prt(p, 'note200', heritage, { x: LX, y: 280, w: 1000, rot: -2, caption: 'the new <b>Heritage Series</b> notes' })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
-  // Kwame drops a photo: Nkrumah on the new money
-  p.scene(kwame - 0.25, oldp - 0.25, `
-    ${nameCard(p, kwame, { y: 140, role: 'IN THE TEAM CHAT · GCP TEAM 🗞️', name: 'Kwame, The Combative' })}
-    ${face(p, 'nkrumah-archive', nk - 0.2, { x: LX + 40, y: 380, w: 360, rot: -3, cap: 'Kwame Nkrumah' })}
-    ${chip(p, 'on the new money', nk + 0.4, 520, 470, 'chip gold')}
-    ${stk(p, 'currency', nk + 0.7, { x: 560, y: 600, w: 300, rot: 5, life: 'float', until: oldp })}`, { bg: 'none', enter: 'wipeL', drift: 0 });
-  // the old note with the Big Six — gone
-  p.scene(oldp - 0.25, under - 0.25, `
-    ${prt(p, 'cedi10', oldp, { x: LX + 20, y: 150, w: 760, rot: 2, caption: 'the old ₵10 note: the Big Six' })}
-    ${p.stamp('GONE', gone + 0.1, { x: LX + 300, y: 420, rot: -12, size: 130, sfx: 'stamp-2.mp3' })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
-  // the headline: Afenyo-Markin
-  p.scene(under - 0.25, typed - 0.25, `
-    ${face(p, 'afenyo', minority, { x: LX, y: 140, w: 330, rot: -3, cap: 'Alexander Afenyo-Markin · Minority Leader' })}
-    ${clipping(p, remove - 0.3, { x: 470, y: 200, w: 720, rot: 2, mast: 'THE MINORITY LEADER', date: 'NOVEMBER 2026', head: '“You can remove the Big Six from the currency…”', sub: '“…but not from history.”' })}`, { bg: 'none', enter: 'wipeL', drift: 0 });
-  // the question that has divided the country for seventy years
-  p.scene(typed - 0.25, sowho - 0.25, `
-    ${H(p, 'The question that has divided this country for…', typed + 0.1, { size: 70, y: 150, color: '#F3EBD7' })}
-    ${bigCount(p, seventy, 70, { x: LX, y: 420, size: 230, color: '#E9C46A', suffix: ' years' })}`, { bg: 'none', enter: 'push', drift: 0 });
-  // one man or six?
-  p.scene(sowho - 0.25, s.dur, `
-    ${H(p, 'So who founded Ghana?', sowho, { size: 104, y: 120, color: '#F3EBD7' })}
-    ${face(p, 'nkrumah-portrait', oneman, { x: LX + 20, y: 380, w: 300, rot: -3, cap: '<b>one man</b>' })}
-    <div class="tw" style="position:absolute;left:${LX + 380}px;top:560px;font-size:80px;color:#E9C46A">or</div>
-    ${prt(p, 'bigsix-plaques', six, { x: LX + 520, y: 400, w: 540, rot: 3, caption: '<b>six?</b>' })}`, { bg: 'none', enter: 'wipeU', drift: 0 });
-  // sound: night, the clock, a low suspense bed that builds into the question
+  // 1 — the night, the date (the voice starts at about 1.4 s)
+  p.scene(toRight + 0.4, street - 0.3, `
+    <div style="position:absolute;left:${LX}px;top:150px">${cream(p.typed('9:47 PM · THURSDAY', mins - 0.2, { cps: 18, cls: 'tw' }), 70)}</div>
+    ${cal(p, mins + 0.3, { x: LX + 40, y: 320, month: 'NOVEMBER', day: '26', note: '2026', rot: -4, w: 300 })}
+    ${nameCard(p, kwame, { x: 480, y: 560, role: 'IN THE TEAM CHAT · GCP TEAM 🗞️', name: 'Kwame, The Combative' })}
+    ${stk(p, 'phone', dropped, { x: 640, y: 250, w: 300, rot: 6, life: 'jiggle', until: street })}`, { bg: 'none', enter: 'cut', drift: 0 });
+  // 2 — the photograph: an Accra street in the mid-sixties, a flag on the pole, the middle band white
+  const photo = `<div style="position:absolute;left:${LX}px;top:90px;width:1030px;height:860px;overflow:hidden;background:#222"><img id="ph-st" src="${p.asset(path.join(ART, 'street65.jpg'))}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 30%"></div>`;
+  p.tl.push(`tl.fromTo("#ph-st", {scale:1.0}, {scale:1.5, duration:${n3(two - street + 1)}, ease:"none"}, ${n3(street - 0.3)});`);
+  p.scene(street - 0.3, two - 0.3, `${film82(p, street - 0.3, two - 0.3, photo, { seed: 5, sound: true })}
+    ${dateline(p, 'ACCRA · THE MID-SIXTIES', street, { y: 120, size: 46, sting: false })}
+    ${chip(p, 'the gold stripe was white', white, LX + 20, 800, 'chip light')}
+    ${p.stamp('NOT A FILTER', filter + 0.1, { x: LX + 580, y: 830, rot: -7, size: 56 })}
+    ${recon(LX + 780, 100)}`, { bg: 'none', enter: 'wipeL', drift: 0 });
+  // 3 — the flag, rippling, colour reconstruction; gold becomes white; the caption; Article 7
+  p.scene(two - 0.3, came - 0.3, `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#C9B28A 0%,#E7D7B2 55%,#D8C79F 100%)"></div>
+    <div style="position:absolute;left:${LX}px;top:60px;width:12px;height:900px;background:linear-gradient(90deg,#4A4A4A,#B5B5B5,#4A4A4A)"></div>
+    ${rippleFlag(p, two - 0.1, { w: 760, x: LX + 12, y: 70, midId: 'mid-band' })}
+    ${(() => { p.tl.push(`tl.to(".mid-band", {fill:"#FFFFFF", duration:0.5, ease:"none", immediateRender:false}, ${n3(party - 0.4)});`); p.ev(party - 0.4); fx(p, path.join(PSFX, 'syn-swish.wav'), party - 0.4, -14); return ''; })()}
+    ${recon(LX + 12, 10)}
+    <div style="position:absolute;left:${LX}px;top:620px">${p.typed('GHANA’S NATIONAL FLAG · 1964–1966', two + 0.6, { cps: 24, cls: 'tw' }).replace('class="tw"', 'class="tw" style="font-size:44px;color:var(--ink);background:#FCF5E8;padding:6px 16px;border:4px solid var(--ink)"')}</div>
+    ${card(p, `<div class="mono" style="font-size:20px;letter-spacing:.2em;color:var(--red);font-weight:700">THE CONSTITUTION, ARTICLE 7</div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:50px;line-height:1.08">…the middle stripe white.</div>`, written, { x: LX + 40, y: 760, w: 760, rot: 1 })}
+    ${chip(p, 'the colours of one party', party, 780, 300, 'chip gold')}`, { bg: 'none', enter: 'wipeU', drift: 0 });
+  // 4 — down again, February 1966
+  p.scene(came - 0.3, look - 0.3, `${dateline(p, 'ACCRA · 28 FEBRUARY 1966', feb66, { y: 140, size: 54 })}
+    <div style="position:absolute;left:${LX + 40}px;top:300px">${flagSvg(480, { mid: 'white', id: 'band66' })}</div>
+    ${(() => { p.tl.push(`tl.to(".band66", {fill:"${FLAGC.gold}", duration:0.4, ease:"none", immediateRender:false}, ${n3(four + 1.0)});`); p.ev(four + 1.0); return ''; })()}
+    ${chip(p, 'four days after soldiers took the country', four, LX + 40, 700, 'chip red')}
+    ${p.stamp('GOLD BACK', four + 1.1, { x: LX + 560, y: 420, rot: -8, size: 80 })}`, { bg: 'paper', enter: 'wipeL', drift: 0.02 });
+  // 5 — look around us tonight: the coup map
+  p.scene(look - 0.3, five - 0.3, `<div class="tw" style="position:absolute;left:${LX}px;top:60px;font-size:48px;color:var(--ink)">${p.typed('WEST AFRICA · TONIGHT', look, { cps: 22, cls: 'tw' })}</div>
+    ${coupMap(p, look - 0.1, { y: 130, w: 1060, h: 780, marks: [['Mali', mali, 'MALI', '#E2A5A0'], ['Burkina Faso', burkina, 'BURKINA', '#E2A5A0'], ['Niger', niger, 'NIGER', '#E2A5A0'], ['Guinea', guinea, 'GUINEA', '#E2A5A0'], ['Guinea-Bissau', bissau, 'G-BISSAU<br>NOV 2025', '#E2A5A0'], ['Benin', failed, 'FAILED<br>DEC 2025', '#CFE0E3', true]], tag: ['1993 →', ghana + 0.4] })}`, { bg: 'paper', enter: 'wipeU', drift: 0.02 });
+  // 6 — five successful coups, one constitution since 1993; how did we get here?
+  p.scene(five - 0.3, s.dur, `${H(p, 'Five successful coups.', five, { size: 92, y: 120, color: '#F3EBD7' })}
+    ${['1966', '1972', '1978', '1979', '1981'].map((y_, i) => chip(p, y_, five + 0.4 + i * 0.28, LX + i * 215, 340, 'chip red')).join('')}
+    ${H(p, 'One constitution *since 1993.*', since, { size: 88, y: 520, color: '#F3EBD7' })}
+    ${bigCount(p, how - 0.1, 1993, { x: LX, y: 760, size: 190, color: '#E9C46A', dur: 1.0 }).replace('class="x"', '')}
+    ${(() => { const id = p.id_('hw'); p.grow(id, how, { from: 0.4, preset: 'heavy' }); return `<div id="${id}" style="position:absolute;left:${LX + 560}px;top:800px">${tw(p, 'How did we get here?', how, 66, '#E9C46A', 20)}</div>`; })()}`, { bg: 'none', enter: 'push', drift: 0 });
   fx(p, 'crickets.wav', 0.2, -26, Math.min(24, s.dur));
-  fx(p, 'clock.wav', toRight, -26, Math.min(20, typed - toRight));
-  bed(p, 'cold', typed - 2.0, s.dur + 0.4, -22, { fadein: 2.5, fade: 0.8 });
-  scape(p, 'heart', sowho - 0.5, -20, 6);
-  fx(p, path.join(PSFX, 'syn-suspense.wav'), sowho - 0.3, -14);
-  efx(p, 'boom.wav', six + 0.2, -12);
+  fx(p, 'clock.wav', toRight, -26, Math.min(20, look - toRight));
+  bed(p, 'cold', look - 2.0, s.dur + 0.4, -22, { fadein: 2.5, fade: 0.8 });
+  scape(p, 'heart', how - 0.5, -20, 6);
+  fx(p, path.join(PSFX, 'syn-suspense.wav'), how - 0.3, -14);
+  efx(p, 'boom.wav', how + 0.2, -12);
   return p;
 }
-
-// ---------------------------------------------------------------------------
-export function combo() { const p = combo1(SEGMENTS.combo1); return p; }
+export function combo() { return combo1(SEGMENTS.combo1); }
 
 // ---------------------------------------------------------------------------
 // The newsprint frame of the cards (title, pinned questions, closing).
-const PLACES = 'SALTPOND · CHRISTIANSBORG CROSSROADS · JAMES FORT · NSAWAM · KUMASI · CAPE COAST · LINCOLN, PA · OLD PARLIAMENT HOUSE · ACCRA';
+const PLACES = 'ACCRA · KUMASI · TENKODOGO · KULUNGUGU · FLAGSTAFF HOUSE · PEKING · BLACK STAR SQUARE · LONDON · CAPE COAST · OLD PARLIAMENT HOUSE · ACCRA';
 const frameCard = (p, at, { stampText = 'A GOLD COAST PALAVA SPECIAL', band = true } = {}) => {
   const hd = p.id_('fh'), rl = p.id_('fr'), bd = p.id_('fb'), sym = p.id_('fs');
   p.tl.push(`tl.fromTo("#${hd}", {yPercent:-160}, ${JSON.stringify({ yPercent: 0, ...spr('default') })}, ${n3(at)});`);
@@ -543,60 +639,33 @@ const frameCard = (p, at, { stampText = 'A GOLD COAST PALAVA SPECIAL', band = tr
     ${band ? `<div style="position:absolute;left:0;right:0;bottom:22px;height:104px;overflow:hidden"><div id="${bd}" style="position:absolute;inset:0;background:var(--ink);overflow:hidden"><div id="${bd}-t" class="tw" style="position:absolute;left:110px;top:30px;white-space:nowrap;font-size:34px;color:#F3EBD7;letter-spacing:.02em">${PLACES} · ${PLACES}</div></div></div><div class="kente" style="bottom:0;top:auto;height:22px;background-size:auto 22px"></div>` : ''}`;
 };
 
-// WELCOME — "My squad, how you dey?" The live title card, the two men, the chat, no side.
+// WELCOME — "My people, what dey go on?" The live title card, then the empty chair and the five gazettes; no side taken.
 export function welcome() {
   const [p, c, s] = make('welcome');
-  p.mast = false; p.css.push(SP3_CSS, PHONE_CSS);
+  p.mast = false; p.css.push(SP3_CSS);
   const t = (...q) => cs(c, ...q);
-  const kofi = t('i am kofi'), title = t('and this is a gold coast'), nofront = t('no front page'), nosec = t('no sections'), two = t('just two men'), nk = t('kwame nkrumah and'),
-    dq = t('joseph boakye danquah'), facts = t('the facts as'), archives = t('archives keep them'), chat = t('a group chat'), refused = t('refused to sleep'),
-    noside = t('i am not picking'), order = t('putting the facts in order'), judge = t('so that you can judge');
+  const kofi = t('i am kofi'), title = t('and this is a gold coast'), five = t('five constitutions'), coups = t('five coups'), q = t('one question'), chat = t('and a group chat'), noside = t('i take no side'), table = t('i put the papers'), judge = t('and you judge');
   const myp = p.id_('mp');
   p.tl.push(`tl.to("#${myp}", {y:-1150, duration:0.55, ease:"power3.in", immediateRender:false}, ${n3(title - 0.6)});`); p.ev(title - 0.6); p.sound('whoosh-2.mp3', title - 0.6, -20);
-  // A — the title card, live
-  p.scene(0, two - 0.2, `${frameCard(p, 0.05, { stampText: 'SPECIAL No. 5' })}
-    <div id="${myp}" class="hl" style="left:110px;top:330px;width:1700px"><h1 style="font-size:150px">${p.words(p.id_('w'), 'My squad, how you dey?', 0.15, { stagger: 0.08 })}</h1>
+  // A — the live title card
+  p.scene(0, five - 0.3, `${frameCard(p, 0.05, { stampText: 'SPECIAL No. 5' })}
+    <div id="${myp}" class="hl" style="left:110px;top:330px;width:1700px"><h1 style="font-size:150px">${p.words(p.id_('w'), 'My people, what dey go on?', 0.15, { stagger: 0.08 })}</h1>
       <div class="sub" style="font-size:58px">${p.words(p.id_('w'), 'I am *Kofi*, the Editor.', kofi, { stagger: 0.08 })}</div></div>
-    <div style="position:absolute;left:110px;top:270px">${p.typed('THIS IS A GOLD COAST PALAVA SPECIAL', title - 0.2, { cps: 26, cls: 'tw' }).replace('class="tw"', 'class="tw" style="font-size:42px"')}</div>
-    <div class="hl" style="left:110px;top:340px;width:1150px"><h1 style="font-size:132px;line-height:.98">${p.words(p.id_('w'), 'The Men Who Founded Ghana', title + 0.35, { stagger: 0.1 })}</h1>
-      <div class="sub" style="font-size:50px;margin-top:18px">${p.words(p.id_('w'), 'Nkrumah and Danquah', title + 1.0, { stagger: 0.08 })}</div></div>
-    ${face(p, 'nkrumah-portrait', title + 0.8, { x: 1290, y: 300, w: 250, rot: -4 })}
-    ${face(p, 'danquah-portrait', title + 1.1, { x: 1560, y: 330, w: 250, rot: 4 })}
-    ${(() => { const a = p.id_('nf'), b = p.id_('nf'); p.grow(a, nofront, { from: 0.6, dy: 30, preset: 'snappy' }); p.grow(b, nosec, { from: 0.6, dy: 30, preset: 'snappy' });
-      return `<div id="${a}" style="position:absolute;left:110px;top:760px">${strikeWord(p, 'front page', nofront + 0.35, { size: 64 })}</div><div id="${b}" style="position:absolute;left:520px;top:760px">${strikeWord(p, 'sections', nosec + 0.35, { size: 64 })}</div>`; })()}`,
+    <div style="position:absolute;left:110px;top:300px">${p.typed('THIS IS A GOLD COAST PALAVA SPECIAL', title - 0.2, { cps: 26, cls: 'tw' }).replace('class="tw"', 'class="tw" style="font-size:46px"')}</div>`,
   { bg: 'paper', enter: 'cut', drift: 0.02 });
-  // B — just two men
-  p.scene(two - 0.2, facts - 0.2, `${H(p, 'Just *two men.*', two, { size: 96, y: 130 })}
-    ${face(p, 'nkrumah-archive', nk, { x: LX, y: 320, w: 420, rot: -3, cap: '<b>Kwame Nkrumah</b>' })}
-    ${face(p, 'danquah-portrait', dq, { x: 640, y: 320, w: 420, rot: 3, cap: '<b>Joseph Boakye Danquah</b>' })}`, { enter: 'wipeU' });
-  // C — the facts as the archives keep them
-  const gi = p.id_('gi');
-  p.scene(facts - 0.2, chat - 0.2, `${H(p, 'The facts, as the archives keep them.', facts, { size: 76, y: 130 })}
-    ${prt(p, 'arps', archives - 0.2, { x: LX, y: 360, w: 560, rot: -3, caption: 'The National Archives, UK' })}
-    ${prt(p, 'looting', archives + 0.3, { x: 700, y: 420, w: 480, rot: 4 })}
-    ${manila(p, archives + 0.6, { x: 360, y: 640, w: 520, h: 300, label: 'GOLD COAST · 1947–1966', stampText: 'ARCHIVES', stampAt: archives + 1.0 })}`, { enter: 'wipeL' });
-  // the group: five members (phone info screen)
-  p.html.push(`<div id="${gi}" class="clip" data-start="${n3(chat - 0.3)}" data-duration="${n3(noside - chat + 1.0)}" data-track-index="7" style="position:absolute;left:${PHONE.x}px;top:${PHONE.y}px;width:${PHONE.w}px;height:${PHONE.h}px;z-index:700">
-    <div id="${gi}-f" class="ph" style="left:0;top:0"><div class="ph-body"></div><div class="ph-bez"></div><div class="ph-scr" style="background:#0B141A">
-      <div class="ph-island"></div><div class="ph-status"><div class="clk"><span style="opacity:1">10:17</span></div></div>
-      <div style="position:absolute;left:0;right:0;top:80px;text-align:center"><div style="width:140px;height:140px;border-radius:50%;background:#F3EBD7;padding:20px;margin:0 auto">${SYMBOL_SVG}</div>
-        <div style="font-size:34px;font-weight:600;margin-top:16px">GCP Team 🗞️</div><div style="font-size:19px;color:#8696A0;margin-top:6px">Group · 5 participants</div></div>
-      <div style="position:absolute;left:18px;right:18px;top:380px;background:#111B21;border-radius:18px;padding:6px 0">
-        ${[['Kofi', 'You · Editor', '#53BDEB'], ['Aba', 'The Restless', '#FFC86B'], ['Amo', 'The Discerning', '#C39BFF'], ['Baaba', 'The Ascendant', '#4FD1A5'], ['Kwame', 'The Combative', '#FF7C98']].map(([nm, tt, col], i) => { const id = `${gi}-m${i}`; p.tl.push(`tl.fromTo("#${id}", {x:120, opacity:0}, ${JSON.stringify({ x: 0, opacity: 1, ...spr('snappy') })}, ${n3(chat + 0.4 + i * 0.3)});`); fx(p, i % 2 ? 'wa-in2.wav' : 'wa-in.wav', chat + 0.4 + i * 0.3, -18);
-          return `<div id="${id}" style="display:flex;align-items:center;gap:16px;padding:12px 18px"><div style="width:56px;height:56px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#0B141A">${nm[0]}</div><div><div style="font-size:23px;font-weight:600">${nm}</div><div style="font-size:17px;color:#8696A0">${tt}</div></div></div>`; }).join('')}
-      </div><div class="ph-glass"></div><div class="ph-home"></div></div></div></div>`);
-  p.tl.push(`tl.fromTo("#${gi}-f", {y:1250, rotation:6}, ${JSON.stringify({ y: 0, rotation: -1.2, ...spr('heavy') })}, ${n3(chat - 0.3)});`);
-  p.tl.push(`tl.to("#${gi}-f", {y:1300, rotation:-9, duration:0.55, ease:"power3.in", immediateRender:false}, ${n3(noside + 0.2)});`);
-  p.sound('whoosh-1.mp3', chat - 0.35, -16); p.sound('whoosh-2.mp3', noside + 0.2, -18); p.ev(chat - 0.3);
-  p.phoneWin = [[n3(p.T0 + chat - 0.3), n3(p.T0 + noside + 0.8)]];
-  p.scene(chat - 0.2, noside - 0.15, `${H(p, 'And a group chat…', chat, { size: 92 })}
-    ${(() => { const id = p.id_('ck'); p.grow(id, refused, { from: 0.4, preset: 'heavy' }); return `<div id="${id}" style="position:absolute;left:${LX}px;top:320px">${tw(p, '…that refused to sleep.', refused + 0.1, 84, 'var(--red)', 18)}</div>`; })()}
-    ${stk(p, 'groupchat', chat + 0.4, { x: 640, y: 480, w: 420, rot: 4, life: 'bob' })}`, { enter: 'wipeL' });
-  // D — no side: the facts in order; you judge
-  p.scene(noside - 0.15, s.dur, `${H(p, 'I am not picking a side tonight.', noside, { size: 80, kicker: 'BEFORE WE START' })}
-    ${stack(p, [['1897', order, 'chip light'], ['1947', order + 0.25, 'chip light'], ['1957', order + 0.5, 'chip gold'], ['1966', order + 0.75, 'chip red']], { y: 360, pitch: 92 })}
-    ${stk(p, 'scales-balance', order + 0.6, { x: 480, y: 330, w: 420, rot: 2, life: 'sway', until: s.dur + 1 })}
-    <div style="position:absolute;left:${LX}px;top:760px;font-family:'Playfair Display',serif;font-weight:900;font-size:120px;color:var(--red)">${p.words(p.id_('w'), 'You judge.', judge, { stagger: 0.1 })}</div>`, { enter: 'wipeU' });
+  // B — the throne room: the empty carved chair, the bulb, the five gazettes; THE PAPER AND THE THRONE
+  p.scene(five - 0.3, noside - 0.2, `<div class="room"></div>
+    ${throneRoom(p, { x: 640, y: 0, w: 1180, h: 1000, on: five - 0.1, pushT0: five - 0.3, pushT1: s.dur })}
+    <div class="hl" style="left:${LX}px;top:150px;width:700px;color:#F3EBD7"><h1 style="font-size:86px;line-height:1.0">${p.words(p.id_('w'), 'The *Paper*', five + 0.1, { stagger: 0.08 })}</h1><h1 style="font-size:86px;line-height:1.0">${p.words(p.id_('w'), 'and the *Throne*', five + 0.5, { stagger: 0.08 })}</h1></div>
+    ${chip(p, '5 constitutions', five + 0.3, LX, 440, 'chip light sub-sm')}${chip(p, '5 coups that succeeded', coups, LX, 520, 'chip red sub-sm')}${chip(p, '1 question that will not go away', q, LX, 600, 'chip gold sub-sm')}
+    ${chip(p, 'a group chat · till 1:34 AM', chat, LX, 680, 'chip light sub-sm')}`, { bg: 'none', enter: 'iris', drift: 0 });
+  // C — I take no side; the papers on the table; you judge
+  p.scene(noside - 0.2, s.dur, `<div class="room"></div>
+    ${throneRoom(p, { x: 640, y: 0, w: 1180, h: 1000, on: 0, flicker: [noside + 0.2] })}
+    ${H(p, 'I take *no side* tonight.', noside, { size: 82, y: 110, w: 800, color: '#F3EBD7' })}
+    ${stk(p, 'scales-balance', noside + 0.8, { x: 420, y: 700, w: 280, rot: 2, life: 'sway', until: s.dur + 1 })}
+    <div style="position:absolute;left:${LX}px;top:430px">${tw(p, 'Papers on the table.', table, 56, '#E9C46A', 20)}</div>
+    <div style="position:absolute;left:${LX}px;top:520px;font-family:'Playfair Display',serif;font-weight:900;font-size:120px;color:#E9C46A">${p.words(p.id_('w'), 'You judge.', judge, { stagger: 0.1 })}</div>`, { bg: 'none', enter: 'push', drift: 0 });
   efx(p, 'bell.wav', judge + 0.4, -20);
   return p;
 }
@@ -604,11 +673,13 @@ export function welcome() {
 // ---------------------------------------------------------------------------
 // PINNED CARDS — each question lands as a big pinned message: frame assembles, kicker types, question rises, pin drops.
 const PINS = {
-  pinq1: { k: 'QUESTION ONE · PINNED 10:21 PM', q: 'What was here before them?', size: 160 },
-  pinq2: { k: 'QUESTION TWO · PINNED 10:33 PM', q: 'Who brought Nkrumah home?', size: 160 },
-  pinq3: { k: 'QUESTION THREE · PINNED 10:55 PM', q: 'Now, or in the shortest possible time?', size: 130 },
-  pinq4: { k: 'QUESTION FOUR · PINNED 11:31 PM', q: 'How did one die in the other’s prison?', size: 130 },
-  pinq5: { k: 'QUESTION FIVE · PINNED 12:14 AM', q: 'So who founded Ghana?', size: 170 },
+  pinq1: { k: 'QUESTION ONE · PINNED 9:58 PM', q: 'Why did Nkrumah do it?', size: 170 },
+  pinq2: { k: 'QUESTION TWO · PINNED 10:38 PM', q: 'How did the soldiers do it?', size: 150 },
+  pinq3: { k: 'QUESTION THREE · PINNED 11:09 PM', q: 'How do soldiers give power back?', size: 130 },
+  pinq4: { k: 'QUESTION FOUR · PINNED 11:52 PM', q: 'Why did 1979 fail?', size: 170 },
+  pinq5: { k: 'QUESTION FIVE · PINNED 12:09 AM', q: 'How did we get to 1992?', size: 160 },
+  pinq6: { k: 'QUESTION SIX · PINNED 12:24 AM', q: 'What if he never left?', size: 170 },
+  pinq7: { k: 'QUESTION SEVEN · PINNED 12:51 AM', q: 'Is democracy what Ghana needs?', size: 140 },
 };
 const pinned = (key) => () => {
   const s = SEGMENTS[key]; const p = new Part({ ...s }); p.mast = false; p.css.push(SP3_CSS);
@@ -627,46 +698,42 @@ const pinned = (key) => () => {
 };
 
 // ---------------------------------------------------------------------------
-// VERDICT? — 12:52 AM. Kwame types; the phone comes up close; his message lands.
+// VERDICT? — 1:31 AM. Kwame types; the phone comes up close; his message lands.
 export function askverdict() {
   const s = SEGMENTS.askverdict; const p = new Part({ ...s }); p.mast = false; p.css.push(SP3_CSS);
-  p.scene(0, s.dur, `<div class="room"></div>`, { bg: 'none', enter: 'iris', drift: 0 });
-  const ph = new Phone(p, { pinned: 'So who founded Ghana?', enter: 0.0, clock0: '12:52', x: 710, y: 25, rot: 0,
-    prior: [{ who: 'Kwame', text: 'so even Nigerians are in our palava now 😂', time: '12:31 am' }] });
-  ph.typing('Kwame', 0.4, 1.5);
-  ph.msg({ who: 'Kwame', text: 'Ok Editor. No dodging. Verdict?', time: '12:52 am', at: 1.5 });
-  ph.focus(1.6, 1.2, { s: 1.12, dx: 0, dy: 20 });
+  p.scene(0, s.dur, `<div class="room"></div>${throneRoom(p, { x: 40, y: 0, w: 1180, h: 1000, years: [1992], on: 0.1, flicker: [1.6] })}`, { bg: 'none', enter: 'iris', drift: 0 });
+  const ph = new Phone(p, { pinned: 'Is democracy what Ghana needs?', enter: 0.0, clock0: '1:31', x: PHONE.x, y: PHONE.y, rot: -1.2, zoomHold: 1.4,
+    prior: [{ who: 'Aba', text: 'last one. is democracy even the answer for us, or just the answer the donors liked?', time: '12:51 am' }] });
+  ph.typing('Kwame', 0.4, 1.8);
+  ph.msg({ who: 'Kwame', text: 'Editor. Verdict.', time: '1:31 am', at: 1.8 });
   ph.build();
   fx(p, 'clock.wav', 0.1, -22, s.dur);
-  p.phoneWin = [];
   return p;
 }
 
-// SIGN-OFF — 12:57–12:58 AM: Baaba, Kofi says goodnight, four 🙏🏾.
+// SIGN-OFF — 1:33–1:34 AM: Baaba, Kofi says goodnight, four 🙏🏾.
 export function signoff() {
   const s = SEGMENTS.signoff; const p = new Part({ ...s }); p.mast = false; p.css.push(SP3_CSS);
-  p.scene(0, s.dur, `<div class="room"></div>`, { bg: 'none', enter: 'iris', drift: 0 });
-  const ph = new Phone(p, { pinned: 'So who founded Ghana?', enter: 0.0, exit: s.dur - 0.7, clock0: '12:57', x: 710, y: 25, rot: 0,
-    prior: [{ who: 'Kwame', text: 'Ok Editor. No dodging. Verdict?', time: '12:52 am' }] });
-  ph.msg({ who: 'Baaba', text: 'Founder. Founders. The facts don’t care 😌', time: '12:57 am', at: 0.5 });
-  ph.msg({ who: 'Kofi', text: 'Read both. Judge for yourselves. Goodnight, squad.', time: '12:58 am', at: 1.7 });
-  ['Aba', 'Baaba', 'Kwame', 'Amo'].forEach((w, i) => ph.msg({ who: w, text: '🙏🏾', time: '12:58 am', at: 3.0 + i * 0.32 }));
+  p.scene(0, s.dur, `<div class="room"></div>${throneRoom(p, { x: 40, y: 0, w: 1180, h: 1000, years: [1992], on: 0 })}`, { bg: 'none', enter: 'cut', drift: 0 });
+  const ph = new Phone(p, { pinned: 'Is democracy what Ghana needs?', enter: 0.0, exit: s.dur - 0.7, clock0: '1:33', x: PHONE.x, y: PHONE.y, rot: -1.2, zoomHold: 2.0,
+    prior: [{ who: 'Kwame', text: 'Editor. Verdict.', time: '1:31 am' }] });
+  ph.msg({ who: 'Baaba', text: 'the chair is temporary. the paper lasts as long as we keep it.📜', time: '1:33 am', at: 0.5 });
+  ph.msg({ who: 'Kofi', text: 'Read all five. Judge for yourselves. Goodnight, squad.', time: '1:34 am', at: 1.9 });
+  ['Aba', 'Baaba', 'Kwame', 'Amo'].forEach((w, i) => ph.msg({ who: w, text: '🙏🏾', time: '1:34 am', at: 3.2 + i * 0.32 }));
   ph.build();
-  p.phoneWin = [];
   return p;
 }
 
 // ---------------------------------------------------------------------------
-// CLOSE — Kofi's closing line over the closing card, the Nest named; then COMBO2, then black.
+// CLOSE — the chat fades; the 1992 gazette alone on the table, the chair empty, the bulb clicks off. (No Nest scene.)
 export function close() {
   const [p, c, s] = make('close'); p.mast = false; p.css.push(SP3_CSS);
   const nest = cs(c, 'back at the nest'), cheers = cs(c, 'cheers');
-  p.scene(0, s.dur, `${frameCard(p, 0.0, { stampText: 'SPECIAL No. 5' })}
-    <div style="position:absolute;left:110px;top:296px">${p.typed('THIS HAS BEEN', 0.1, { cps: 22, cls: 'tw' }).replace('class="tw"', 'class="tw" style="font-size:40px"')}</div>
-    <div class="hl" style="left:110px;top:370px;width:1150px"><h1 style="font-size:150px;line-height:1.0">${p.words(p.id_('w'), 'A Gold Coast Palava Special', 0.4, { stagger: 0.09 })}</h1></div>
-    <div class="hl" style="left:110px;top:720px;width:1150px"><div class="sub" style="font-size:52px;margin-top:0;color:var(--ink)">${p.words(p.id_('w'), 'We will meet you back at the Nest. *Cheers.*', nest - 1.2, { stagger: 0.08 })}</div></div>
-    ${p.print(NEST, nest - 0.2, { x: 1270, y: 330, w: 540, rot: 3, caption: 'The Nest · 266 Sandpiper Loop' })}`, { bg: 'paper', enter: 'wipeU', drift: 0.025 });
-  fx(p, path.join(PSFX, 'heavy-swoosh.mp3'), -0.15, -8);
+  const off = Math.min(s.dur - 0.5, cheers + 0.9);
+  p.scene(0, s.dur, `<div class="room"></div>
+    ${throneRoom(p, { x: 40, y: 0, w: 1180, h: 1000, years: [1992], on: 0, off, pushT0: 0, pushT1: s.dur })}
+    <div style="position:absolute;left:${LX + 560}px;top:230px">${p.typed('A GOLD COAST PALAVA SPECIAL', 0.5, { cps: 20, cls: 'tw' }).replace('class="tw"', 'class="tw" style="font-size:50px;color:#F3EBD7"')}</div>
+    <div class="hl" style="left:${LX + 560}px;top:320px;width:700px;color:#F3EBD7"><div class="sub" style="font-size:46px;color:#E9C46A">${p.words(p.id_('w'), 'Back at the Nest. *Cheers.*', nest - 0.5, { stagger: 0.08 })}</div></div>`, { bg: 'none', enter: 'cut', drift: 0 });
   efx(p, 'bell.wav', cheers, -20);
   return p;
 }
@@ -683,20 +750,20 @@ export function outro() {
   return p;
 }
 
-// COMBO3 — THE COLOPHON, one block at a time, in silence, then black.
+// COMBO3 — THE COLOPHON, one block at a time, in silence, then black. (Always included, even when a script says none.)
 const COLOPHON = [
-  ['THE COLOPHON', ['SPECIAL No. 5', 'THE MEN WHO FOUNDED GHANA: NKRUMAH AND DANQUAH']],
+  ['THE COLOPHON', ['SPECIAL No. 5', 'THE PAPER AND THE THRONE: GHANA’S CONSTITUTIONS, 1960–1992, AND THE COUPS BETWEEN THEM']],
   ['CORRECTIONS &amp; CLARIFICATIONS', ['NONE THIS SPECIAL.']],
-  ['SOURCES &amp; FURTHER READING', ['J. B. DANQUAH. “NEW GHANA”. 1934.', 'MINISTRY OF INFORMATION. THE REBIRTH OF GHANA: THE END OF TYRANNY. 1966.', 'PREVENTIVE DETENTION ACT, 1958 · PUBLIC HOLIDAYS ACTS, 2019 AND 2025.', 'YAW ANOKYE FRIMPONG, GHANAWEB, 2024 · NII MOI THOMPSON, CITINEWSROOM, 2023.', 'CITINEWSROOM · GRAPHIC ONLINE · ASAASE RADIO · THE SPEARHEAD.']],
+  ['SOURCES &amp; FURTHER READING', ['CONSTITUTION OF THE REPUBLIC OF GHANA, 1960 · CONSTITUTION (AMENDMENT) ACT, 1964 (ACT 224).', 'N.L.C.D. 406 (1969) · CONSTITUTION OF 1979 AND A.F.R.C.D. 24 · CONSTITUTION OF 1992.', 'TIME, 14 FEBRUARY 1964 · K. NKRUMAH, DARK DAYS IN GHANA · BRITANNICA.', 'AFRICAN ELECTIONS DATABASE · GHANAWEB · MODERNGHANA · UNIVERSITY OF SUSSEX LIBRARY.']],
   ['THE MASTHEAD', ['<span class="dl"><b>EDITOR</b><i></i><b>KOFI</b></span>', '<span class="dl"><b>THE RESTLESS</b><i></i><b>ABA</b></span>', '<span class="dl"><b>THE ASCENDANT</b><i></i><b>BAABA</b></span>', '<span class="dl"><b>THE COMBATIVE</b><i></i><b>KWAME</b></span>', '<span class="dl"><b>THE DISCERNING</b><i></i><b>AMO</b></span>']],
   ['PRODUCTION', ['WRITTEN, EDITED AND NARRATED BY JOSHUA HORLORTU', 'THEME MUSIC BY GONJE GROUP, LEGON']],
-  ['FINE PRINT', ['THE NEST NEWSROOM AND THE GCP TEAM CHAT ARE FICTIONAL DEVICES.', 'PRINTED AT THE NEST, 266 SANDPIPER LOOP, ONIPA ENCLAVE.', '© 2026 GOLD COAST PALAVA.']],
+  ['FINE PRINT', ['THE GCP TEAM CHAT IS A FICTIONAL DEVICE.', 'RECONSTRUCTIONS ARE LABELLED. ARCHIVAL IMAGES ARE CREDITED IN THE DESCRIPTION.', '© 2026 GOLD COAST PALAVA.']],
 ];
 export function credits() {
   const s = SEGMENTS.credits; const p = new Part({ ...s }); p.mast = false;
   p.css.push(`.colo { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; }
     .colo .slot { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); display:flex; justify-content:center; overflow:hidden; padding:6px 0; }
-    .colo .blk { width:1000px; }
+    .colo .blk { width:1200px; }
     .colo h4 { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:19px; letter-spacing:.26em; color:var(--red); margin-bottom:10px; }
     .colo p { font-family:'Playfair Display',serif; font-size:21px; line-height:1.45; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; }
     .colo .dl { display:flex; align-items:baseline; gap:8px; width:480px; margin:0 auto; position:static; border:0; padding:0; background:none; color:var(--ink); font-family:'Playfair Display',serif; letter-spacing:.06em; }
@@ -718,8 +785,9 @@ export function credits() {
   return p;
 }
 
-export const BUILDERS = { cold, combo1: combo, welcome, pinq1: pinned('pinq1'), pinq2: pinned('pinq2'), pinq3: pinned('pinq3'), pinq4: pinned('pinq4'), pinq5: pinned('pinq5'), askverdict, signoff, close, outro, credits };
+export const BUILDERS = { cold, combo1: combo, welcome, pinq1: pinned('pinq1'), pinq2: pinned('pinq2'), pinq3: pinned('pinq3'), pinq4: pinned('pinq4'), pinq5: pinned('pinq5'), pinq6: pinned('pinq6'), pinq7: pinned('pinq7'), askverdict, signoff, close, outro, credits };
 const svgw = (inner) => `<svg style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">${inner}</svg>`;
 export const HELPERS = { svgw, make, cs, fx, efx, e5, H, chip, stack, stk, prt, nameCard, card, quote, dateline, counter, bigCount, away, strikeWord, sceneP, kick, LX, LW, SP3_CSS, Phone, PHONE, n3, spr, MEDIA, SFX, ED1SFX, ED2SFX, ED4SFX, PSFX, NEST, ART, rclip,
-  ghanaFlag, manila, people, clipping, docTyped, nameBox, mapCard, at_, tw, bubble, time, PLACE, CHAT0,
-  bed, scape, bang, img, face, pcard, rsign, archive, still, ghana, ALLC, seats, bars, cal, apos, xpost, topple, torn, bonfire, marchers, flash, shake, sky, film82, prisonWall, crowdStrip, soldier, palm, beats, svgMan };
+  ghanaFlag, manila, people, clipping, docTyped, nameBox, mapCard, at_, tw, bubble, time, PLACE, SEGMENTS,
+  bed, scape, bang, img, face, pcard, rsign, archive, still, ghana, ALLC, seats, bars, cal, apos, xpost, topple, torn, bonfire, marchers, flash, shake, sky, film82, prisonWall, crowdStrip, soldier, palm, beats, svgMan,
+  flagSvg, rippleFlag, throneRoom, gazettePage, coupMap, recon, FLAGC, frameCard, projection, countryPath };

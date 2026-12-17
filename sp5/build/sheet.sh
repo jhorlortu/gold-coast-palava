@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: sheet.sh <section> <name> t1 t2 ... -> scratch snaps/<name>.jpg (2 columns, in time order)
-S=/tmp/claude-0/-home-user-gold-coast-palava/8457cd11-982f-5ad7-8d97-dbe110fd4db8/scratchpad/snaps; mkdir -p $S
+S=/tmp/claude-0/s/780971205125/scratchpad/snaps; mkdir -p $S
 sec=$1; name=$2; shift 2
 rm -f $S/_${name}-*.png
 node /home/user/gcp/sp5/build/snap.cjs $sec $S/_${name}.png "$@"

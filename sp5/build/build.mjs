@@ -39,7 +39,13 @@ for (const id of ids.length ? ids : Object.keys(BUILDERS)) {
   console.log(`${id}: ${part.dur}s, ${sfx.length} sfx${g ? `, ${g.events} events, longest gap ${g.worst}s @${g.at}` : ''} (lint ok)`);
   if (render) {
     const t = Date.now();
-    execFileSync('node', [HF, 'render', dir, '-o', path.join(OUT, 'renders', `${id}.mp4`), '--fps', '30', '--quality', quality, ...(end ? ['--end', end] : [])], { stdio: 'ignore', env: { ...process.env, DO_NOT_TRACK: '1', CI: '1' } });
+    const outp = path.join(OUT, 'renders', `${id}.mp4`);
+    let ok = false, errTxt = '';
+    for (let a = 0; a < 3 && !ok; a++) {
+      try { execFileSync('node', [HF, 'render', dir, '-o', outp, '--fps', '30', '--quality', quality, ...(end ? ['--end', end] : [])], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, DO_NOT_TRACK: '1', CI: '1' } }); ok = true; }
+      catch (e) { errTxt = String(e.stderr || e.message).slice(-1500); console.log(`  render attempt ${a + 1} failed: ${errTxt}`); }
+    }
+    if (!ok) throw new Error(`${id}: render failed`);
     console.log(`  rendered in ${((Date.now() - t) / 1000).toFixed(0)}s`);
   }
 }
