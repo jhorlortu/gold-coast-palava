@@ -1,0 +1,130 @@
+[
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 89.47,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 92.47,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 226.54,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 229.54,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 298.77,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 301.77,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 425.99,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 428.99,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 464.37,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 467.37,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 528.97,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 531.97,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 583.82,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 586.82,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/riser.wav",
+  "T": 631.4,
+  "db": -15,
+  "len": 3.0,
+  "fadein": 0.5,
+  "fade": 0.1
+ },
+ {
+  "file": "/home/user/gcp/sp5/work/score/hit.wav",
+  "T": 634.4,
+  "db": -11,
+  "len": 2.8,
+  "fadein": 0.01,
+  "fade": 1.6
+ }
+]

@@ -1,8 +1,8 @@
 # raw/ -> real/<key>.jpg: historical photos to black-and-white with local contrast restored (faded scans), modern ones
 # kept in colour with a light lift; everything capped at 1200 px wide.
 import os, cv2, numpy as np
-R = "/home/user/gcp/sp4/media/raw"; O = "/home/user/gcp/sp4/media/real"
-COLOUR = {"afenyo", "mahama", "nana", "hundeyin", "knust", "memorialpark", "monument", "bigsix-statue", "bigsix-plaques", "danquah-circle",
+R = "/home/user/gcp/sp5/media/raw"; O = "/home/user/gcp/sp5/media/real"
+COLOUR = {"bawumia", "blackstar", "rawlings98", "afenyo", "mahama", "nana", "hundeyin", "knust", "memorialpark", "monument", "bigsix-statue", "bigsix-plaques", "danquah-circle",
           "cedi10", "indep-arch", "cpp-logo", "saltpond", "castle", "memorial48", "nkrumah-time", "nkrumah-stamp57", "stamp-overprint",
           "three-busts", "adjetey", "attipoe", "paagrant-2", "danquah-bust", "bronzehead", "nsawam-road", "jamesfort", "danquah-2"}
 FADED = {"danquah-portrait", "akoadjei", "looting", "looting-2", "utc", "lincoln", "obetsebi", "nkrumah-1942"}

@@ -1,6 +1,6 @@
 # Download images through thumb.php only (no API calls; the API rate-limits this host). Tries 1280, then 960, 800, 500 px.
 import json, sys, time, urllib.request, urllib.parse, os
-D = "/home/user/gcp/sp4/media/raw"; os.makedirs(D, exist_ok=True)
+D = "/home/user/gcp/sp5/media/raw"; os.makedirs(D, exist_ok=True)
 H = {"User-Agent": "gcp-research/1.0"}
 L = json.load(open(sys.argv[1]))
 for key, (wiki, f) in L.items():
