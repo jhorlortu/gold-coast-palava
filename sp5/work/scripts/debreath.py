@@ -8,25 +8,50 @@ x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",src,"-ac","1","-ar"
 h = SR // 100; n = len(x) // h
 db = 20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1)) + 1e-9)
 c = (db > -54) & (db < -30); runs = []; i = 0
-SIL = -50
+SIL = -52
+def silent_before(i, frames=8):   # >= 100 ms of true silence right before the run: it cannot be the end of a word
+    return i >= frames and db[i-frames:i].max() <= SIL
+def silent_after(j, frames=8):
+    return j + frames <= n and db[j:j+frames].max() <= SIL
 while i < n:
     if c[i]:
         j = i
         while j < n and c[j]: j += 1
         d = (j - i) / 100
-        pre = db[max(0,i-4):i].min() if i else -99; post = db[j:j+4].min() if j < n else -99
-        pre_sil, post_sil = pre <= SIL, post <= SIL
-        pre_sp = db[max(0,i-6):i].max() > -30; post_sp = db[j:j+6].max() > -30
+        post_sp = db[j:j+4].max() > -30
         ok = False
-        if 0.07 <= d <= 0.9:
-            if pre_sil and post_sp: ok = d >= 0.18                      # inhale before a phrase
-            elif pre_sil and post_sil: ok = d >= 0.14                        # isolated sniff / breath
-            elif pre_sp and post_sil: ok = d >= 0.25                     # long exhale (short ones are word tails)
-        if ok: runs.append((i/100, j/100, d))
+        if 0.14 <= d <= 0.9 and silent_before(i):
+            if post_sp: ok = True                         # inhale before a phrase (silence before it, speech right after)
+            elif silent_after(j): ok = True               # isolated breath / sniff in a pause
+        # NO exhale rule and nothing that touches the end of a word: soft final consonants and trailing vowels sit at the same
+        # level as a breath (v1 muted them, which clipped sentence endings).
+        if ok: runs.append((i/100, j/100 - (0.05 if post_sp else 0), d))   # keep the last 50 ms: a soft word onset (f, h, th)
         i = j
     else: i += 1
+# Pass 2 (safe): residual breath noise sitting in the MIDDLE of a pause. Only frames at least 200 ms after the last loud
+# frame (> -30 dB) and 200 ms before the next one are touched, so no word ending or onset can be reached.
+loud = db > -30
+after_end = np.zeros(n, bool); before_on = np.zeros(n, bool)
+last = -10**9
+for k in range(n):
+    if loud[k]: last = k
+    after_end[k] = (k - last) < 20                       # within 200 ms after speech
+nxt = 10**9
+for k in range(n - 1, -1, -1):
+    if loud[k]: nxt = k
+    before_on[k] = (nxt - k) < 20                        # within 120 ms before speech
+mid = (~after_end) & (~before_on) & (db > -62)
+m = 0; k = 0
+while k < n:
+    if mid[k]:
+        j = k
+        while j < n and mid[j]: j += 1
+        if j - k >= 6:
+            runs.append((k/100, j/100, (j-k)/100)); m += 1
+        k = j
+    else: k += 1
 # merge chains of runs separated by < 60 ms (a breath that dips in the middle)
-g = np.ones(len(x), np.float32); att = 10 ** (-32/20); ramp = int(0.012*SR)
+g = np.ones(len(x), np.float32); att = 10 ** (-18/20); ramp = int(0.012*SR)
 for a, b, d in runs:
     s, e = int(a*SR) - ramp, int(b*SR) + ramp
     env = np.full(e - s, att, np.float32); env[:ramp] = np.linspace(1, att, ramp); env[-ramp:] = np.linspace(att, 1, ramp)
