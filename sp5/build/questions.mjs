@@ -141,7 +141,7 @@ export function q2() {
     ${chip(p, 'men of the Kumasi garrison', six + 0.4, 760, 520, 'chip light')}
     ${quote(p, 'ordered south “on manoeuvres”', manoeuvres - 0.3, { who: 'BY NKRUMAH’S OWN LATER ACCOUNT', x: 760, y: 650, w: 440, size: 40 })}`, { enter: 'wipeL' });
   dark(p, dawn - 0.25, flagstaff - 0.25, `${sky('#0B0A12', '#1A1424', '#3A2218')}${marchers(p, dawn - 0.2, flagstaff, { n: 9, y: 520, h: 420 })}
-    ${dateline(p, 'ACCRA · THURSDAY, 24 FEBRUARY 1966 · BEFORE DAWN', dawn, { y: 90, size: 40 })}
+    ${dateline(p, 'ACCRA · THURSDAY, 24 FEBRUARY 1966 · BEFORE DAWN', dawn, { y: 100, size: 40 })}
     ${person(p, kotoka - 0.2, { x: LX, y: 190, w: 340, vert: true, key: 'kotoka', name: 'Col. Emmanuel Kotoka', meta: 'THE KUMASI-BASED COLONEL' })}
     ${person(p, afrifa - 0.2, { x: LX + 360, y: 190, w: 340, vert: true, key: 'afrifa', name: 'Maj. Akwasi Afrifa', meta: 'MAJOR' })}
     ${person(p, harlley - 0.4, { x: LX + 720, y: 190, w: 340, vert: true, key: 'harlley', name: 'John Harlley', meta: 'THE POLICE CHIEF' })}
@@ -153,7 +153,7 @@ export function q2() {
     ${face(p, 'zhou', zhou - 0.2, { x: LX, y: 230, w: 400, rot: -3, cap: 'Premier Zhou Enlai' })}
     ${chip(p, 'waiting on the tarmac', tarmac, 640, 300, 'chip light')}
     ${chip(p, 'for a president with no country to govern', tarmac + 1.6, 640, 400, 'chip red sub-sm')}`, { enter: 'wipeU' });
-  sceneP(p, onepc - 0.25, feb28 - 0.25, `${at_(LX, 62, kick(p, 'THE 1% — A DETAIL FEW KNOW', onepc - 0.1))}
+  sceneP(p, onepc - 0.25, feb28 - 0.25, `${at_(LX, 80, kick(p, 'THE 1% — A DETAIL FEW KNOW', onepc - 0.1))}
     ${H(p, 'Afrifa was due *in court* the next morning.', onepc + 0.2, { size: 76, y: 130, w: 1050 })}
     ${cal(p, court - 0.2, { x: LX, y: 440, month: 'FEBRUARY', day: '25', note: 'court-martial', rot: -3, w: 300 })}
     ${person(p, court + 0.2, { x: 520, y: 470, w: 640, key: 'afrifa', name: 'Maj. Akwasi Afrifa', meta: 'DUE · COURT-MARTIAL · INSUBORDINATION', red: true })}
@@ -162,7 +162,7 @@ export function q2() {
     <div style="position:absolute;left:${LX + 60}px;top:300px">${flagSvg(480, { mid: 'white', id: 'band28' })}</div>
     ${(() => { p.tl.push(`tl.to(".band28", {fill:"${FLAGC.gold}", duration:0.4, ease:"none", immediateRender:false}, ${n3(stripe)});`); p.ev(stripe); return ''; })()}
     ${p.stamp('GOLD BACK', stripe + 0.5, { x: LX + 560, y: 420, rot: -8, size: 64 })}`, { enter: 'wipeU' });
-  sceneP(p, meanwhile - 0.25, s.dur, `${at_(LX, 62, kick(p, 'MEANWHILE · 1966', meanwhile))}
+  sceneP(p, meanwhile - 0.25, s.dur, `${at_(LX, 80, kick(p, 'MEANWHILE · 1966', meanwhile))}
     ${face(p, 'mao', mao - 0.3, { x: LX, y: 200, w: 340, rot: -3, cap: 'Mao Zedong · the Cultural Revolution loomed' })}
     ${face(p, 'sukarno', suk - 0.2, { x: LX + 520, y: 260, w: 340, rot: 3, cap: 'Sukarno · Indonesia' })}
     ${chip(p, 'another founding president', suk + 0.4, LX, 800, 'chip light')}${chip(p, 'handing power to his generals', gen, LX + 20, 890, 'chip red')}`, { enter: 'wipeL' });
@@ -198,7 +198,7 @@ export function q3() {
     ${chip(p, 'soldiers keep making decrees until the new Parliament sat', y69 + 1.6, LX, 820, 'chip red sub-sm')}`, { enter: 'wipeL' });
   dark(p, last - 0.25, answered - 0.25, `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,#2A221A 0%,#120E0B 70%)"></div>
     ${throneRoom(p, { x: 720, y: 60, w: 560, h: 760, on: last, slide: [[1960, last + 2.0]], years: [1960, 1964, 1969, 1979, 1992] })}
-    ${dateline(p, 'ACCRA · 30 SEPTEMBER 1969', sep30, { y: 70, size: 44 })}
+    ${dateline(p, 'ACCRA · 30 SEPTEMBER 1969', sep30, { y: 100, size: 44 })}
     ${gazettePage(p, last + 0.4, { x: LX - 20, y: 190, w: 780, title: 'N.L.C.D. 406 · 1969', sub: 'NATIONAL LIBERATION COUNCIL DECREE', size: 27, lines: [
       ['All Decrees… are hereby confirmed', true, confirmed + 0.1],
       ['Presidential Commission', true, commission - 0.2, 'red'],
@@ -267,7 +267,7 @@ export function q4() {
       ['Art. 1 · every citizen may RESIST', true, resist + 0.1]] })}
     ${bigCount(p, lasted - 0.1, 27, { x: LX, y: 640, size: 170, color: '#E9C46A', dur: 0.9, fmt: false, suffix: ' months' })}`, { enter: 'wipeL' });
   sceneP(p, dec31 - 0.25, s.dur, `${dateline(p, '31 DECEMBER 1981', dec31, { y: 130, size: 56 })}
-    ${face(p, 'rawlings98', back - 0.4, { x: LX, y: 280, w: 380, rot: -3, cap: 'Jerry John Rawlings' })}
+    ${face(p, 'rawlings81', back - 0.4, { x: LX, y: 250, w: 380, rot: -3, cap: 'Jerry John Rawlings · 1981' })}
     ${p.stamp('RAWLINGS CAME BACK', back + 0.1, { x: 540, y: 400, rot: -5, size: 50 })}
     ${chip(p, 'the right to resist', back + 1.3, 540, 560, 'chip red sub-sm')}
     ${chip(p, 'and the paper fell', back + 2.0, 540, 650, 'chip red sub-sm')}`, { enter: 'wipeU' });
@@ -334,8 +334,8 @@ export function q6() {
   sceneP(p, 0, houph - 0.25, `${time(p, '12:24 AM')}
     ${nameCard(p, kwame - 0.1, { y: 290, role: 'IN THE CHAT · THE COMBATIVE', name: 'Kwame' })}
     ${H(p, 'The *forbidden* question.', kwame + 0.5, { size: 96, y: 560 })}`, { enter: 'cut' });
-  sceneP(p, houph - 0.25, bur - 0.25, `<div class="tw" style="position:absolute;left:${LX}px;top:60px;font-size:44px">${p.typed('NEXT DOOR · THE LONG REIGNS', houph - 0.2, { cps: 22, cls: 'tw' })}</div>
-    ${coupMap(p, houph - 0.2, { y: 130, w: 1060, h: 560, marks: [['Côte d\'Ivoire', y33, '33 YEARS', '#E7C97F'], ['Togo', y38, '38 YEARS', '#E7C97F']] })}
+  sceneP(p, houph - 0.25, bur - 0.25, `<div class="tw" style="position:absolute;left:${LX}px;top:92px;font-size:44px">${p.typed('NEXT DOOR · THE LONG REIGNS', houph - 0.2, { cps: 22, cls: 'tw' })}</div>
+    ${coupMap(p, houph - 0.2, { y: 160, w: 1060, h: 560, marks: [['Côte d\'Ivoire', y33, '33 YEARS', '#E7C97F'], ['Togo', y38, '38 YEARS', '#E7C97F']] })}
     ${face(p, 'houphouet', houph, { x: LX, y: 640, w: 200, rot: -3, cap: 'Houphouët-Boigny' })}
     ${chip(p, '→ 1999 coup', six, 360, 700, 'chip red sub-sm')}${chip(p, '→ 2002 civil war', war, 360, 780, 'chip red sub-sm')}
     ${face(p, 'eyadema', eya, { x: 660, y: 640, w: 200, rot: 3, cap: 'Eyadéma' })}
@@ -365,14 +365,14 @@ export function q7() {
   sceneP(p, 0, forc - 0.25, `${time(p, '12:51 AM')}
     ${nameCard(p, aba - 0.1, { y: 290, role: 'IN THE CHAT · THE RESTLESS', name: 'Aba' })}
     ${H(p, 'The hardest one *for last.*', aba + 0.5, { size: 96, y: 560 })}`, { enter: 'cut' });
-  sceneP(p, forc - 0.25, against - 0.25, `${at_(LX, 62, kick(p, 'THE CASE FOR', forc))}
+  sceneP(p, forc - 0.25, against - 0.25, `${at_(LX, 80, kick(p, 'THE CASE FOR', forc))}
     ${H(p, 'Power changed hands *four times.*', forc + 0.2, { size: 66, y: 150, w: 1050 })}
     ${['2000', '2008', '2016', '2024'].map((y_, i) => chip(p, y_, [y2000, y2008, y2016, y2024][i], LX + i * 220, 330, 'chip gold')).join('')}
     ${face(p, 'bawumia', conceded - 0.3, { x: LX, y: 430, w: 260, rot: -3, cap: 'Bawumia concedes · 8 Dec 2024' })}
     ${chip(p, 'the morning after the vote', conceded, 460, 480, 'chip light')}
     ${(() => { const id = p.id_('bb'); p.grow(id, outlived - 0.1, { from: 0.6 }); return `<div id="${id}" style="position:absolute;left:460px;top:580px;width:700px"><div class="mono" style="font-size:22px;color:var(--red);font-weight:700;letter-spacing:.14em">THE FOURTH REPUBLIC · 33.9 YEARS</div><div style="height:46px;margin:8px 0;width:${Math.round(700 * 13.6 / 33.9)}px;background:#BDB59E;border:4px solid var(--ink)"></div><div class="mono" style="font-size:20px">all four earlier constitutions together · 13.6</div><div style="height:46px;margin:8px 0;width:700px;background:#1F6B3A;border:4px solid var(--ink)"></div></div>`; })()}
     ${chip(p, 'about two and a half times over', times, 460, 840, 'chip gold sub-sm')}`, { enter: 'wipeU' });
-  sceneP(p, against - 0.25, pndc - 0.25, `${at_(LX, 62, kick(p, 'THE CASE AGAINST · ITS OWN CRITICS', against))}
+  sceneP(p, against - 0.25, pndc - 0.25, `${at_(LX, 80, kick(p, 'THE CASE AGAINST · ITS OWN CRITICS', against))}
     ${stack(p, [['a winner-takes-all presidency', winner, 'chip red'], ['most ministers drawn from Parliament', ministers, 'chip light'], ['disputed elections settled in court', disputed, 'chip light'], ['patronage', patronage, 'chip light'], ['a return to the IMF · 2023', imf, 'chip gold']], { y: 220, pitch: 104 })}
 `, { enter: 'wipeL' });
   sceneP(p, pndc - 0.25, s.dur, `${H(p, 'The PNDC’s model is *not all gone.*', pndc, { size: 66, y: 130, w: 1050 })}
@@ -393,7 +393,7 @@ export function verdict() {
     temp = t('made the chair temporary'), kept = t('everyone has kept it'), enough = t('whether it is good enough'), open = t('keep it in the open');
   p.scene(0, s.dur, `<div class="room"></div>
     ${throneRoom(p, { x: -200, y: 0, w: 1180, h: 1000, on: 0.2, slide: [[1960, fell + 1.4], [1964, fell + 1.6], [1969, y1969 + 0.3], [1979, y1969 + 1.5]], flicker: [thrones, temp] , pushT0: 0, pushT1: s.dur })}
-    ${at_(LX + 560, 62, kick(p, 'THE VERDICT THE RECORD ALLOWS', allows))}
+    ${at_(LX + 560, 80, kick(p, 'THE VERDICT THE RECORD ALLOWS', allows))}
     <div class="hl" style="left:${LX + 560}px;top:150px;width:720px;color:#F3EBD7"><h1 style="font-size:64px;line-height:1.02">${p.words(p.id_('w'), 'The paper that put one man above it *fell.*', fell, { stagger: 0.06 })}</h1></div>
     ${chip(p, 'and so did every throne the soldiers sat on', thrones, LX + 560, 400, 'chip red sub-sm')}
     ${chip(p, '1969 and 1979 — two good papers — fell too', good, LX + 560, 490, 'chip light sub-sm')}

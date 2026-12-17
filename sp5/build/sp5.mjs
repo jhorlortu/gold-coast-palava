@@ -150,7 +150,7 @@ const time = (p, text, at = 0.3) => at_(LX, 150, tw(p, text, at, 84, 'var(--red)
 // ---------------------------------------------------------------------------
 // Special No. 3 kit: the manila file, the stamps, the redacted list, the plane, the people grid, maps, documents.
 /** small flags, drawn */
-const ghanaFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)"><rect width="300" height="67" fill="#CE1126"/><rect y="67" width="300" height="66" fill="#FCD116"/><rect y="133" width="300" height="67" fill="#006B3F"/><path d="M150.0,71.0 L156.5,91.0 L177.6,91.0 L160.5,103.4 L167.0,123.5 L150.0,111.1 L133.0,123.5 L139.5,103.4 L122.4,91.0 L143.5,91.0z" fill="#000"/></svg>`;
+const ghanaFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)"><rect width="300" height="67" fill="#CE1126"/><rect y="67" width="300" height="66" fill="#FCD116"/><rect y="133" width="300" height="67" fill="#006B3F"/><path d="M150.0,76.5 L155.8,94.4 L174.7,94.4 L159.4,105.6 L165.3,123.5 L150.0,112.4 L134.7,123.5 L140.6,105.6 L125.3,94.4 L144.2,94.4z" fill="#000"/></svg>`;
 const usFlag = (w = 300) => `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;box-shadow:0 18px 30px -12px rgba(40,25,10,.45)">${Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 200 / 13).toFixed(2)}" width="300" height="${(200 / 13).toFixed(2)}" fill="${i % 2 ? '#FFFFFF' : '#B22234'}"/>`).join('')}<rect width="130" height="${(7 * 200 / 13).toFixed(2)}" fill="#3C3B6E"/>${Array.from({ length: 30 }, (_, i) => `<circle cx="${12 + (i % 6) * 21 + (Math.floor(i / 6) % 2) * 10}" cy="${12 + Math.floor(i / 6) * 19}" r="3.2" fill="#fff"/>`).join('')}</svg>`;
 const HEART = (w = 120, col = '#A4241B') => `<svg width="${w}" height="${w}" viewBox="0 0 100 100"><path d="M50 88C18 64 6 46 10 30c4-16 26-22 40-4 14-18 36-12 40 4 4 16-8 34-40 58z" fill="${col}" stroke="#1A1612" stroke-width="5" stroke-linejoin="round"/></svg>`;
 /** the manila file: back, tab, front cover with a label and the red CONFIDENTIAL stamp; it can open (front tilts down) */
@@ -445,7 +445,7 @@ export const FLAGC = { red: '#CE1126', gold: '#FCD116', green: '#006B3F', white:
 /** the Ghana tricolour (mid = gold | white), optionally greyscale for an archive photograph; the band can change on cue */
 const flagSvg = (w = 300, { mid = 'gold', grey = false, id = null } = {}) => {
   const c = grey ? { red: '#4A4A4A', gold: '#B8B8B8', green: '#7A7A7A', white: '#F2F2F2', star: '#0A0A0A' } : { ...FLAGC, star: '#000' };
-  return `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;overflow:visible"><rect width="300" height="67" fill="${c.red}"/><rect class="${id ?? ''}" y="67" width="300" height="66" fill="${c[mid]}"/><rect y="133" width="300" height="67" fill="${c.green}"/><path d="M150 72l9.4 29h30.5l-24.7 18 9.4 29L150 130l-24.6 18 9.4-29-24.7-18h30.5z" fill="${c.star}"/></svg>`;
+  return `<svg width="${w}" height="${w * 2 / 3}" viewBox="0 0 300 200" style="display:block;overflow:visible"><rect width="300" height="67" fill="${c.red}"/><rect class="${id ?? ''}" y="67" width="300" height="66" fill="${c[mid]}"/><rect y="133" width="300" height="67" fill="${c.green}"/><path d="M150.0,76.5 L155.8,94.4 L174.7,94.4 L159.4,105.6 L165.3,123.5 L150.0,112.4 L134.7,123.5 L140.6,105.6 L125.3,94.4 L144.2,94.4z" fill="${c.star}"/></svg>`;
 };
 /** a rippling flag: vertical slices bobbing on offset phases (deterministic, seekable) */
 const rippleFlag = (p, at, { w = 560, mid = 'gold', x = 0, y = 0, n = 10, grey = false, midId = null } = {}) => {
@@ -551,7 +551,7 @@ export function cold() {
     look = t('look around us'), mali = t('mali'), burkina = t('burkina faso'), niger = t('niger'), guinea = t('guinea,'), bissau = t('guinea-bissau'), dec = t('in december'), benin = t('benin’s', 'benins'), failed = t('failed within hours'),
     ghana = t('ghana, which saw'), five = t('five successful coups'), since = t('has lived under one'), how = t('how did we get here');
   p.scene(0, s.dur, `<div class="room"></div>`, { bg: 'none', enter: 'cut', drift: 0 });
-  const ph = new Phone(p, { pinned: null, start: 0, enter: null, clock0: '9:47', x: 710, y: 25, rot: 0, zoomHold: 3.0 });
+  const ph = new Phone(p, { pinned: null, start: 0, enter: null, clock0: '9:47', x: 710, y: 25, rot: 0, zoomHold: 3.0, zoomFrom: toRight + 0.8 });
   ph.divider('Today', lit + 0.05);
   ph.msg({ who: 'Kwame', img: path.join(ART, 'street65.jpg'), text: 'look at the flag. LOOK at it.', time: '9:47 pm', at: lit + 0.1 });
   ph.typing('Kwame', filter - 0.2, two - 0.2); ph.msg({ who: 'Kwame', text: 'the middle stripe is WHITE is this photoshop?? 😳', time: '9:47 pm', at: two - 0.2 });
@@ -581,8 +581,8 @@ export function cold() {
     ${nameCard(p, kwame, { x: 480, y: 560, role: 'IN THE TEAM CHAT · GCP TEAM 🗞️', name: 'Kwame, The Combative' })}
     ${stk(p, 'phone', dropped, { x: 640, y: 250, w: 300, rot: 6, life: 'jiggle', until: street })}`, { bg: 'none', enter: 'cut', drift: 0 });
   // 2 — the photograph: an Accra street in the mid-sixties, a flag on the pole, the middle band white
-  const photo = `<div style="position:absolute;left:${LX}px;top:90px;width:1030px;height:860px;overflow:hidden;background:#222"><img id="ph-st" src="${p.asset(path.join(ART, 'street65.jpg'))}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 30%"></div>`;
-  p.tl.push(`tl.fromTo("#ph-st", {scale:1.0}, {scale:1.5, duration:${n3(two - street + 1)}, ease:"none"}, ${n3(street - 0.3)});`);
+  const photo = `<div style="position:absolute;left:${LX}px;top:90px;width:1030px;height:860px;overflow:hidden;background:#222"><img id="ph-st" src="${p.asset(path.join(ART, 'street65.jpg'))}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:88% 18%"></div>`;
+  p.tl.push(`tl.fromTo("#ph-st", {scale:1.0}, {scale:1.4, duration:${n3(two - street + 1)}, ease:"none"}, ${n3(street - 0.3)});`);
   p.scene(street - 0.3, two - 0.3, `${film82(p, street - 0.3, two - 0.3, photo, { seed: 5, sound: true })}
     ${dateline(p, 'ACCRA · THE MID-SIXTIES', street, { y: 120, size: 46, sting: false })}
     ${chip(p, 'the gold stripe was white', white, LX + 20, 800, 'chip light')}

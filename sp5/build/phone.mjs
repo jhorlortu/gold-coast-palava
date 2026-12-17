@@ -77,8 +77,8 @@ export class Phone {
    * p: the Part; pinned: pinned-message text (or null); prior: messages already in the chat (shown from the start);
    * enter / exit: part-local times the phone springs in from below / drops away; x, y: position (defaults right third).
    */
-  constructor(p, { pinned = null, prior = [], enter = 0, exit = null, x = PHONE.x, y = PHONE.y, clock0 = '11:47', start = 0, end = null, z = 700, scale = 1, rot = -1.2, zoom = true, zoomS = 1.45, zoomHold = 2.4 } = {}) {
-    Object.assign(this, { p, pinned, prior, enter, exit, x, y, start, end: end ?? p.dur, z, scale, rot, zoom, zoomS, zoomHold });
+  constructor(p, { pinned = null, prior = [], enter = 0, exit = null, x = PHONE.x, y = PHONE.y, clock0 = '11:47', start = 0, end = null, z = 700, scale = 1, rot = -1.2, zoom = true, zoomS = 1.45, zoomHold = 2.4, zoomFrom = 0 } = {}) {
+    Object.assign(this, { p, pinned, prior, enter, exit, x, y, start, end: end ?? p.dur, z, scale, rot, zoom, zoomS, zoomHold, zoomFrom });
     this.id = p.id_('ph'); this.items = []; this.clocks = [[start, clock0]]; this.typers = []; this.extraTl = [];
     if (!p.css.includes(PHONE_CSS)) p.css.push(PHONE_CSS);
   }
@@ -193,7 +193,7 @@ export class Phone {
     // legible, holds while it is read, and settles back to the full phone. Overlapping events share one push-in
     // (one spring per change, never restarted); the phone is never zoomed while it is entering or leaving.
     if (this.zoom && this.items.length) {
-      const lo = (this.enter ?? this.start) + 0.9, hi = (this.exit ?? this.end) - 0.4;
+      const lo = Math.max(this.zoomFrom, (this.enter ?? this.start) + 0.9), hi = (this.exit ?? this.end) - 0.4;
       const segs = [];
       for (const m of this.items) {
         const a = Math.max(lo, m.at - 0.1);
