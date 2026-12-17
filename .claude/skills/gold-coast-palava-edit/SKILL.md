@@ -464,6 +464,8 @@ Masthead lists only members already introduced; the rest stay "Empty desk … To
   last line, Libre Baskerville italic deck, hatched Ghana line map with typewriter labels) + red Special Elite pill + a feature card
   (oval print, red date, name, italic line) + "THE NEST · FIVE DESKS" card showing desks revealed so far (newest outlined
   red). `thumbnails/src/editions.html` (add an entry to `T`), `render-editions.cjs`, maps from `edmaps.mjs`.
+  **Bottom-right card (client, Dec 2026):** no more "THE NEST · FIVE DESKS" card (repetitive). It is now a large, compelling image
+  of the edition's story (real photo, banknote fan, portraits + flags, or stickers) — add it to `SHOT` in `editions.html`. Editions only; Specials keep their style.
   **Headlines are one size across all editions** (client): three short lines, sized from the widest line of ALL editions
   (now 99 px). Keep each line about as wide as "STOOL?" or "ON THE"; rephrase a longer line rather than shrink one edition.
 - **Specials** use the Specials style: cream newsprint, print cards, stamp, WhatsApp chat bubble from a team member

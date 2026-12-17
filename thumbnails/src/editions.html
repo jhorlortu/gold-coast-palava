@@ -49,6 +49,14 @@ html,body { width:1280px; height:720px; overflow:hidden; background:var(--cream)
 .tile svg { margin-bottom:6px; }
 .desks .ft { position:absolute; left:18px; bottom:16px; font:italic 19.5px 'Libre Baskerville', serif; }
 
+/* story-image card (replaces the Nest desks card) */
+.shot { overflow:hidden; background:var(--tile); }
+.shot .ph { position:absolute; background-size:cover; background-position:center; filter:saturate(1.12) contrast(1.05); }
+.shot .lab { position:absolute; font-family:'Special Elite'; font-size:19px; color:var(--paper); background:var(--red); padding:3px 12px 1px; border-radius:14px; z-index:3; }
+.shot .fl { position:absolute; width:58px; height:39px; object-fit:cover; border:2px solid var(--ink); z-index:3; }
+.shot .face { position:absolute; border:3px solid var(--ink); background-size:cover; filter:saturate(1.1) contrast(1.05); }
+.shot .note { position:absolute; width:236px; border:2px solid var(--ink); box-shadow:3px 5px 8px rgba(26,22,18,.35); }
+.shot .stk { position:absolute; filter:drop-shadow(3px 4px 0 rgba(26,22,18,.25)); }
 /* The Introduction */
 .every { padding:20px 22px; }
 .every .type { color:var(--red); font-size:19px; letter-spacing:.04em; }
@@ -78,6 +86,32 @@ function desks(members, latest, foot) {
   return `<div class="desks"><div class="hd"><span>THE NEST · FIVE DESKS</span><b>${members.length === 4 ? 'ALL REVEALED' : COUNT[members.length] + ' REVEALED'}</b></div>
     <div class="row">${tiles.join('')}</div><div class="ft">${foot}</div></div>`;
 }
+
+const R = '../../';
+const ph = (img, pos = 'center', extra = '') => `<div class="ph" style="inset:0;background-image:url('${R}${img}');background-position:${pos};${extra}"></div>`;
+const SHOT = {
+  pilot: ph('project/media/final/battle-light.png', 'center'),
+  ed1: ph('ed1/media/real/prempeh1-attendants.jpg', 'center 40%'),
+  ed2: `<div style="position:absolute;inset:0;background:#F1E2BF"></div>
+    <img class="stk" src="${R}ed2/media/stickers_cut/cocoa-pod.png" style="left:14px;top:28px;height:226px;transform:rotate(-6deg)">
+    <img class="stk" src="${R}ed2/media/stickers_cut/factory.png" style="left:150px;top:12px;height:250px">
+    <img class="stk" src="${R}ed2/media/stickers_cut/cocoa-sack.png" style="left:330px;top:34px;height:224px;transform:rotate(5deg)">`,
+  ed3: `<div style="position:absolute;inset:0;background:#E9DFC6"></div>
+    <img src="ed3-map.svg" style="position:absolute;left:136px;top:0;height:276px">
+    <img class="stk" src="${R}ed3/media/stickers_cut/nib.png" style="left:0px;top:70px;height:150px;transform:rotate(-6deg)">
+    <img class="stk" src="${R}ed3/media/stickers_cut/pencil.png" style="left:356px;top:74px;height:132px;transform:rotate(6deg)">`,
+  ed4: ['cedi1-1967-front.png:-15:8:30', 'cedi10-1979-front.png:-5:130:56', 'cedi20000-2002-front.png:6:20:132', 'ghs50-2007-front.png:-3:200:158'].map((t) => { const [f, r, l, tp] = t.split(':');
+    return `<img class="note" src="${R}ed4/media/real/${f}" style="left:${l}px;top:${tp}px;transform:rotate(${r}deg)">`; }).join('').replace(/left:8px;top:30px/, 'left:12px;top:22px') + '',
+  ed5: ph('ed5/media/people/martyrs-busts.jpg', 'center 45%'),
+  ed6: [['jamesbrown.jpg', 'center 18%'], ['fela.jpg', 'center 25%'], ['wizkid.jpg', 'center 25%'], ['burna.jpg', 'center 22%']].map(([f, pos], i) =>
+    `<div class="face" style="left:${14 + i * 118}px;top:14px;width:108px;height:240px;border-radius:54px 54px 14px 14px;background-image:url('${R}ed6/media/real/people/${f}');background-position:${pos}"></div>`).join(''),
+  ed7: [['busia.jpg', 'ghana.png', '1969', 14], ['shagari.jpg', 'nigeria.png', '1983', 256]].map(([f, fl, y, x]) =>
+    `<div class="face" style="left:${x}px;top:14px;width:220px;height:248px;border-radius:14px;background-image:url('${R}ed7/media/real/people/${f}');background-position:center 22%"></div>
+     <div class="lab" style="left:${x + 10}px;top:24px">${y}</div><img class="fl" src="${R}ed7/media/real/flags/${fl}" style="left:${x + 150}px;top:214px">`).join(''),
+  ed8: ph('ed8/media/real/places/ghosttree.jpg', 'center 60%'),
+  ed9: ph('ed9/media/real/places/tripoli-stadium.jpg', 'center 45%'),
+  ed10: ph('ed10/media/real/places/pra.jpg', 'center 55%'),
+};
 const T = {
   intro: { intro: true, left: 'THE INTRODUCTION', right: "THE NEST'S NEWSROOM, OPEN", hl: 'Welcome<br>to', red: 'The front<br>page.',
     deck: "Ghana's history, printed as editions.", pill: 'INTRODUCING' },
@@ -97,8 +131,8 @@ const T = {
     pill: 'THE LEAD STORY', img: '../../ed4/media/real/cedi1-1965-front.png', pos: '88% center', color: true, date: '19 JULY 1965', name: 'The first<br>cedi',
     blurb: 'The day Ghana began<br>counting in tens.', members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
   ed5: { left: 'EDITION NO. 5', right: 'PRICE: ~50MB', hl: 'Who<br>killed', red: 'them?', deck: "Three judges and a retired major were abducted on 30 June 1982.",
-    pill: 'THE LEAD STORY', img: '../../ed5/media/people/martyrs-busts.jpg', pos: 'center', color: true, date: '30 JUNE 1982', name: 'Martyrs of the<br>Rule of Law',
-    blurb: "Three judges and a retired major, abducted in 1982.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
+    pill: 'THE LEAD STORY', img: '../../ed5/media/people/koranteng-addow.jpg', pos: 'center 25%', date: '30 JUNE 1982', name: 'Justice Cecilia<br>Koranteng-Addow',
+    blurb: "One of three judges abducted in 1982.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
   ed6: { left: 'EDITION NO. 6', right: 'PRICE: ~50MB', hl: 'The<br>stage', red: 'of soul.', deck: "Highlife, Satchmo, Soul to Soul and Afrobeats: who built the stage for Ghana’s music?",
     pill: 'THE LEAD STORY', img: '../../ed6/media/real/places/armstrong_1955.jpg', pos: '22% center', date: 'MAY 1956', name: 'Satchmo<br>in Accra',
     blurb: "Louis Armstrong played Ghana on the eve of independence.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
@@ -133,7 +167,7 @@ if (d.intro) {
   <div class="card feat" style="left:748px; top:112px; width:490px; height:262px">
     <div class="oval" style="background-image:url('${d.img}'); background-position:${d.pos}; ${d.color ? 'filter:saturate(1.1)' : ''}"></div>
     <div><div class="date">${d.date}</div><h2>${d.name}</h2><p>${d.blurb}</p></div></div>
-  <div class="card" style="left:748px; top:396px; width:490px; height:276px">${desks(d.members, d.latest, d.foot)}</div>`;
+  <div class="card shot" style="left:748px; top:396px; width:490px; height:276px">${SHOT[id]}</div>`;
 }
 document.getElementById('root').insertAdjacentHTML('beforeend', html);
 // Fit the headline and deck into the column left of the map (template: the map never sits on the type).
