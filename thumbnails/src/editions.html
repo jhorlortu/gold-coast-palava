@@ -24,7 +24,7 @@ html,body { width:1280px; height:720px; overflow:hidden; background:var(--cream)
 .hl { display:inline-block; white-space:nowrap; font:900 106px/.9 'Playfair Display', serif; text-transform:uppercase; letter-spacing:-.01em; margin-top:22px; }
 .hl em { font-style:normal; color:var(--red); display:block; }
 .deck { font:italic 21px/1.35 'Libre Baskerville', serif; margin-top:12px; transform:rotate(-1deg); transform-origin:0 0; }
-.map { position:absolute; right:30px; bottom:44px; }
+.map { position:absolute; right:20px; top:196px; }
 
 /* right column */
 .pill { position:absolute; background:var(--red); color:var(--paper); font-family:'Special Elite'; font-size:30px; letter-spacing:.04em;
@@ -133,7 +133,7 @@ const T = {
   ed5: { left: 'EDITION NO. 5', right: 'PRICE: ~50MB', hl: 'Who<br>killed', red: 'them?', deck: "Three judges and a retired major were abducted on 30 June 1982.",
     pill: 'THE LEAD STORY', img: '../../ed5/media/people/koranteng-addow.jpg', pos: 'center 25%', date: '30 JUNE 1982', name: 'Justice Cecilia<br>Koranteng-Addow',
     blurb: "One of three judges abducted in 1982.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
-  ed6: { left: 'EDITION NO. 6', right: 'PRICE: ~50MB', hl: 'The<br>stage', red: 'of soul.', deck: "Highlife, Satchmo, Soul to Soul and Afrobeats: who built the stage for Ghana’s music?",
+  ed6: { left: 'EDITION NO. 6', right: 'PRICE: ~50MB', hl: 'The<br>stage', red: 'of soul.', deck: "Highlife, Satchmo, Soul to Soul and Afrobeats: who built Ghana’s stage?",
     pill: 'THE LEAD STORY', img: '../../ed6/media/real/places/armstrong_1955.jpg', pos: '22% center', date: 'MAY 1956', name: 'Satchmo<br>in Accra',
     blurb: "Louis Armstrong played Ghana on the eve of independence.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
   ed7: { left: 'EDITION NO. 7', right: 'PRICE: ~50MB', hl: 'Ghana<br>must', red: 'go?', deck: "Ghana’s 1969 expulsion, Nigeria’s in 1983, and whose bag it is.",
@@ -145,7 +145,7 @@ const T = {
   ed9: { left: 'EDITION NO. 9', right: 'PRICE: ~50MB', hl: 'The<br>last', red: 'time?', deck: "Four Cup of Nations titles by 1982 and none since: is it the players, or the system?",
     pill: 'THE LEAD STORY', img: '../../ed9/media/real/places/ghana82-1.jpg', pos: 'center 35%', color: true, date: '19 MARCH 1982', name: 'The fourth<br>star',
     blurb: "Tripoli, penalties, and Ghana’s last Cup.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Every desk filled. The Nest is complete.' },
-  ed10: { left: 'EDITION NO. 10', right: 'PRICE: ~50MB', hl: 'Gold<br>or the', red: 'river?', deck: "Britain wanted 50,000 ounces of gold in 1874. In 2026 our rivers are paying for gold again.",
+  ed10: { left: 'EDITION NO. 10', right: 'PRICE: ~50MB', hl: 'Gold<br>or the', red: 'river?', deck: "In 1874 Britain wanted 50,000 ounces of gold. In 2026 our rivers are paying for it.",
     pill: 'THE LEAD STORY', img: '../../ed10/media/real/places/galamsey-gh.jpg', pos: 'center', color: true, date: '2026', name: 'Galamsey',
     blurb: "Our rivers are paying for gold again.", members: ['Aba', 'Kwame', 'Baaba', 'Amo'], latest: null, foot: 'Season One closes. Every desk filled.' },
 };
@@ -170,22 +170,27 @@ if (d.intro) {
   <div class="card shot" style="left:748px; top:396px; width:490px; height:276px">${SHOT[id]}</div>`;
 }
 document.getElementById('root').insertAdjacentHTML('beforeend', html);
-// Fit the headline and deck into the column left of the map (template: the map never sits on the type).
+// Headline and deck fill the front page: ONE size for every edition (client: use the empty space, make it readable at thumbnail size).
+// The Ghana map sits top-right beside the two short opening lines; the last (red) line and the deck run the full width.
+const Q = new URLSearchParams(location.search);
+const HL = +(Q.get('hl') || 112), DECK = +(Q.get('deck') || 27), MAPS = +(Q.get('map') || .56), MAPTOP = +(Q.get('mt') || 196);
 const pg = document.querySelector('.page'), hlEl = pg.querySelector('.hl'), deckEl = pg.querySelector('.deck'), mapEl = pg.querySelector('.map');
-if (mapEl) { mapEl.style.transform = 'scale(.74)'; mapEl.style.transformOrigin = '100% 100%'; }
+if (mapEl) { mapEl.style.transform = `scale(${MAPS})`; mapEl.style.transformOrigin = '100% 0'; mapEl.style.top = MAPTOP + 'px'; }
 document.fonts.ready.then(() => {
-  const mapLeft = mapEl ? mapEl.offsetLeft + mapEl.offsetWidth * .26 : pg.clientWidth - 44;
-  const avail = mapLeft - hlEl.offsetLeft - 18;
-  // ONE headline size for every edition (intro excluded): the widest line across all editions must fit the column.
-  if (!d.intro) {
-    const m = document.createElement('span'); m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:900 100px 'Playfair Display';letter-spacing:-.01em;text-transform:uppercase";
-    document.body.appendChild(m);
-    let widest = 0;
-    for (const e of Object.values(T)) if (!e.intro) for (const ln of (e.hl + '<br>' + e.red).split('<br>')) { m.textContent = ln; widest = Math.max(widest, m.offsetWidth); }
-    m.remove();
-    hlEl.style.fontSize = Math.min(106, Math.floor(avail * 100 / widest)) + 'px';
+  if (!d.intro) { hlEl.style.fontSize = HL + 'px'; deckEl.style.fontSize = DECK + 'px'; deckEl.style.maxWidth = (pg.clientWidth - 88) + 'px'; }
+  const warn = [];
+  if (mapEl) {
+    const ov = (a, b, pad = 6) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+    const mapBoxes = [...mapEl.querySelectorAll('path,circle,text')].map((e) => e.getBoundingClientRect());
+    const rg = document.createRange(); rg.selectNodeContents(hlEl);
+    const lines = [...rg.getClientRects()].filter((r) => r.width > 8);
+    const dr = document.createRange(); dr.selectNodeContents(deckEl); const dl = [...dr.getClientRects()].filter((r) => r.width > 8);
+    if (lines.some((l) => mapBoxes.some((m) => ov(l, m)))) warn.push('headline hits map');
+    if (dl.some((l) => mapBoxes.some((m) => ov(l, m)))) warn.push('deck hits map');
+    const pgR = pg.getBoundingClientRect(), dk = deckEl.getBoundingClientRect();
+    warn.push('deckBottom ' + Math.round(dk.bottom - pgR.top) + '/' + Math.round(pgR.height));
   }
-  if (d.deck.indexOf('<br>') < 0) deckEl.style.maxWidth = avail + 'px';
+  document.body.dataset.warn = warn.join('; ');
   document.body.dataset.size = hlEl.style.fontSize; document.body.dataset.ready = '1';
 });
 </script>

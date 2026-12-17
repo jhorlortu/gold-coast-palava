@@ -15,12 +15,12 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(n
   const p = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
   const file = 'file://' + path.resolve(__dirname, 'editions.html');
   for (const id of ids) {
-    await p.goto(file + '?t=' + id, { waitUntil: 'networkidle' });
+    await p.goto(file + '?t=' + id + (process.env.Q || ''), { waitUntil: 'networkidle' });
     await p.waitForFunction(() => document.body.dataset.ready === '1');
     await p.waitForTimeout(300);
     const out = path.join(outDir, names[id] + '.jpg');
     await p.screenshot({ path: out, type: 'jpeg', quality: 90 });
-    console.log(out);
+    console.log(out, await p.evaluate(() => document.body.dataset.size + ' ' + (document.body.dataset.warn || '')));
   }
   await b.close();
 })();

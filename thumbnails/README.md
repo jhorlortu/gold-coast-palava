@@ -10,3 +10,5 @@
 1920×1080 JPG, under 2 MB. New edition: add an entry to `T` in `editions.html` (and a map in `edmaps.mjs`).
 
 Edition thumbnails: the bottom-right card is a large image of the story (client, Dec 2026: the Nest desks card was repetitive). Add its HTML to `SHOT` in `src/editions.html`. Specials are unchanged.
+
+Edition front pages: headline 112 px and deck 27 px, the same for every edition, filling the page (client, Dec 2026: no blank space under the text); the Ghana map sits top-right beside the short opening lines. Special No. 5 ("The Paper and the Throne", script on origin/main) uses a code-drawn throne-and-gazettes motif.
