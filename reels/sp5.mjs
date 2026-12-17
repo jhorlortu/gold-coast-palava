@@ -35,7 +35,7 @@ export function build() {
     ${flagCard(c('flag carried') - 0.1, white, { y: 560 })}
     ${p.chip('one party’s colours', one, { kind: 'chip red', x: X0, y: 1250 })}
     ${p.chip('written into the constitution', con - 0.3, { kind: 'chip gold', x: X0, y: 1340 })}`, { enter: 'cut', bg: 'paper' });
-  fx('wa-notify.wav', 0.1, -14);
+  fx(`${M}/sfx/wa-notify.wav`, 0.1, -14);
 
   // BRAND
   [a, b] = win('brand');
@@ -65,7 +65,7 @@ export function build() {
     ${p.chip('Tenkodogo → Kulungugu', c('tenkodogo'), { kind: 'chip light', x: X0, y: 1200 })}
     ${p.chip('his convoy stopped for schoolchildren', c('convoy stopped'), { kind: 'chip gold', x: X0, y: 1290 })}
     ${p.stamp('HE SURVIVED', c('he survived'), { x: 330, y: 740, rot: -8, size: 60 })}`, { enter: 'iris' });
-  fx('siren.wav', c('a bomb went'), -18, 3);
+  fx(`${M}/sfx/siren.wav`, c('a bomb went'), -18, 3);
 
   // THE 1964 AMENDMENT
   [a, b] = win('refer');
@@ -89,7 +89,7 @@ export function build() {
     ${p.chip('Afrifa', c('major akwasi afrifa'), { kind: 'chip light', x: xs[1], y: 990 })}
     ${p.chip('Harlley', c('john harlley'), { kind: 'chip light', x: xs[2], y: 990 })}
     ${p.stamp('OPERATION COLD CHOP', c('operation cold chop') - 0.1, { x: 100, y: 1180, rot: -6, size: 62 })}`, { enter: 'wipeU' });
-  fx('siren.wav', a + 0.3, -20, 3);
+  fx(`${M}/sfx/siren.wav`, a + 0.3, -20, 3);
 
   // THE ONE PER CENT
   [a, b] = win('onepc');
