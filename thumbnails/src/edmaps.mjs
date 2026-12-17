@@ -22,7 +22,7 @@ const BT_WEST = [[0.3, 5.9], [0.05, 6.5], [0.0, 7.0], [-0.05, 7.6], [-0.1, 8.1],
 const NT = [[-2.75, 8.2], [-1.6, 8.05], [-0.6, 8.2], [0.25, 8.3]];
 const PL = { Bunkpurugu: [0.1, 10.52], Kumasi: [-1.62, 6.69], Accra: [-0.2, 5.56], 'Half Assini': [-2.88, 5.05],
   'Cape Coast': [-1.25, 5.1], Mampong: [-0.13, 5.92], Takoradi: [-1.76, 4.9], Bawku: [-0.24, 11.06], Ho: [0.47, 6.6],
-  Yendi: [-0.01, 9.44], Tamale: [-0.85, 9.4] };
+  Yendi: [-0.01, 9.44], Tamale: [-0.85, 9.4], Akosombo: [0.06, 6.30], Tema: [0.02, 5.64], Obuasi: [-1.67, 6.20], 'Cape Three Points': [-2.1, 4.74], 'Black Star Sq.': [-0.2, 5.55] };
 // label offsets [dx, dy, anchor]
 const map = (places, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="overflow:visible">
 <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#1A1612" stroke-width="1.4"/></pattern></defs>
@@ -39,6 +39,12 @@ const EDMAPS = {
   ed2: map([['Mampong', 10, -6], ['Kumasi', -10, -8, 'end'], ['Takoradi', 8, 16]]),
   ed3: map([['Bawku', -10, 4, 'end'], ['Yendi', 10, 5], ['Ho', 10, 5]], string(NT, '#1A1612') + string(BT_WEST, '#A4241B')),
   ed4: map([['Kumasi', 10, -6], ['Tamale', 10, -6], ['Accra', 10, -8]]),
+  ed5: map([['Kumasi', 10, -6], ['Accra', 10, -8]]),
+  ed6: map([['Kumasi', 10, -6], ['Takoradi', 8, 16], ['Accra', 10, -8]]),
+  ed7: map([['Kumasi', 10, -6], ['Tamale', 10, -6], ['Accra', 10, -8]]),
+  ed8: map([['Akosombo', 10, -8], ['Tema', 10, 14], ['Kumasi', -10, -8, 'end']]),
+  ed9: map([['Kumasi', 10, -6], ['Accra', 10, -8], ['Tamale', 10, -6]]),
+  ed10: map([['Obuasi', -10, 14, 'end'], ['Kumasi', 10, -6], ['Accra', 10, -8]]),
 };
 fs.writeFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'edmaps.js'), 'window.EDMAPS = ' + JSON.stringify(EDMAPS) + ';\n');
 console.log('ok');
