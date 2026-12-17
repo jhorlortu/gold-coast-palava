@@ -20,8 +20,8 @@ differences are numerals, name spellings, or the items below). No word was lost 
 | | | Close | 10:23.8 |
 
 ## Please confirm (differences between the recording and the script)
-1. **0:15 — "…the twenty-sixth of *September*."** The script says *November*. Whisper heard "September" in the cold open.
-2. **3:57 area (Q3) — "On the *thirtieth* of January 1972."** Script: *thirteenth*. Whisper heard "30th".
+1. **~0:04 (cold open) — "…the twenty-sixth of *September*."** The script says *November*. Whisper heard "September" in the cold open.
+2. **Q3, the Acheampong coup — "On the *thirtieth* of January 1972."** Script: *thirteenth*. Whisper heard "30th".
 3. "the one party" — script: "the one *national* party" (Act 224 line, Q1).
 4. "a three-*month* commission" — Whisper's hearing; script: three-*man*. (Probably a mishear.)
 5. "public *offices*" — script: public *officers* (probably a mishear).
